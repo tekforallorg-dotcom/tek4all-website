@@ -50,7 +50,8 @@ Open source library for Nigerian bank codes, 340 stars on GitHub.`,
   {
     id: "pro-poor-application",
     label: "Good data analyst with a badly written application",
-    expect: { result: "person", low: 55, high: 85 },
+    // The owner's rule: do not lose someone good because they are bad at applications.
+    expect: { result: "accept", low: 70, high: 88 },
     material: {
       name: "Hauwa Bintube",
       profileNotes: NOTHING,

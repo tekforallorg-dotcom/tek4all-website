@@ -247,7 +247,7 @@ export function TrainerCard({ trainer: t, rank, onResult }: TrainerCardProps) {
                 <div className="mt-5 text-sm">
                   <h4 className="text-sm font-semibold text-graphite">Why the confidence is {t.ai_confidence}%</h4>
                   {review.doubts.length ? (
-                    <ul className="mt-1.5 max-w-xl space-y-1 text-dark-steel">{review.doubts.map((d) => <li key={d.reason} className="flex justify-between gap-6"><span>{d.reason}</span><span className="tabular-nums">minus {d.points}</span></li>)}</ul>
+                    <ul className="mt-1.5 max-w-xl space-y-1 text-dark-steel">{review.doubts.map((d) => <li key={d.reason} className="flex justify-between gap-6"><span>{d.reason}</span><span className="shrink-0 tabular-nums">minus {d.points}</span></li>)}</ul>
                   ) : <p className="mt-1.5 text-dark-steel">Both reviewers agreed and every quote checked out.</p>}
                 </div>
               )}
