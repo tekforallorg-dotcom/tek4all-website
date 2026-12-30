@@ -66,7 +66,7 @@
 @keyframes scroll-cue {
   0% { transform: translateY(0); opacity: 0; }
   30% { opacity: 1; }
-  100% { transform: translateY(22px); opacity: 0; }
+  100% { transform: translateY(68px); opacity: 0; }
 }
 
 :root {

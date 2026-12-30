@@ -128,9 +128,9 @@ export default async function HomePage() {
           </div>
         </div>
 
-        {/* Scroll cue: hairline track with a falling dot */}
-        <div className="absolute bottom-9 left-1/2 z-10 hidden -translate-x-1/2 md:block" aria-hidden="true">
-          <div className="relative h-12 w-px overflow-hidden bg-white/20">
+        {/* Scroll cue: a hairline that runs down between the two pairs of result cards */}
+        <div className={`absolute left-1/2 z-10 hidden -translate-x-1/2 md:block ${stats.length > 0 ? "bottom-0" : "bottom-9"}`} aria-hidden="true">
+          <div className="relative h-[84px] w-px overflow-hidden bg-white/20">
             <div
               className="absolute left-0 top-0 h-4 w-px bg-white/90"
               style={{ animation: "scroll-cue 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite" }}

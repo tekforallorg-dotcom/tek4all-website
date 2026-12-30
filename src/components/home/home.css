@@ -15,7 +15,10 @@
 @media (min-width: 768px) {
   .hero-tiles { grid-template: repeat(8, 1fr) / repeat(12, 1fr); }
   .hero-mark { --px: 5px; --dx: 6px; --dy: 7px; }
-  .stat-cards { grid-template-columns: repeat(4, 1fr); gap: 12px; max-width: 821px; }
+  /* Two pairs, centred on the hero's hairline, which carries on below the photo. Moved 2px left to balance the cards' shadow. */
+  .stat-cards { position: relative; left: -2px; grid-template-columns: 1fr 1fr 20px 1fr 1fr; max-width: 853px; margin-inline: auto; }
+  .stat-cards::before { content: ""; position: absolute; top: 36px; bottom: 0; left: calc(50% + 2px); width: 1px; transform: translateX(-50%); background: rgba(10, 10, 10, 0.22); }
+  .stat-card:nth-child(3) { grid-column: 4; }
   .stat-card { padding: 13px 15px 12px; }
 }
 @media (hover: hover) and (pointer: fine) {
