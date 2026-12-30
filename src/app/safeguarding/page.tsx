@@ -25,7 +25,7 @@ export default function SafeguardingPage() {
         <div className="mx-auto max-w-3xl px-6">
           <FadeIn>
             <div className="prose-t4a [&_h2+h3]:mt-5 [&_li+li]:mt-2 [&_strong]:text-graphite">
-              <p className="font-ui text-sm">Approved: 13 June 2025.</p>
+              <p className="font-ui text-sm">Approved by the Board of Trustees: 13 June 2026.</p>
               <p>
                 Tek4All does not tolerate harm to any child or adult at risk in our programmes. Everyone who works with us must prevent harm, and report any concern the same day.
               </p>
@@ -52,7 +52,7 @@ export default function SafeguardingPage() {
                 <li><strong>Safeguarding Lead, Esther Ekpe:</strong> receives concerns, decides next steps, contacts the authorities and keeps the records.</li>
                 <li><strong>Deputy Safeguarding Lead, Vitalis Mabia:</strong> reads the private safeguarding inbox and passes each report to the Lead the same day. Acts when the Lead is away, or when a concern is about the Lead.</li>
                 <li><strong>Session lead, named for each session:</strong> checks the venue, keeps the two-adult rule, takes attendance and passes on concerns.</li>
-                <li><strong>Leadership:</strong> approves this policy, provides training, and reviews the policy at least once a year and after any serious incident.</li>
+                <li><strong>Board of Trustees:</strong> approves this policy, provides training, and reviews the policy at least once a year and after any serious incident.</li>
                 <li><strong>Everyone:</strong> follows this policy and reports concerns the same day.</li>
               </ul>
 
@@ -64,7 +64,7 @@ export default function SafeguardingPage() {
                 <li>Given two references that we have checked.</li>
                 <li>Told us about any conviction or past concern involving a child or an adult at risk.</li>
                 <li>Been briefed on this policy.</li>
-                <li>Signed the volunteer agreement and <Link href="/code-of-conduct">Code of Conduct</Link>.</li>
+                <li>Signed the <Link href="/volunteer-agreement">Volunteer Agreement</Link>, if they volunteer, and the <Link href="/code-of-conduct">Code of Conduct</Link>.</li>
               </ul>
               <p>Acceptance into the trainer pool does not replace these checks. New people work beside an experienced team member first.</p>
 
@@ -72,7 +72,6 @@ export default function SafeguardingPage() {
               <h3>In person</h3>
               <ul>
                 <li>Follow the two-adult rule for every activity with children. Never be alone with a child or an adult at risk.</li>
-                <li>Have at least one adult for every 25 children, and never fewer than two adults.</li>
                 <li>Take attendance, and know who is collecting each young child.</li>
                 <li>Check the venue first: exits, toilets, power cables, access for disabled learners and the nearest clinic.</li>
                 <li>Keep parent or guardian contacts and a first aid kit within reach.</li>

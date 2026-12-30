@@ -1,16 +1,18 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { Mail, MessageCircle, Phone } from "lucide-react";
+import { AlertCircle, Check, Link2, Mail, MessageCircle, Phone, X } from "lucide-react";
+import { CHECKS, type CheckName } from "@/lib/trainers/rules";
 import { STAGES, type Stage, type Volunteer } from "@/lib/volunteers";
 import { PHONE_RE, toInternational } from "@/lib/phone";
-import { saveVolunteer } from "./actions";
+import { decideVolunteer, saveVolunteer, setVolunteerCheck } from "./actions";
 
 const date = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "Africa/Lagos" });
 
 export function VolunteerCard({ person: p, onResult }: { person: Volunteer; onResult: (r: { ok: boolean; message: string }) => void }) {
   const [note, setNote] = useState(p.note);
   const [full, setFull] = useState(false);
+  const [asking, setAsking] = useState<"welcome" | "decline" | null>(null);
   const [pending, start] = useTransition();
   const phone = toInternational(p.phone);
   const callable = PHONE_RE.test(phone);
@@ -18,15 +20,27 @@ export function VolunteerCard({ person: p, onResult }: { person: Volunteer; onRe
   const id = `v-${p.email}`;
   const long = p.messages.length > 1 || p.messages[0].text.length > 220;
 
-  const save = (change: { stage?: Stage; note?: string }) =>
+  const run = (action: () => Promise<{ ok: boolean; message: string }>) =>
     start(async () => {
       try {
-        const r = await saveVolunteer(p.email, change);
+        const r = await action();
         onResult({ ...r, message: `${p.name.slice(0, 80)}: ${r.message}` });
       } catch {
         onResult({ ok: false, message: "That was not saved. Check your connection and sign in again if needed." });
       }
+      setAsking(null);
     });
+  const save = (change: { stage?: Stage; note?: string }) => run(() => saveVolunteer(p.email, change));
+  const copyLink = async () => {
+    try {
+      await navigator.clipboard.writeText(`https://tekforall.org${p.signing}`);
+      onResult({ ok: true, message: `Signing link copied. Send it only to ${p.name.slice(0, 80)}.` });
+    } catch {
+      onResult({ ok: false, message: "Your browser blocked copying the link." });
+    }
+  };
+  const approved = p.stage === "active";
+  const failed = p.email_error && (approved ? !p.welcomed_at && "welcome" : p.stage === "closed" && !p.declined_at && "decline");
 
   return (
     <li className="card !p-5 md:!p-6">
@@ -38,7 +52,7 @@ export function VolunteerCard({ person: p, onResult }: { person: Volunteer; onRe
         <div className="w-40">
           <label htmlFor={`${id}-stage`} className="sr-only">Stage for {p.name.slice(0, 80)}</label>
           <select id={`${id}-stage`} className="field" value={p.stage} disabled={pending} onChange={(e) => save({ stage: e.target.value as Stage })}>
-            {Object.entries(STAGES).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
+            {Object.entries(STAGES).filter(([key]) => key !== "active" || approved).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
           </select>
         </div>
       </div>
@@ -72,6 +86,44 @@ export function VolunteerCard({ person: p, onResult }: { person: Volunteer; onRe
       {long && (
         <button type="button" onClick={() => setFull(!full)} aria-expanded={full} className="min-h-11 text-sm font-medium text-graphite underline underline-offset-[3px] font-ui">{full ? "Show less" : "Read all"}</button>
       )}
+
+      <div className="mt-5 border-t border-pale-silver pt-4">
+        {asking ? (
+          <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Confirm">
+            <p className="mr-auto text-[15px] font-medium text-graphite">{asking === "welcome" ? "Approve and send the welcome email?" : "Decline and email them?"}</p>
+            <button type="button" autoFocus disabled={pending} onClick={() => run(() => decideVolunteer(p.email, asking))} className="btn btn-sm btn-primary">{pending ? "Working" : asking === "welcome" ? "Yes, approve" : "Yes, decline"}</button>
+            <button type="button" disabled={pending} onClick={() => setAsking(null)} className="btn btn-sm btn-secondary">Cancel</button>
+          </div>
+        ) : approved ? (
+          <>
+            <p className="flex items-start gap-2 text-[15px] font-medium text-graphite">
+              {p.signed_at ? <><Check size={17} className="mt-0.5 shrink-0" /> Agreement signed {date(p.signed_at)} by {p.signed_name}</> : p.welcomed_at ? `Welcome email sent ${date(p.welcomed_at)}. Not signed yet.` : "Approved. Not signed yet."}
+            </p>
+            {p.signing && <button type="button" onClick={copyLink} className="btn btn-sm btn-secondary mt-3"><Link2 size={15} /> Copy signing link</button>}
+            <fieldset className="mt-4">
+              <legend className="text-sm text-dark-steel">Needed before any work with children</legend>
+              {(Object.keys(CHECKS) as CheckName[]).map((c) => (
+                <label key={c} className="flex min-h-11 cursor-pointer items-center gap-3 text-[15px] text-graphite">
+                  <input type="checkbox" className="h-5 w-5 shrink-0 accent-matte-black" checked={!!p.checks[c]} disabled={pending} onChange={(e) => { const on = e.target.checked; run(() => setVolunteerCheck(p.email, c, on)); }} />
+                  <span>{CHECKS[c]}{p.checks[c] && <span className="text-dark-steel"> · {p.checks[c].by}, {date(p.checks[c].at)}</span>}</span>
+                </label>
+              ))}
+            </fieldset>
+          </>
+        ) : (
+          <div className="flex flex-wrap gap-2">
+            <button type="button" disabled={pending} onClick={() => setAsking("welcome")} className="btn btn-sm btn-primary"><Check size={16} /> Approve and email</button>
+            {p.stage !== "closed" && <button type="button" disabled={pending} onClick={() => setAsking("decline")} className="btn btn-sm btn-secondary"><X size={16} /> Decline</button>}
+            {p.declined_at && <p className="w-full text-sm text-dark-steel">Decline email sent {date(p.declined_at)}</p>}
+          </div>
+        )}
+        {failed && !asking && (
+          <div className="mt-3">
+            <p className="flex items-start gap-2 text-sm text-graphite"><AlertCircle size={16} className="mt-0.5 shrink-0" /> {p.email_error}</p>
+            <button type="button" disabled={pending} onClick={() => run(() => decideVolunteer(p.email, failed))} className="btn btn-sm btn-secondary mt-2"><Mail size={15} /> {pending ? "Sending" : "Send the email again"}</button>
+          </div>
+        )}
+      </div>
 
       <div className="mt-4 border-t border-pale-silver pt-4">
         <label htmlFor={`${id}-note`} className="field-label">Private note</label>

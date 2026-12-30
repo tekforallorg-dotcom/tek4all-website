@@ -1,3 +1,4 @@
+import type { CheckName } from "@/lib/trainers/rules";
 import { NIGERIAN_STATES } from "@/lib/trainers/schema";
 
 /** The roles offered on the form. The pattern finds the same interest in what earlier volunteers wrote. */
@@ -19,9 +20,28 @@ export const PLACES = [...NIGERIAN_STATES, "Outside Nigeria"] as const;
 
 export const STAGES = { new: "New", contacted: "Contacted", active: "Active", closed: "Closed" } as const;
 export type Stage = keyof typeof STAGES;
-export interface VolunteerRecord { email: string; stage: Stage; note: string }
 
-export interface Volunteer {
+/** Change this with any change to the wording of the agreement, so each signature shows what was signed. */
+export const AGREEMENT_VERSION = "2026-12-30";
+export const TOKEN_RE = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
+/** After the #, so the private part never reaches server logs or other sites. */
+export const signingPath = (token: string) => `/volunteer-agreement#sign=${token}`;
+
+/** What the team has recorded about someone. */
+interface Progress {
+  stage: Stage;
+  note: string;
+  welcomed_at: string | null;
+  declined_at: string | null;
+  email_error: string | null;
+  signed_name: string | null;
+  signed_at: string | null;
+  checks: Partial<Record<CheckName, { by: string; at: string }>>;
+}
+export interface VolunteerRecord extends Progress { email: string; sign_token: string }
+const NOTHING_YET: Progress = { stage: "new", note: "", welcomed_at: null, declined_at: null, email_error: null, signed_name: null, signed_at: null, checks: {} };
+
+export interface Volunteer extends Progress {
   email: string;
   name: string;
   phone: string;
@@ -33,8 +53,8 @@ export interface Volunteer {
   hours: string;
   /** What they wrote, newest first. More than one when they signed up again. */
   messages: { at: string; text: string }[];
-  stage: Stage;
-  note: string;
+  /** Their private signing link, once approved and until they sign. */
+  signing: string | null;
 }
 
 const text = (v: unknown) => (typeof v === "string" ? v.trim() : "");
@@ -55,18 +75,27 @@ export function toVolunteers(rows: { data: Record<string, unknown> | null; creat
       continue;
     }
     const chosen = pick(d.roles, ROLES);
+    const record = byEmail.get(email);
+    const r = record ?? NOTHING_YET;
     people.set(email, {
       email,
       name: text(d.name) || email,
       phone: text(d.phone),
-      roles: chosen.length ? chosen : ROLES.filter((r) => ROLE_CLUES[r].test(message.text)),
+      roles: chosen.length ? chosen : ROLES.filter((role) => ROLE_CLUES[role].test(message.text)),
       guessed: !chosen.length,
       place: pick([d.place], PLACES)[0] ?? "",
       free: pick(d.free, TIMES_FREE),
       hours: pick([d.hours], HOURS)[0] ?? "",
       messages: [message],
-      stage: byEmail.get(email)?.stage ?? "new",
-      note: byEmail.get(email)?.note ?? "",
+      stage: r.stage,
+      note: r.note,
+      welcomed_at: r.welcomed_at,
+      declined_at: r.declined_at,
+      email_error: r.email_error,
+      signed_name: r.signed_name,
+      signed_at: r.signed_at,
+      checks: r.checks ?? {},
+      signing: record?.stage === "active" && !record.signed_at ? signingPath(record.sign_token) : null,
     });
   }
   return [...people.values()];
@@ -76,7 +105,7 @@ export function toVolunteers(rows: { data: Record<string, unknown> | null; creat
 export function toCsv(people: Volunteer[]): string {
   const cell = (v: string) => `"${(/^[=@\t\r-]|^\+(?!\d+$)/.test(v) ? `'${v}` : v).replace(/"/g, '""')}"`;
   return [
-    ["Name", "Email", "Phone", "Stage", "Roles", "Location", "Free", "Hours a week", "Signed up", "Message", "Your note"],
-    ...people.map((p) => [p.name, p.email, p.phone, STAGES[p.stage], p.roles.join("; "), p.place, p.free.join("; "), p.hours, p.messages[0].at.slice(0, 10), p.messages[0].text, p.note]),
+    ["Name", "Email", "Phone", "Stage", "Roles", "Location", "Free", "Hours a week", "Signed up", "Agreement signed", "Message", "Your note"],
+    ...people.map((p) => [p.name, p.email, p.phone, STAGES[p.stage], p.roles.join("; "), p.place, p.free.join("; "), p.hours, p.messages[0].at.slice(0, 10), p.signed_at?.slice(0, 10) ?? "", p.messages[0].text, p.note]),
   ].map((row) => row.map(cell).join(",")).join("\r\n");
 }

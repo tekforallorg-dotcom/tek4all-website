@@ -33,6 +33,7 @@ Pages and what they are for:
 /privacy - privacy policy
 /safeguarding - Safeguarding Policy: how Tek4All keeps children and adults at risk safe, and how to report a concern. Anyone in danger now should call 112. To report a concern, call the Safeguarding Lead on +234-703-106-4144 or write to the private safeguarding inbox, v.mabia@tekforall.org, never to impact@tekforall.org
 /code-of-conduct - Code of Conduct for everyone who works or volunteers with Tek4All
+/volunteer-agreement - Volunteer Agreement: what volunteers can expect from Tek4All and what Tek4All asks of them
 
 Cost to take part: school tours, community training, youth clubs and teacher programmes run at no cost to beneficiaries. Tek4All funds them through its paid services, partnerships and donations.
 
@@ -48,7 +49,7 @@ Sabitek (sabitek.app) is the learning platform Tek4All built and uses for its tr
 
 Partnering: corporate partnerships aligned with CSR goals; cash or in-kind donations such as laptops, tablets, internet devices and learning materials; volunteering.
 
-Volunteering: roles are remote and flexible. Roles include tech training facilitator, content writer, social media and marketing, graphic designer, research and data analyst, community outreach, programme coordination, mentorship. Volunteers receive a signed certificate and recommendation letter, access to the volunteer community and resources, and mentorship and professional development opportunities.
+Volunteering: roles are remote and flexible. Roles include tech training facilitator, content writer, social media and marketing, graphic designer, research and data analyst, community outreach, programme coordination, mentorship. Volunteers receive a signed certificate and recommendation letter, access to the volunteer community and resources, and mentorship and professional development opportunities. Volunteering is unpaid. Most roles need about 4 hours a week. A person on the team reads each application; people who are approved get an email with a private link to sign the Volunteer Agreement before they start.
 
 Trainer pool: a group of trainers Tek4All contacts when a school, community or organisation needs their skills. Applicants give their skills, availability and a CV (PDF or DOCX, up to 4 MB). Applicants get an email when the application arrives. AI reviews every application, including a check of the applicant's public professional profile, and the applicant agrees to this when applying. Clear matches join straight away. A person decides on everyone else, so AI never rejects anyone. There is no human-only application: AI reads every one first, and then anyone can ask for a person to look at their result by writing to impact@tekforall.org. Tek4All mainly looks for professionals active in their field; teaching experience helps but is not required. Accepted trainers receive an email, and ID and references are checked before a first session. Declined applicants receive an email and can apply again after six months. Joining the pool is not a job offer. Pay and assignment terms are not published, so direct those questions to impact@tekforall.org.`;
 

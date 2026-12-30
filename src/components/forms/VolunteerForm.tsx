@@ -96,6 +96,10 @@ export function VolunteerForm() {
           <Link href="/safeguarding" target="_blank" className="font-medium underline underline-offset-[3px]">Safeguarding Policy</Link> and{" "}
           <Link href="/code-of-conduct" target="_blank" className="font-medium underline underline-offset-[3px]">Code of Conduct</Link>.
         </Consent>
+        <p className="field-help">
+          If we approve your application, we email you our{" "}
+          <Link href="/volunteer-agreement" target="_blank" className="font-medium underline underline-offset-[3px]">Volunteer Agreement</Link> to sign before you start.
+        </p>
       </div>
       <div className="flex flex-col gap-4 md:col-span-2 md:flex-row md:items-center">
         <button type="submit" disabled={status === "loading"} className="btn btn-lg btn-primary">
