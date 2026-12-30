@@ -132,7 +132,7 @@ export function Navbar() {
     <header
       ref={headerRef}
       className={`fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color] duration-300 ${
-        mobileOpen ? "border-pale-silver bg-white" : solid ? "border-pale-silver bg-white/85 backdrop-blur-[18px]" : "border-transparent"
+        mobileOpen ? "border-pale-silver bg-white" : solid ? "border-pale-silver bg-white/95 backdrop-blur-[18px]" : "border-transparent"
       }`}
     >
       <nav aria-label="Main" className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-6">

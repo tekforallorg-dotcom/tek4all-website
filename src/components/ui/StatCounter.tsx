@@ -77,10 +77,10 @@ export function StatCounter({ value, label, tone = "dark" }: StatCounterProps) {
 
   return (
     <div ref={ref} className="text-center">
-      <p className={`font-[family-name:var(--font-heading)] text-4xl md:text-5xl font-bold tabular-nums tracking-tight mb-2 ${numberColor}`}>
+      <p className={`font-heading text-4xl md:text-5xl font-bold tabular-nums tracking-tight mb-2 ${numberColor}`}>
         {displayValue}
       </p>
-      <p className={`text-xs font-medium uppercase tracking-[0.14em] font-[family-name:var(--font-ui)] ${labelColor}`}>
+      <p className={`text-xs font-medium uppercase tracking-[0.14em] font-ui ${labelColor}`}>
         {label}
       </p>
     </div>

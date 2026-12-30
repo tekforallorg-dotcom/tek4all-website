@@ -270,7 +270,7 @@ export function TrainerForm() {
                 type="button"
                 disabled={!canVisit}
                 onClick={() => goTo(i)}
-                className={`w-full border-t-[3px] pb-1 pt-3 text-left text-sm font-medium transition-colors font-ui ${
+                className={`min-h-11 w-full border-t-[3px] pb-1 pt-3 text-left text-sm font-medium transition-colors font-ui ${
                   i <= step ? "border-matte-black text-graphite" : "border-pale-silver text-dark-steel"
                 } ${canVisit ? "cursor-pointer hover:text-matte-black" : ""}`}
               >
