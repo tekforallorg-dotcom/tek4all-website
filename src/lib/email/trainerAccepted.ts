@@ -109,7 +109,7 @@ export function trainerAcceptedEmail(app: AcceptedTrainer, programmes: Suggested
 <div style="display:none;max-height:0;overflow:hidden;mso-hide:all;">What happens next, the details we will match you on, and how to change them.${"&#8203;&nbsp;".repeat(40)}</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#f1f1f1"><tr><td class="o" align="center" style="padding:32px 16px;">
 <table role="presentation" class="c" width="100%" cellpadding="0" cellspacing="0" bgcolor="#ffffff" style="max-width:600px;background:#ffffff;border:1px solid #e5e5e5;border-radius:28px;border-collapse:separate;overflow:hidden;">
-<tr><td class="p" bgcolor="#0a0a0a" style="background:#0a0a0a;padding:36px 44px 8px;">
+<tr><td class="p" bgcolor="#0a0a0a" style="background:#0a0a0a;padding:36px 44px 28px;">
 <a href="${SITE}" style="color:#ffffff;text-decoration:none;"><img src="${SITE}/images/tek4all-logo-white.png" width="116" alt="Tek4All" style="display:block;border:0;height:auto;margin-left:-13px;color:#ffffff;font:600 20px ${FONT};"></a>
 <h1 class="h" style="margin:44px 0 0;font:600 42px/1.08 ${FONT};letter-spacing:-.025em;color:#ffffff;">Welcome to the<br>trainer pool, ${esc(first)}.</h1>
 </td></tr>
