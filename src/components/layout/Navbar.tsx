@@ -237,43 +237,28 @@ export function Navbar() {
       </nav>
 
       {mobileOpen && (
-        <div id="mobile-menu" className="soft-in h-[calc(100dvh-73px)] overflow-y-auto overscroll-contain bg-white px-6 pb-10 pt-2 lg:hidden">
-          <ul>
-            {NAV.map((item) =>
-              "href" in item ? (
-                <li key={item.label} className="border-b border-pale-silver">
-                  <Link
-                    href={item.href}
-                    onClick={() => setMobileOpen(false)}
-                    aria-current={isActive(item.href) ? "page" : undefined}
-                    className="flex min-h-14 items-center text-xl font-semibold tracking-tight text-graphite font-heading"
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              ) : (
-                <li key={item.label} className="border-b border-pale-silver py-4">
-                  <p className="mb-1 text-[13px] font-medium text-dark-steel font-ui">{item.label}</p>
-                  <ul>
-                    {item.children.map((c) => (
-                      <li key={c.href}>
-                        <Link
-                          href={c.href}
-                          onClick={() => setMobileOpen(false)}
-                          aria-current={isActive(c.href) ? "page" : undefined}
-                          className="block py-2.5"
-                        >
-                          <span className="block text-[17px] font-medium text-graphite">{c.label}</span>
-                          <span className="block text-[13px] text-dark-steel">{c.description}</span>
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </li>
-              ),
-            )}
+        <div
+          id="mobile-menu"
+          className="soft-in flex h-[calc(100dvh-73px)] flex-col overflow-y-auto overscroll-contain bg-white px-6 pb-[max(20px,env(safe-area-inset-bottom))] lg:hidden"
+        >
+          <ul className="shrink-0">
+            {NAV.flatMap((item) => ("href" in item ? [item] : item.children)).map((link) => (
+              <li key={link.href} className="border-b border-pale-silver">
+                <Link
+                  href={link.href}
+                  onClick={() => setMobileOpen(false)}
+                  aria-current={isActive(link.href) ? "page" : undefined}
+                  className="flex min-h-[clamp(46px,8dvh,64px)] items-center text-[22px] font-semibold tracking-tight text-matte-black font-heading"
+                >
+                  <span className={isActive(link.href) ? underline : ""}>{link.label}</span>
+                </Link>
+              </li>
+            ))}
           </ul>
-          <div className="mt-7 flex gap-3">
+          <div className="mt-auto flex shrink-0 items-center gap-3 pt-5">
+            <Link href="/partnerships" onClick={() => setMobileOpen(false)} className="btn btn-lg btn-primary min-w-0 flex-1 px-4! whitespace-nowrap">
+              Partner With Us
+            </Link>
             {SOCIAL.map((s) => (
               <a
                 key={s.label}
@@ -281,15 +266,12 @@ export function Navbar() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={s.label}
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-pale-silver text-graphite"
+                className="flex size-[54px] shrink-0 items-center justify-center rounded-full border border-steel text-matte-black"
               >
-                <s.icon size={19} strokeWidth={1.8} />
+                <s.icon size={24} strokeWidth={2} />
               </a>
             ))}
           </div>
-          <Link href="/partnerships" onClick={() => setMobileOpen(false)} className="btn btn-lg btn-primary mt-6 w-full">
-            Partner With Us
-          </Link>
         </div>
       )}
     </header>
