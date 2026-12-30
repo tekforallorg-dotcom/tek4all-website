@@ -29,7 +29,6 @@ Pages and what they are for:
 /gallery - photos from programmes
 /blog - stories and updates
 /contact - contact form and details
-/quest - AI Readiness Quest, a self-assessment for organisations
 /work-with-us - trainer pool application and volunteer form
 /privacy - privacy policy
 

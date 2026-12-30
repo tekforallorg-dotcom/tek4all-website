@@ -8,7 +8,13 @@ const nextConfig: NextConfig = {
     imageSizes: [128, 256, 384],
   },
   async redirects() {
+    // The quest is unfinished, so the live site sends it home. Previews still show it.
+    const unfinished =
+      process.env.VERCEL_ENV === "production"
+        ? [{ source: "/quest/:path*", destination: "/", permanent: false }]
+        : [];
     return [
+      ...unfinished,
       { source: "/our-intiatives", destination: "/programmes", permanent: true },
       { source: "/our-initiatives", destination: "/programmes", permanent: true },
       { source: "/blog-list", destination: "/blog", permanent: true },

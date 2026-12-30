@@ -1,7 +1,7 @@
 import "server-only";
 import { createClient } from "@supabase/supabase-js";
 
-const CHILDREN = { label: "Children & Youth", value: "850+" };
+const CHILDREN = { label: "Children & Youth Reached", value: "850+" };
 
 /**
  * Adds the children and youth figure after People Trained. Once a stat with that label exists
