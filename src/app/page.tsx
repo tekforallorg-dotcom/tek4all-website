@@ -103,6 +103,8 @@ export default async function HomePage() {
         {/* Layered overlay: quiet at the top, matte black where the type sits */}
         <div className="absolute inset-0 gradient-hero" aria-hidden="true" />
         <div className="absolute inset-0 bg-matte-black/20" aria-hidden="true" />
+        {/* The photo ends in solid black, so the fade behind the result cards can carry on from it */}
+        {stats.length > 0 && <div className="absolute inset-x-0 bottom-0 h-40 bg-linear-to-t from-matte-black to-transparent" aria-hidden="true" />}
 
         <div className="relative z-10 mx-auto w-full max-w-7xl px-6 pb-24 pt-44 md:pb-32">
           <h1 className="mb-6 max-w-4xl font-heading text-[clamp(1.94rem,5vw,3.83rem)] font-bold leading-[1.04] tracking-[-0.03em] text-white">
@@ -141,7 +143,7 @@ export default async function HomePage() {
 
       {/* ===== IMPACT STATS (from Supabase) ===== */}
       {stats.length > 0 && (
-        <section className="relative z-10 flow-root bg-soft-white" aria-label="Our results">
+        <section className="stat-band relative z-10 flow-root" aria-label="Our results">
           <div className="mx-auto max-w-7xl px-6">
             <div className="stat-cards">
               {stats.map((stat) => (
@@ -154,8 +156,8 @@ export default async function HomePage() {
         </section>
       )}
 
-      {/* ===== THREE PILLARS: sits close under the result cards, on the same background ===== */}
-      <section className={`bg-soft-white pb-20 md:pb-28 ${stats.length > 0 ? "pt-12 md:pt-14" : "pt-20 md:pt-28"}`}>
+      {/* ===== THREE PILLARS: the fade behind the result cards ends in this background ===== */}
+      <section className={`bg-soft-white pb-20 md:pb-28 ${stats.length > 0 ? "pt-6 md:pt-8" : "pt-20 md:pt-28"}`}>
         <div className="mx-auto max-w-7xl px-6">
           <FadeIn className="mb-14 max-w-2xl">
             <h2 className="mb-4 font-heading text-3xl font-bold tracking-tight text-graphite md:text-[2.6rem]">What We Do</h2>

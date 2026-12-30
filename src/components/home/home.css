@@ -9,17 +9,20 @@
 .hero-button { box-shadow: 4px 5px 0 #525252; transition: transform 0.18s var(--ease-quiet), box-shadow 0.18s var(--ease-quiet), background-color 0.2s, border-color 0.2s; }
 .hero-button:active { transform: translate(3px, 4px); box-shadow: 1px 1px 0 #525252; transition-duration: 0.08s; }
 
-.stat-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 28px; }
-.stat-card { --px: 3px; --dx: 4px; --dy: 4px; padding: 11px 13px 10px; transition: transform 0.2s var(--ease-quiet); }
+/* One fade from the photo's black, behind the cards, to the light background of What We Do. */
+.stat-band { padding-bottom: 60px; background: linear-gradient(#0a0a0a, #1e1e1e 14%, #4a4a4a 32%, #8c8c8c 52%, #c9c9c9 71%, #ebebeb 87%, #f8f8f8); }
+.stat-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+.stat-card { --px: 3px; --dx: 4px; --dy: 4px; padding: 15px 15px 14px; transition: transform 0.2s var(--ease-quiet); }
 
 @media (min-width: 768px) {
   .hero-tiles { grid-template: repeat(8, 1fr) / repeat(12, 1fr); }
   .hero-mark { --px: 5px; --dx: 6px; --dy: 7px; }
   /* Two pairs, centred on the hero's hairline, which carries on below the photo down to them. Moved 2px left to balance the cards' shadow. */
-  .stat-cards { position: relative; left: -2px; grid-template-columns: 1fr 1fr 20px 1fr 1fr; max-width: 853px; margin: 40px auto 0; }
-  .stat-cards::before { content: ""; position: absolute; top: -40px; bottom: 0; left: calc(50% + 2px); width: 1px; transform: translateX(-50%); background: rgba(10, 10, 10, 0.22); }
+  .stat-cards { position: relative; left: -2px; grid-template-columns: 1fr 1fr 20px 1fr 1fr; max-width: 1109px; margin: 12px auto 0; }
+  .stat-cards::before { content: ""; position: absolute; top: -12px; bottom: 0; left: calc(50% + 2px); width: 1px; transform: translateX(-50%); background: linear-gradient(rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.7)); }
   .stat-card:nth-child(3) { grid-column: 4; }
-  .stat-card { padding: 13px 15px 12px; }
+  .stat-band { padding-bottom: 84px; }
+  .stat-card { --px: 4px; --dx: 5px; --dy: 5px; padding: 17px 19px 16px; }
 }
 @media (hover: hover) and (pointer: fine) {
   .stat-card:hover { transform: translate(-2px, -3px); }
