@@ -14,7 +14,7 @@ const EMPTY = {
   skills: [] as string[], other_skills: "", years_experience: "", audiences: [] as string[], teaching_example: "",
   linkedin_url: "", portfolio_url: "",
   slots: [] as string[], hours_per_week: "", employed: null as boolean | null, time_off: "", notice: "", start_date: "",
-  processing: false, ai_consent: null as boolean | null, safeguarding: false,
+  processing: false, ai_consent: false, safeguarding: false,
 };
 type Values = typeof EMPTY;
 
@@ -24,7 +24,7 @@ const LABELS: Record<FieldName | "cv", string> = {
   audiences: "Audiences taught", teaching_example: "Teaching example", linkedin_url: "LinkedIn URL", portfolio_url: "Portfolio URL",
   cv: "CV", slots: "Available times", hours_per_week: "Hours per week", employed: "Currently employed",
   time_off: "Time off work", notice: "Booking notice needed", start_date: "Earliest start date",
-  processing: "Application processing", ai_consent: "Review preference", safeguarding: "Safeguarding",
+  processing: "Application processing", ai_consent: "AI review", safeguarding: "Safeguarding",
 };
 
 const DRAFT_KEY = "tek4all-trainer-draft";
@@ -475,28 +475,19 @@ export function TrainerForm() {
                 </section>
               ))}
             </div>
-            <fieldset className="md:col-span-2" aria-describedby={errors.ai_consent ? "trainer-ai_consent-error" : undefined}>
-              <legend className="field-label">Review preference</legend>
-              <div className="grid gap-3 md:grid-cols-2">
-                {[
-                  { value: true, title: "AI-assisted review", body: "AI services from DeepSeek (China) and Anthropic (USA) read your CV and answers, and search the web for your public professional profile. Strong applications can be accepted straight away. A person decides all others. You are never rejected by AI." },
-                  { value: false, title: "Human-only review", body: "A member of the Tek4All team reads your application. No AI and no profile search. This choice does not count against you, and it may take longer." },
-                ].map((o, i) => (
-                  <label key={o.title} className={`block cursor-pointer rounded-[18px] border p-5 transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-graphite ${v.ai_consent === o.value ? "border-matte-black shadow-[inset_0_0_0_1px_#0a0a0a]" : "border-pale-silver hover:border-steel"}`}>
-                    <span className="flex items-center gap-3 font-medium text-graphite">
-                      <input type="radio" name="trainer-review" id={i === 0 ? fid("ai_consent") : undefined} checked={v.ai_consent === o.value} onChange={() => set({ ai_consent: o.value })} className="h-5 w-5 accent-matte-black" />
-                      {o.title}
-                    </span>
-                    <span className="mt-2 block text-sm leading-relaxed text-dark-steel">{o.body}</span>
-                  </label>
-                ))}
-              </div>
-              <FieldError id="trainer-ai_consent-error">{errors.ai_consent}</FieldError>
-            </fieldset>
+            <section className="rounded-[18px] border border-graphite p-5 md:col-span-2 md:p-6">
+              <h4 className="text-base font-semibold text-graphite">How we review applications</h4>
+              <p className="mt-2 max-w-[72ch] text-sm leading-relaxed text-dark-steel">
+                AI services from DeepSeek (China) and Anthropic (USA) read your answers and CV, and search the web for your public professional profile. Clear matches join the pool straight away. A person decides on everyone else, so AI never turns anyone down. You can ask for a person to look at any result by writing to impact@tekforall.org.
+              </p>
+            </section>
             <div className="space-y-2 md:col-span-2">
               <Consent id={fid("processing")} checked={v.processing} error={errors.processing} onChange={(c) => set({ processing: c })}>
                 I agree to Tek4All using these details to handle my application, as set out in the{" "}
                 <Link href="/privacy" target="_blank" className="font-medium underline underline-offset-[3px]">Privacy Policy</Link>.
+              </Consent>
+              <Consent id={fid("ai_consent")} checked={v.ai_consent} error={errors.ai_consent} onChange={(c) => set({ ai_consent: c })}>
+                I agree to this AI review of my application and public professional profile.
               </Consent>
               <Consent id={fid("safeguarding")} checked={v.safeguarding} error={errors.safeguarding} onChange={(c) => set({ safeguarding: c })}>
                 I agree to the Tek4All safeguarding policy and code of conduct.

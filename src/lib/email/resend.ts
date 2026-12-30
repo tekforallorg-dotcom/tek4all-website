@@ -5,6 +5,7 @@ interface Email {
   subject: string;
   html: string;
   text: string;
+  reply_to?: string;
   idempotencyKey: string;
 }
 

@@ -1,9 +1,16 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { redirect } from "next/navigation";
+import { after } from "next/server";
+import { Briefcase } from "lucide-react";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { createServiceClient } from "@/lib/supabase/service";
 import type { TrainerApplication } from "@/lib/trainers/schema";
+import { CASES } from "@/lib/trainers/benchmark";
+import { resumeReviews } from "@/lib/trainers/review";
+import { ACCEPT_CONFIDENCE, ACCEPT_SCORE } from "@/lib/trainers/rules";
 import { Connections } from "./Connections";
+import { EngineTest } from "./EngineTest";
 import { TrainerPool } from "./TrainerPool";
 
 export const metadata: Metadata = { title: "Trainer Pool", robots: { index: false } };
@@ -36,15 +43,21 @@ export default async function TrainersPage() {
   if (profile?.role !== "super_admin") redirect("/admin");
 
   const { trainers, problem } = await load();
+  // Finishes any review that a service outage or a timeout cut short.
+  after(() => resumeReviews(trainers));
   return (
     <div>
-      <div className="mb-8">
+      <div className="mb-8 flex flex-wrap items-end justify-between gap-5">
+        <div>
         <h1 className="text-3xl font-bold tracking-tight text-graphite">Trainer Pool</h1>
         <p className="mt-2 max-w-2xl text-dark-steel">
-          Ranked by review score. The AI admits strong applicants above 70% confidence and leaves everyone else to you.
+          Ranked by score. A score of {ACCEPT_SCORE} or more, with over {ACCEPT_CONFIDENCE}% confidence and no warnings, joins automatically. Everyone else waits for you.
         </p>
+        </div>
+        <Link href="/admin/trainers/jobs" className="btn btn-sm btn-primary"><Briefcase size={16} /> Find trainers for a job</Link>
       </div>
       {problem ? <p role="alert" className="card max-w-2xl text-graphite">{problem}</p> : <TrainerPool trainers={trainers} />}
+      <EngineTest cases={CASES.map(({ id, label }) => ({ id, label }))} />
       <Connections />
     </div>
   );

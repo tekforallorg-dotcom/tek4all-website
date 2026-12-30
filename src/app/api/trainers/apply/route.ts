@@ -1,7 +1,9 @@
 import { after, NextResponse } from "next/server";
 import { clientIp, sameOrigin, withinLimits } from "@/lib/rateLimit";
 import { createServiceClient } from "@/lib/supabase/service";
+import { sendReceived } from "@/lib/trainers/notices";
 import { reviewApplication } from "@/lib/trainers/review";
+import { reapplyFrom } from "@/lib/trainers/rules";
 import { detectCvKind, MAX_CV_BYTES, validateApplication } from "@/lib/trainers/schema";
 
 export const maxDuration = 300;
@@ -55,12 +57,24 @@ export async function POST(request: Request) {
 
   try {
     const db = createServiceClient();
-    const existing = await db.from("trainer_applications").select("id").eq("email", data.email).maybeSingle();
+    const existing = await db
+      .from("trainer_applications")
+      .select("id, status, decided_at")
+      .eq("email", data.email)
+      .order("created_at", { ascending: false });
     if (existing.error) throw existing.error;
-    if (existing.data?.id === id) return NextResponse.json({ ok: true, reference: id.slice(0, 8).toUpperCase() });
-    if (existing.data) {
+    if (existing.data.some((a) => a.id === id)) return NextResponse.json({ ok: true, reference: id.slice(0, 8).toUpperCase() });
+    if (existing.data.some((a) => a.status !== "declined")) {
       return fail(409, "We already have an application from this email. To update it, write to impact@tekforall.org.", {
         email: "We already have an application from this email.",
+      });
+    }
+    const declinedAt = existing.data.map((a) => a.decided_at).filter(Boolean).sort().at(-1);
+    const from = declinedAt && reapplyFrom(declinedAt);
+    if (from && from > new Date()) {
+      const day = from.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Africa/Lagos" });
+      return fail(409, `You can apply again from ${day}. If something important has changed, write to impact@tekforall.org.`, {
+        email: `You can apply again from ${day}.`,
       });
     }
 
@@ -105,6 +119,8 @@ export async function POST(request: Request) {
     return fail(500, "Submission failed. Your entries are still here. Try again.");
   }
 
+  // Separate, so a slow email never holds up the review and a failed review never stops the email.
+  after(() => sendReceived(id));
   after(() => reviewApplication(id));
   return NextResponse.json({ ok: true, reference: id.slice(0, 8).toUpperCase() });
 }

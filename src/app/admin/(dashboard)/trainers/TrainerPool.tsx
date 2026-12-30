@@ -5,6 +5,7 @@ import Image from "next/image";
 import { AlertCircle, Check, RefreshCw, Search, X } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { DAYS, NOTICE, SKILLS, TIMES, type TrainerApplication } from "@/lib/trainers/schema";
+import { LANES, laneOf, type Lane } from "@/lib/trainers/rules";
 import type { ActionResult } from "./actions";
 import { TrainerCard } from "./TrainerCard";
 
@@ -39,10 +40,15 @@ export function TrainerPool({ trainers }: { trainers: TrainerApplication[] }) {
   const router = useRouter();
   const waiting = trainers.filter(VIEWS.review.match).length;
   const [view, setView] = useState<View>(waiting ? "review" : "pool");
+  const [lane, setLane] = useState<Lane | "">("");
   const [filters, setFilters] = useState(NONE);
   const [result, setResult] = useState<ActionResult | null>(null);
   const filtered = useMemo(() => trainers.filter((t) => matches(t, filters)), [trainers, filters]);
-  const shown = filtered.filter(VIEWS[view].match);
+  const inView = filtered.filter(VIEWS[view].match);
+  const lanes = view === "review" ? (Object.keys(LANES) as Lane[]).map((l) => ({ lane: l, count: inView.filter((t) => laneOf(t) === l).length })).filter((l) => l.count) : [];
+  // A group that has emptied falls back to showing everyone.
+  const picked = lanes.some((l) => l.lane === lane) ? lane : "";
+  const shown = picked ? inView.filter((t) => laneOf(t) === picked) : inView;
   const active = Object.values(filters).some(Boolean);
 
   const select = (key: keyof typeof NONE, label: string, any: string, options: readonly (readonly [string, string])[]) => (
@@ -90,6 +96,16 @@ export function TrainerPool({ trainers }: { trainers: TrainerApplication[] }) {
         )}
       </div>
 
+      {lanes.length > 0 && (
+        <div className="mb-6 flex flex-wrap items-center gap-2" role="group" aria-label="Suggested decision">
+          <button type="button" className="chip" aria-pressed={!picked} onClick={() => setLane("")}>All waiting</button>
+          {lanes.map((l) => (
+            <button key={l.lane} type="button" className="chip" aria-pressed={picked === l.lane} onClick={() => setLane(l.lane)}>
+              {LANES[l.lane].label} <span className="tabular-nums opacity-70">{l.count}</span>
+            </button>
+          ))}
+        </div>
+      )}
       <p role="status" className="sr-only">{shown.length} shown</p>
       <div role="status" className="fixed bottom-6 left-1/2 z-50 w-[min(560px,calc(100vw-32px))] -translate-x-1/2 empty:hidden">
         {result && (

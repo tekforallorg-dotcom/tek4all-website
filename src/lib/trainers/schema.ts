@@ -79,7 +79,7 @@ const fields = {
   start_date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Choose today or a future date.").refine((d) => !Number.isNaN(Date.parse(d)) && d >= todayInLagos(), "Choose today or a future date."),
 
   processing: z.literal(true, "Please confirm application processing."),
-  ai_consent: z.boolean("Choose a review preference."),
+  ai_consent: z.literal(true, "Please agree to the AI review so we can process your application."),
   safeguarding: z.literal(true, "Please accept the safeguarding policy and code of conduct."),
 };
 
@@ -131,10 +131,24 @@ export function detectCvKind(bytes: Uint8Array): "pdf" | "docx" | null {
 export type TrainerStatus = "received" | "reviewing" | "needs_review" | "accepted" | "declined";
 
 export interface AiReview {
-  criteria: { name: string; score: number; evidence: string }[];
+  criteria: {
+    name: string;
+    score: number;
+    evidence: string;
+    /** The rest is missing on reviews made before the two-reviewer engine. */
+    weight?: number;
+    quote?: string;
+    proven?: boolean;
+    levels?: number[];
+    settled?: boolean;
+  }[];
   strengths: string[];
   concerns: string[];
   flags: string[];
+  /** Why it was or was not admitted automatically. */
+  reasons?: string[];
+  /** What lowered the confidence, and by how much. */
+  doubts?: { reason: string; points: number }[];
   public_profile: string;
   sources: { title: string; url: string }[];
   model: string;
@@ -181,4 +195,8 @@ export interface TrainerApplication {
   ai_error: string | null;
   email_sent_at: string | null;
   email_error: string | null;
+  ai_attempts: number;
+  cv_hash: string | null;
+  checks: Partial<Record<"id" | "references", { by: string; at: string }>> | null;
+  decline_email_sent_at: string | null;
 }

@@ -23,7 +23,7 @@ const RECEIVE = [
 
 const POOL_STEPS = [
   { title: "Apply", body: "Tell us what you teach, when you are free and how much notice you need. Attach your CV." },
-  { title: "Review", body: "Choose an AI-assisted review or a human-only one. The AI can welcome you in, but it can never turn you away." },
+  { title: "Review", body: "AI reads every application first. It can welcome you in, but only a person can turn you down." },
   { title: "Join", body: "Once accepted, you get a welcome email and your profile joins the pool." },
   { title: "Teach", body: "When a school, community or organisation needs your skills, we check your availability first." },
 ];

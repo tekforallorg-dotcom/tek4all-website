@@ -3,7 +3,8 @@
 import { useState, useTransition } from "react";
 import { AlertCircle, Check, ChevronDown, ExternalLink, FileText, Mail, RotateCw, X } from "lucide-react";
 import { DAYS, DELIVERY, NOTICE, TIMES, type TrainerApplication } from "@/lib/trainers/schema";
-import { approveTrainer, declineTrainer, openCv, rerunReview, resendWelcome, type ActionResult } from "./actions";
+import { CHECKS, cleared, CRITERIA, flagText, LANES, laneOf, reasonsFor, type CheckName, type CriterionName } from "@/lib/trainers/rules";
+import { approveTrainer, declineTrainer, openCv, removeTrainer, rerunReview, resendDecline, resendWelcome, setCheck, type ActionResult } from "./actions";
 
 interface TrainerCardProps {
   trainer: TrainerApplication;
@@ -15,6 +16,8 @@ interface TrainerCardProps {
 const STATUS = { received: "Received", reviewing: "AI is reviewing", needs_review: "Needs your decision", accepted: "In the pool", declined: "Declined" } as const;
 const words = (key: string) => key.charAt(0).toUpperCase() + key.slice(1).replace(/_/g, " ");
 const date = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "Africa/Lagos" });
+
+const undecided = (t: TrainerApplication) => t.status === "received" || t.status === "needs_review";
 
 function workNote(t: TrainerApplication) {
   if (!t.employed) return "Not currently employed";
@@ -60,8 +63,11 @@ export function TrainerCard({ trainer: t, rank, onResult }: TrainerCardProps) {
   const [declining, setDeclining] = useState(false);
   const [pending, start] = useTransition();
   const review = t.ai_review;
+  const lane = undecided(t) ? LANES[laneOf(t)] : null;
+  const reasons = reasonsFor(t);
+  const safe = cleared(t);
   const setResult = (r: ActionResult) => onResult({ ...r, message: `${t.full_name}: ${r.message}` });
-  const undecided = t.status === "received" || t.status === "needs_review";
+  const waiting = undecided(t);
 
   const run = (action: (id: string) => Promise<ActionResult>) =>
     start(async () => {
@@ -119,13 +125,50 @@ export function TrainerCard({ trainer: t, rank, onResult }: TrainerCardProps) {
         </ul>
 
         {t.ai_summary && <p className="mt-4 text-[15px] leading-relaxed text-dark-steel">{t.ai_summary}</p>}
-        {review && review.flags.length > 0 && (
-          <div className="mt-4 rounded-[14px] border border-graphite p-4 text-sm text-graphite">
-            <p className="flex items-center gap-2 font-medium"><AlertCircle size={16} /> {undecided ? "Check before deciding" : "Flagged by the AI"}</p>
-            <ul className="mt-1.5 list-disc space-y-1 pl-9">{review.flags.map((f) => <li key={f}>{words(f)}</li>)}</ul>
+        {lane && t.ai_score !== null && (
+          <div className="mt-5 rounded-[14px] border border-graphite p-4 text-sm text-graphite">
+            <p className="flex items-center gap-2 text-[15px] font-semibold">
+              {review && review.flags.length > 0 && <AlertCircle size={16} />} {lane.label}
+            </p>
+            <p className="mt-1 leading-relaxed text-dark-steel">{lane.advice}</p>
+            {reasons.length > 0 && (
+              <>
+                <p className="mt-3 font-medium">Why it was not admitted automatically</p>
+                <ul className="mt-1 list-disc space-y-1 pl-5 leading-relaxed text-dark-steel">{reasons.map((r) => <li key={r}>{r}</li>)}</ul>
+              </>
+            )}
+            {review && review.concerns.length > 0 && (
+              <>
+                <p className="mt-3 font-medium">Ask them</p>
+                <ul className="mt-1 list-disc space-y-1 pl-5 leading-relaxed text-dark-steel">{review.concerns.slice(0, 3).map((c) => <li key={c}>{c}</li>)}</ul>
+              </>
+            )}
           </div>
         )}
-        {!t.ai_consent && <p className="mt-4 text-sm text-dark-steel">Asked for a human-only review. No AI has read this application.</p>}
+        {!lane && review && review.flags.length > 0 && (
+          <div className="mt-4 rounded-[14px] border border-graphite p-4 text-sm text-graphite">
+            <p className="flex items-center gap-2 font-medium"><AlertCircle size={16} /> Flagged by the review</p>
+            <ul className="mt-1.5 list-disc space-y-1 pl-9">{review.flags.map((f) => <li key={f}>{flagText(f)}</li>)}</ul>
+          </div>
+        )}
+        {t.status === "accepted" && (
+          <fieldset className="mt-5 rounded-[14px] bg-soft-white p-4 ring-1 ring-inset ring-pale-silver">
+            <legend className="sr-only">Safety checks</legend>
+            <p className="text-sm font-medium text-graphite">{safe ? "Checks done. Can work with children." : "Checks not done. Keep away from children until both are ticked."}</p>
+            <div className="mt-2 flex flex-wrap gap-x-7 gap-y-1">
+              {(Object.keys(CHECKS) as CheckName[]).map((c) => {
+                const done = t.checks?.[c];
+                return (
+                  <label key={c} className="flex min-h-11 cursor-pointer items-center gap-2.5 text-sm text-graphite">
+                    <input type="checkbox" className="h-5 w-5 accent-matte-black" checked={!!done} disabled={pending} onChange={(e) => { const on = e.target.checked; run((id) => setCheck(id, c, on)); }} />
+                    <span>{CHECKS[c]}{done && <span className="block text-[13px] text-dark-steel">{done.by}, {date(done.at)}</span>}</span>
+                  </label>
+                );
+              })}
+            </div>
+          </fieldset>
+        )}
+        {!t.ai_consent && <p className="mt-4 text-sm text-dark-steel">Applied before the AI review became part of applying. No AI has read this application.</p>}
         {t.status === "accepted" && t.email_error && !t.email_sent_at && (
           <p className="mt-4 flex items-start gap-2 text-sm font-medium text-graphite"><AlertCircle size={16} className="mt-0.5 shrink-0" /> The welcome email has not been sent. Open Details to try again.</p>
         )}
@@ -143,16 +186,16 @@ export function TrainerCard({ trainer: t, rank, onResult }: TrainerCardProps) {
       </div>
 
       <div className="flex flex-wrap items-center gap-2 border-t border-pale-silver px-5 py-4 md:px-7">
-        {(undecided || t.status === "declined") && (
+        {(waiting || t.status === "declined") && (
           <button type="button" disabled={pending} onClick={() => run(approveTrainer)} className="btn btn-sm btn-primary"><Check size={16} /> {pending ? "Working" : "Approve and email"}</button>
         )}
-        {(undecided || t.status === "accepted") && !declining && (
+        {(waiting || t.status === "accepted") && !declining && (
           <button type="button" disabled={pending} onClick={() => setDeclining(true)} className="btn btn-sm btn-secondary"><X size={16} /> {t.status === "accepted" ? "Remove" : "Decline"}</button>
         )}
         {declining && (
           <span className="flex items-center gap-2 text-sm text-graphite">
-            {t.status === "accepted" ? "Remove from the pool?" : "Decline this application?"}
-            <button type="button" autoFocus disabled={pending} onClick={() => run(declineTrainer)} className="btn btn-sm btn-primary">Yes</button>
+            {t.status === "accepted" ? "Remove from the pool? No email is sent." : "Decline and email them?"}
+            <button type="button" autoFocus disabled={pending} onClick={() => run(t.status === "accepted" ? removeTrainer : declineTrainer)} className="btn btn-sm btn-primary">Yes</button>
             <button type="button" onClick={() => setDeclining(false)} className="btn btn-sm btn-secondary">Cancel</button>
           </span>
         )}
@@ -170,6 +213,7 @@ export function TrainerCard({ trainer: t, rank, onResult }: TrainerCardProps) {
             <Fact label="Can start">{date(t.start_date)}</Fact>
             <Fact label="Applied">{date(t.created_at)}</Fact>
             {t.decided_at && <Fact label="Decision">{t.decided_by}, {date(t.decided_at)}</Fact>}
+            {t.status === "declined" && t.decline_email_sent_at && <Fact label="Decline email">Sent {date(t.decline_email_sent_at)}</Fact>}
             {t.status === "accepted" && <Fact label="Welcome email">{t.email_sent_at ? `Sent ${date(t.email_sent_at)}` : `Not sent. ${t.email_error ?? ""}`}</Fact>}
           </dl>
 
@@ -180,15 +224,33 @@ export function TrainerCard({ trainer: t, rank, onResult }: TrainerCardProps) {
 
           {review && (
             <section>
-              <h3 className="text-base font-semibold text-graphite">How the AI scored it</h3>
+              <h3 className="text-base font-semibold text-graphite">How the score was worked out</h3>
+              {review.reasons && <p className="mt-1 max-w-[68ch] text-sm leading-relaxed text-dark-steel">Two AI reviewers marked this separately against the same guide. The system checked every quote against the application, then added up the marks. 70 means good enough.</p>}
               <ul className="mt-3 divide-y divide-pale-silver border-y border-pale-silver">
                 {review.criteria.map((c) => (
-                  <li key={c.name} className="grid gap-x-6 gap-y-1 py-3.5 text-sm sm:grid-cols-[170px_1fr]">
-                    <span className="flex justify-between font-medium text-graphite">{words(c.name)} <span className="tabular-nums">{c.score}</span></span>
-                    <span className="leading-relaxed text-dark-steel">{c.evidence}</span>
+                  <li key={c.name} className="grid gap-x-6 gap-y-1.5 py-3.5 text-sm sm:grid-cols-[210px_1fr]">
+                    <div>
+                      <p className="flex justify-between font-medium text-graphite">{CRITERIA[c.name as CriterionName]?.label ?? words(c.name)} <span className="tabular-nums">{c.score}</span></p>
+                      <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-pale-silver"><div className="h-full rounded-full bg-matte-black" style={{ width: `${c.score}%` }} /></div>
+                      {c.weight && <p className="mt-1.5 text-[13px] text-dark-steel">Counts for {c.weight}%</p>}
+                    </div>
+                    <div className="leading-relaxed text-dark-steel">
+                      <p>{c.evidence}</p>
+                      {c.quote && c.proven && <p className="mt-1.5 border-l-2 border-graphite pl-3 text-graphite">&ldquo;{c.quote}&rdquo;</p>}
+                      {c.proven === false && <p className="mt-1 text-[13px]">No matching quote was found, so this mark counts for less confidence.</p>}
+                      {c.settled && <p className="mt-1 text-[13px]">The two reviewers disagreed, and a third look settled it.</p>}
+                    </div>
                   </li>
                 ))}
               </ul>
+              {review.doubts && (
+                <div className="mt-5 text-sm">
+                  <h4 className="text-sm font-semibold text-graphite">Why the confidence is {t.ai_confidence}%</h4>
+                  {review.doubts.length ? (
+                    <ul className="mt-1.5 max-w-xl space-y-1 text-dark-steel">{review.doubts.map((d) => <li key={d.reason} className="flex justify-between gap-6"><span>{d.reason}</span><span className="tabular-nums">minus {d.points}</span></li>)}</ul>
+                  ) : <p className="mt-1.5 text-dark-steel">Both reviewers agreed and every quote checked out.</p>}
+                </div>
+              )}
               <div className="mt-5 grid gap-6 text-sm sm:grid-cols-2">
                 {([["Strengths", review.strengths], ["Questions to ask", review.concerns]] as const).map(([title, items]) => items.length > 0 && (
                   <div key={title}>
@@ -218,6 +280,9 @@ export function TrainerCard({ trainer: t, rank, onResult }: TrainerCardProps) {
             {t.portfolio_url && <a href={t.portfolio_url} target="_blank" rel="noopener noreferrer nofollow" className="btn btn-sm btn-secondary">Portfolio <ExternalLink size={15} /></a>}
             {t.ai_consent && t.status !== "accepted" && t.status !== "declined" && (
               <button type="button" disabled={pending} onClick={() => run(rerunReview)} className="btn btn-sm btn-secondary"><RotateCw size={15} /> Run AI review again</button>
+            )}
+            {t.status === "declined" && !t.decline_email_sent_at && !t.email_sent_at && (
+              <button type="button" disabled={pending} onClick={() => run(resendDecline)} className="btn btn-sm btn-secondary"><Mail size={15} /> Send decline email</button>
             )}
             {t.status === "accepted" && !t.email_sent_at && (
               <button type="button" disabled={pending} onClick={() => run(resendWelcome)} className="btn btn-sm btn-secondary"><Mail size={15} /> Send welcome email</button>

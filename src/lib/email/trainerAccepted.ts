@@ -81,7 +81,7 @@ export function trainerAcceptedEmail(app: AcceptedTrainer, programmes: Suggested
   const steps: [string, string][] = [
     ["We contact you about a session", "When a school, community or organisation needs what you teach, we email or call you with the date, place, audience and terms."],
     ["You decide", "Say yes or no to each one. Saying no does not affect your place in the pool."],
-    ["We prepare with you", "Before your first session we agree the plan and go through our safeguarding policy and code of conduct."],
+    ["We prepare with you", "Before your first session we agree the terms and the plan, check your ID and references, and go through our safeguarding policy and code of conduct."],
   ];
   const intro = "We have reviewed your application, and you are now part of the Tek4All trainer pool. Thank you for offering your time.";
   const about = background(app);

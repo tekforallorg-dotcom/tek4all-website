@@ -73,10 +73,10 @@ export default function PrivacyPage() {
 
               <h3>3.1 AI Review of Trainer Pool Applications</h3>
               <p>
-                When you apply to the trainer pool you choose between an AI-assisted review and a human-only review. If you choose the AI-assisted review, two AI services do the work. DeepSeek, based in China, searches the web for your public professional profile using your name, city, skills, and any links you give us, then drafts an assessment from your answers and the text of your CV. We remove email addresses and phone numbers from that text first. Anthropic, based in the United States, then reads your answers and your full CV, checks the draft, and gives a score and a summary to our team. If one service is unavailable, the other does the whole review.
+                Two AI services review every application to the trainer pool, and we ask for your agreement before you apply. DeepSeek, based in China, searches the web for your public professional profile using your name, city, skills, and any links you give us. If it is unavailable, Anthropic, based in the United States, does this search instead. DeepSeek and Anthropic then each mark your answers and the text of your CV separately against the same written guide, and our system combines the two into a score, a confidence level and a summary for our team. We remove your name, email addresses and phone numbers from that text as far as we can first. If your CV is a scan with no text in it, Anthropic reads the file itself.
               </p>
               <p>
-                Where the AI is confident and finds nothing that needs checking, you may be accepted into the pool automatically. It never declines an application: a member of our team decides every other case. You may ask for a person to look again at any result, or withdraw your consent, by writing to <a href="mailto:impact@tekforall.org">impact@tekforall.org</a>.
+                Where the score and confidence are high enough and nothing needs checking, you may be accepted into the pool automatically. AI never declines an application: a member of our team decides every other case. If we decline yours, we email you, and you may apply again after six months. You may ask for a person to look again at any result, or withdraw your consent, by writing to <a href="mailto:impact@tekforall.org">impact@tekforall.org</a>.
               </p>
 
               <h3>3.2 Website Assistant</h3>
@@ -86,7 +86,7 @@ export default function PrivacyPage() {
 
               <h3>3.3 Where These AI Services Handle Data</h3>
               <p>
-                DeepSeek states that it stores and processes personal data in the People&apos;s Republic of China, and that it may use data to improve its services and models. Anthropic processes data in the United States and other countries. If you do not want your application sent to either service, choose the human-only review. If you do not want your questions sent to them, please <a href="mailto:impact@tekforall.org">email us</a> instead of using the assistant.
+                DeepSeek states that it stores and processes personal data in the People&apos;s Republic of China, and that it may use data to improve its services and models. Anthropic processes data in the United States and other countries. If you do not want your application sent to either service, please do not use the application form. <a href="mailto:impact@tekforall.org">Email us</a> about other ways to work with us. If you do not want your questions sent to them, please <a href="mailto:impact@tekforall.org">email us</a> instead of using the assistant.
               </p>
 
               <h2>4. Legal Basis for Processing</h2>
