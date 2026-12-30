@@ -1,3 +1,4 @@
+import { PHONE_RE, toInternational } from "@/lib/phone";
 import { z } from "zod";
 
 export const NIGERIAN_STATES = [
@@ -46,7 +47,6 @@ const httpsUrl = (message: string, ok: (u: URL) => boolean = () => true) =>
     }
   }, message);
 
-export const PHONE_RE = /^\+\d{7,15}$/;
 const nameField = z.string().trim().min(2, "Enter 2 to 100 characters.").max(100, "Enter 2 to 100 characters.");
 const emailField = z.string().trim().toLowerCase().max(200).pipe(z.email("Enter a valid email."));
 
@@ -57,7 +57,7 @@ function todayInLagos() {
 const fields = {
   full_name: nameField,
   email: emailField,
-  phone: z.string().transform((v) => v.replace(/[\s()-]/g, "")).pipe(z.string().regex(PHONE_RE, "Enter a valid international number, for example +234 803 000 0000.")),
+  phone: z.string().transform(toInternational).pipe(z.string().regex(PHONE_RE, "Enter a valid international number, for example +234 803 000 0000.")),
   city: z.string().trim().min(2, "Enter 2 to 80 characters.").max(80, "Enter 2 to 80 characters."),
   state: z.enum(NIGERIAN_STATES, "Choose a state or FCT."),
   delivery: z.enum(["in_person", "online", "both"], "Choose a delivery mode."),

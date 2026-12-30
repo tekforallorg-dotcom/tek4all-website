@@ -5,15 +5,17 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Consent, describe, Field } from "@/components/forms/Field";
 import { FormStatus } from "@/components/ui/FormStatus";
+import { PHONE_RE, toInternational } from "@/lib/phone";
 import { createClient } from "@/lib/supabase/client";
 
-const EMPTY = { name: "", email: "", about: "", processing: false, safeguarding: false };
+const EMPTY = { name: "", email: "", phone: "", about: "", processing: false, safeguarding: false };
 type Errors = Partial<Record<keyof typeof EMPTY, string>>;
 
 function check(v: typeof EMPTY): Errors {
   const e: Errors = {};
   if (v.name.trim().length < 2 || v.name.trim().length > 100) e.name = "Enter 2 to 100 characters.";
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email.trim())) e.email = "Enter a valid email.";
+  if (!PHONE_RE.test(toInternational(v.phone))) e.phone = "Enter a valid phone number, for example 0803 000 0000.";
   if (v.about.trim().length < 20 || v.about.trim().length > 500) e.about = "Enter 20 to 500 characters.";
   if (!v.processing) e.processing = "Please confirm application processing.";
   if (!v.safeguarding) e.safeguarding = "Please accept the safeguarding policy and code of conduct.";
@@ -42,7 +44,7 @@ export function VolunteerForm() {
     setStatus("loading");
     const { error } = await createClient().from("form_submissions").insert({
       form_type: "volunteer",
-      data: { name: values.name.trim(), email: values.email.trim(), about: values.about.trim() },
+      data: { name: values.name.trim(), email: values.email.trim(), phone: toInternational(values.phone), about: values.about.trim() },
     });
     setStatus(error ? "error" : "success");
     if (!error) setValues(EMPTY);
@@ -50,11 +52,14 @@ export function VolunteerForm() {
 
   return (
     <form onSubmit={submit} noValidate className="grid gap-6 md:grid-cols-2">
-      <Field id="volunteer-name" label="Full name" error={errors.name}>
+      <Field id="volunteer-name" label="Full name" error={errors.name} className="md:col-span-2">
         <input {...describe("volunteer-name", errors.name)} className="field" autoComplete="name" maxLength={100} value={values.name} onChange={(e) => set("name", e.target.value)} />
       </Field>
       <Field id="volunteer-email" label="Email" error={errors.email}>
         <input {...describe("volunteer-email", errors.email)} type="email" className="field" autoComplete="email" maxLength={200} value={values.email} onChange={(e) => set("email", e.target.value)} />
+      </Field>
+      <Field id="volunteer-phone" label="Phone" help="We use this to reach you when there is work. Outside Nigeria, include the country code." error={errors.phone}>
+        <input {...describe("volunteer-phone", errors.phone, "help")} type="tel" className="field" autoComplete="tel" maxLength={24} value={values.phone} onChange={(e) => set("phone", e.target.value)} />
       </Field>
       <Field id="volunteer-about" label="How would you like to help?" help="Describe your interests and availability." error={errors.about} className="md:col-span-2">
         <textarea {...describe("volunteer-about", errors.about, "help")} className="field" maxLength={500} value={values.about} onChange={(e) => set("about", e.target.value)} />

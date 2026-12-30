@@ -67,7 +67,7 @@ async function currentProgrammes(): Promise<string> {
 const languageRule = (lang: BotLang) =>
   lang === "en"
     ? `Language: reply in the language the visitor writes in, including Nigerian Pidgin, Hausa, Yoruba and Igbo; otherwise use plain, warm English. Keep names, numbers, links and email addresses exactly as they appear below in every language.`
-    : `Language: the visitor chose ${LANG_NAMES[lang].english} on the page. Reply in natural, everyday ${LANG_NAMES[lang].english} unless they write in a different language, in which case use theirs. Keep names, numbers, links and email addresses exactly as they appear below in every language.`;
+    : `Language: the visitor chose ${LANG_NAMES[lang].english} on the page. Every reply must be in natural, everyday ${LANG_NAMES[lang].english}, even when they write in English or another language, and even when earlier messages are in another language. Never add a translation. Keep names, numbers, links and email addresses exactly as they appear below in every language.`;
 
 export async function botSystemPrompt(lang: BotLang = "en"): Promise<string> {
   return `You are the Tek4All assistant on tekforall.org. You answer questions about Tek4All and its programmes, and nothing else.
