@@ -187,7 +187,7 @@ export default async function HomePage() {
                 <FadeIn key={prog.id} delay={i * 0.1} className="h-full">
                   <Link
                     href={`/programmes/${prog.slug}`}
-                    className="group flex h-full flex-col overflow-hidden rounded-[22px] border border-pale-silver bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-lift"
+                    className="group flex h-full flex-col overflow-hidden rounded-[22px] border border-pale-silver bg-white card-link hover:border-matte-black"
                   >
                     <div className="relative aspect-[16/10] overflow-hidden bg-light-gray">
                       {prog.cover_image_url ? (
@@ -376,7 +376,7 @@ export default async function HomePage() {
                 <FadeIn key={post.id} delay={i * 0.1} className="h-full">
                   <Link
                     href={`/blog/${post.slug}`}
-                    className="group flex h-full flex-col overflow-hidden rounded-[22px] border border-pale-silver bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-lift"
+                    className="group flex h-full flex-col overflow-hidden rounded-[22px] border border-pale-silver bg-white card-link hover:border-matte-black"
                   >
                     <div className="relative aspect-video overflow-hidden bg-light-gray">
                       {post.cover_image_url && (
@@ -422,7 +422,7 @@ export default async function HomePage() {
                     href={post.external_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group relative block overflow-hidden rounded-[18px] border border-pale-silver bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-lift"
+                    className="group relative block overflow-hidden rounded-[18px] border border-pale-silver bg-white card-link hover:border-matte-black"
                   >
                     <div className="relative aspect-square bg-soft-white">
                       {post.image_url ? (

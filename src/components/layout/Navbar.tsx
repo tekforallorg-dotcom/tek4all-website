@@ -132,7 +132,7 @@ export function Navbar() {
     <header
       ref={headerRef}
       className={`fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color] duration-300 ${
-        mobileOpen ? "border-pale-silver bg-white" : solid ? "border-pale-silver bg-white/95 backdrop-blur-[18px]" : "border-transparent"
+        mobileOpen ? "border-pale-silver bg-white" : solid ? "border-pale-silver bg-white" : "border-transparent"
       }`}
     >
       <nav aria-label="Main" className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-6">
@@ -183,16 +183,16 @@ export function Navbar() {
                 </button>
                 {open && (
                   <div id={`nav-${id}`} className="absolute left-1/2 top-full w-[336px] -translate-x-1/2 pt-2">
-                    <ul className="pop-in rounded-[22px] border border-pale-silver bg-gradient-to-b from-white to-soft-white p-2 shadow-lift">
+                    <ul className="pop-in rounded-2xl border-2 border-matte-black bg-white p-1.5 shadow-[4px_5px_0_#525252]">
                       {item.children.map((c) => (
                         <li key={c.href}>
                           <Link
                             href={c.href}
                             aria-current={isActive(c.href) ? "page" : undefined}
                             onClick={() => setMenu(null)}
-                            className="block rounded-[14px] px-3.5 py-3 transition-colors hover:bg-pale-silver/50"
+                            className="block rounded-[10px] px-3.5 py-3 transition-colors hover:bg-pale-silver/60"
                           >
-                            <span className={`text-sm text-graphite ${isActive(c.href) ? underline : ""}`}>{c.label}</span>
+                            <span className={`text-[15px] text-matte-black ${isActive(c.href) ? underline : ""}`}>{c.label}</span>
                             <span className="mt-1 block text-[13px] font-normal leading-snug text-dark-steel font-body">{c.description}</span>
                           </Link>
                         </li>

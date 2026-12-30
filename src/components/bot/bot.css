@@ -30,6 +30,9 @@
 /* Sideways and upwards run on different curves, which makes the jump an arc. */
 .bot-root[data-open="true"] .bot-buddy { transform: translateX(calc(var(--home-x) - var(--edge) - var(--w) + var(--lane))); transition-duration: 0.44s, 0.16s; }
 .bot-root[data-open="true"] .b-y { transform: translateY(calc(var(--home-y) - var(--base) - var(--h))) scale(var(--hang)); transition-duration: 0.46s; }
+/* Open, both sit above the site's own bar, which would hide his face on a short screen. */
+.bot-root[data-open="true"] .bot-panel { z-index: 60; }
+.bot-root[data-open="true"] .bot-buddy { z-index: 61; }
 .bot-root[data-settled="true"] .bot-buddy { transition: opacity 0.16s ease; }
 .bot-root[data-settled="true"] .b-y { transition: none; }
 .b-ground {
@@ -386,6 +389,8 @@
   .bot-bar { height: 58px; padding: 0 6px 0 80px; }
   .bot-log { padding-inline: 18px; }
   .bot-msg { max-width: 88%; font-size: 15px; }
+  .bot-root[data-tucked][data-open="false"] .bot-buddy { transform: translateX(38px); }
+  .bot-root[data-tucked][data-open="false"] .bot-launcher { transform: translateX(18px); }
   /* Steps aside while someone fills in a form. */
   :root:has(main :is(input, textarea, select):focus) .bot-root[data-open="false"] :is(.bot-launcher, .bot-buddy) { opacity: 0; pointer-events: none; }
 }

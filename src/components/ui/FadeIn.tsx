@@ -1,51 +1,46 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
-import { ReactNode } from "react";
+import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 
 interface FadeInProps {
   children: ReactNode;
   className?: string;
+  /** Seconds to wait, so neighbours arrive one after another. */
   delay?: number;
-  direction?: "up" | "down" | "left" | "right" | "none";
-  duration?: number;
+  direction?: "up" | "none";
 }
 
-export function FadeIn({
-  children,
-  className = "",
-  delay = 0,
-  direction = "up",
-  duration = 0.7,
-}: FadeInProps) {
-  const prefersReducedMotion = useReducedMotion();
+// One watcher for the whole page.
+let watcher: IntersectionObserver | undefined;
+const watch = () =>
+  (watcher ??= new IntersectionObserver(
+    (entries) => {
+      for (const { isIntersecting, target } of entries) {
+        if (!isIntersecting) continue;
+        target.removeAttribute("data-waiting");
+        watcher?.unobserve(target);
+      }
+    },
+    { rootMargin: "0px 0px -32px 0px" }
+  ));
 
-  const directionOffset = {
-    up: { y: 24 },
-    down: { y: -24 },
-    left: { x: 24 },
-    right: { x: -24 },
-    none: {},
-  };
+/**
+ * Content that settles into place the first time it scrolls on screen. It is visible by default: only
+ * content still below the screen is held back, so nothing goes blank if the script is slow or missing.
+ */
+export function FadeIn({ children, className = "", delay = 0, direction = "up" }: FadeInProps) {
+  const ref = useRef<HTMLDivElement>(null);
 
-  // Reduced motion: no offset, near-instant crossfade
-  const initial = prefersReducedMotion
-    ? { opacity: 0 }
-    : { opacity: 0, ...directionOffset[direction] };
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || !("IntersectionObserver" in window)) return;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (el.getBoundingClientRect().top < window.innerHeight) return;
+    el.setAttribute("data-waiting", "");
+    watch().observe(el);
+    return () => watcher?.unobserve(el);
+  }, []);
 
-  return (
-    <motion.div
-      initial={initial}
-      whileInView={{ opacity: 1, x: 0, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{
-        duration: prefersReducedMotion ? 0.2 : duration,
-        delay: prefersReducedMotion ? 0 : delay,
-        ease: [0.22, 1, 0.36, 1],
-      }}
-      className={className}
-    >
-      {children}
-    </motion.div>
-  );
+  const style = { "--from": direction === "up" ? "24px" : "0px", "--late": `${delay}s` } as CSSProperties;
+  return <div ref={ref} className={`reveal ${className}`} style={style}>{children}</div>;
 }

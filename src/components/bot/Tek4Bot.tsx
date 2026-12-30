@@ -129,6 +129,19 @@ export function Tek4Bot() {
     };
   }, [open]);
 
+  // On a phone he tucks half out of the way while someone reads down the page, and leans back in when they stop to look up.
+  useEffect(() => {
+    let last = window.scrollY;
+    const onPageScroll = () => {
+      const y = Math.max(0, window.scrollY);
+      if (Math.abs(y - last) < 12) return;
+      rootRef.current?.toggleAttribute("data-tucked", y > last && y > 200);
+      last = y;
+    };
+    window.addEventListener("scroll", onPageScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onPageScroll);
+  }, []);
+
   // Keeps the card above a phone keyboard, and keeps the page still while the card is scrolled.
   useEffect(() => {
     const panel = panelRef.current;

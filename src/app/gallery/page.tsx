@@ -27,6 +27,7 @@ export default async function GalleryPage() {
   return (
     <>
       <PageHero
+        eyebrow="Stories & Updates"
         title="Gallery"
         description="Moments from our programmes, events, and community engagements across Nigeria."
         image="/images/heroes/gallery.webp"

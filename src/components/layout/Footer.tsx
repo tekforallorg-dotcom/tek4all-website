@@ -57,7 +57,7 @@ export function Footer() {
       {/* ===== JOIN THE MOVEMENT ===== */}
       {showCta && (
         <div className="gradient-cta border-b border-white/10">
-          <div className="mx-auto max-w-7xl px-6 py-24 text-center md:py-32">
+          <div className="mx-auto max-w-7xl px-6 py-20 text-center md:py-32">
             <h2 className="mx-auto mb-6 max-w-3xl text-4xl md:text-6xl">Join the Movement</h2>
             <p className="mx-auto mb-12 max-w-xl text-lg leading-relaxed text-white/70">
               Partner with us to bridge the digital divide and empower communities
@@ -78,9 +78,9 @@ export function Footer() {
 
       {/* ===== MAIN FOOTER ===== */}
       <div className="mx-auto max-w-7xl px-6 pb-12 pt-16 md:pt-20">
-        <div className="grid grid-cols-1 gap-x-8 gap-y-14 md:grid-cols-2 lg:grid-cols-12">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-12 md:gap-x-8 lg:grid-cols-12">
           {/* Brand Column */}
-          <div className="lg:col-span-4">
+          <div className="col-span-2 md:col-span-1 lg:col-span-4">
             <Image
               src="/images/tek4all-logo-white.png"
               alt="Tek4All"
@@ -153,7 +153,7 @@ export function Footer() {
           </div>
 
           {/* Contact + Newsletter */}
-          <div className="lg:col-span-3">
+          <div className="col-span-2 md:col-span-1 lg:col-span-3">
             <h3 className="mb-5 text-base text-white">
               Contact
             </h3>
