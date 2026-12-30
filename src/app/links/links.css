@@ -1,0 +1,49 @@
+.links-page { flex: 1; background: #f8f8f8; }
+.links-column { position: relative; width: 100%; max-width: 608px; margin: 0 auto; padding-inline: 24px; }
+
+.links-top { position: relative; overflow: hidden; background: #0a0a0a; }
+.links-top .links-column { padding-block: 24px 30px; }
+.links-shade { position: absolute; inset: 0; background: linear-gradient(to top, #0a0a0a, rgba(10, 10, 10, 0.72) 45%, rgba(10, 10, 10, 0.5)); }
+.links-logo { display: inline-flex; min-height: 44px; align-items: center; }
+/* The file has clear space around the wordmark, so it is moved out to line up with the headline. */
+.links-logo img { width: auto; height: 56px; margin-left: -16px; }
+.links-top h1 { margin-top: 72px; font-size: clamp(2rem, 9.4vw, 3rem); font-weight: 700; line-height: 1.04; letter-spacing: -0.03em; color: #fff; }
+.links-mark { --px: 3px; --line: 0px; --dx: 4px; --dy: 5px; display: inline-block; margin: 0.12em 0 0 -0.14em; padding: 0.02em 0.2em 0.1em 0.14em; color: #0a0a0a; white-space: nowrap; }
+
+/* The homepage's fade, from the photo's black to the light page, behind the links. */
+.links-band { position: relative; margin-top: -1px; padding-bottom: 44px; background: linear-gradient(#0a0a0a, #1e1e1e 14%, #4a4a4a 32%, #8c8c8c 52%, #c9c9c9 71%, #ebebeb 87%, #f8f8f8); }
+.links-list { display: grid; gap: 14px; }
+.links-list li { animation: links-in 0.42s var(--ease-quiet) both; }
+@keyframes links-in { from { opacity: 0; transform: translateY(14px); } }
+
+.links-card { --px: 3px; --dx: 4px; --dy: 4px; display: flex; align-items: center; gap: 14px; min-height: 76px; padding: 14px 16px; color: #0a0a0a; transition: transform 0.18s var(--ease-quiet); }
+.links-icon { --s: 3px; display: grid; flex-shrink: 0; place-items: center; width: 44px; height: 44px; background: #0a0a0a; color: #fff; clip-path: polygon(0 var(--s), var(--s) var(--s), var(--s) 0, calc(100% - var(--s)) 0, calc(100% - var(--s)) var(--s), 100% var(--s), 100% calc(100% - var(--s)), calc(100% - var(--s)) calc(100% - var(--s)), calc(100% - var(--s)) 100%, var(--s) 100%, var(--s) calc(100% - var(--s)), 0 calc(100% - var(--s))); }
+.links-words { flex: 1; min-width: 0; }
+.links-words strong { display: block; font-family: var(--font-heading); font-size: 18px; font-weight: 600; line-height: 1.25; letter-spacing: -0.01em; overflow-wrap: anywhere; }
+.links-words > span { display: block; margin-top: 2px; font-size: 14px; line-height: 1.4; color: #525252; overflow-wrap: anywhere; }
+.links-arrow { flex-shrink: 0; transition: transform 0.18s var(--ease-quiet); }
+.links-card:active { transform: translate(3px, 3px); transition-duration: 0.08s; }
+.links-page .links-card:focus-visible { outline: 3px solid #fff; outline-offset: 3px; box-shadow: 0 0 0 3px #0a0a0a; }
+
+.links-pinned { --px: 5px; --dx: 6px; --dy: 7px; gap: 18px; min-height: 116px; margin-bottom: 6px; padding: 22px 20px; }
+.links-pinned .links-icon { --s: 4px; width: 60px; height: 60px; }
+.links-pinned strong { font-size: 24px; line-height: 1.12; letter-spacing: -0.02em; }
+.links-pinned .links-words > span { margin-top: 5px; font-size: 15px; }
+
+.links-foot { padding-block: 0 44px; text-align: center; }
+.links-foot ul { display: flex; justify-content: center; gap: 12px; }
+.links-foot li a { display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid #a3a3a3; border-radius: 50%; color: #0a0a0a; transition: background-color 0.2s, color 0.2s, border-color 0.2s; }
+.links-foot p { margin-top: 14px; font-size: 14px; color: #525252; }
+.links-foot p a { display: inline-flex; min-height: 44px; align-items: center; padding-inline: 10px; }
+
+@media (hover: hover) and (pointer: fine) {
+  .links-card:hover { transform: translate(-2px, -3px); }
+  .links-card:hover .links-arrow { transform: translateX(3px); }
+  .links-card:hover:active { transform: translate(3px, 3px); }
+  .links-foot li a:hover { border-color: #0a0a0a; background: #0a0a0a; color: #fff; }
+  .links-foot p a:hover { color: #0a0a0a; text-decoration: underline; text-underline-offset: 3px; }
+}
+@media (min-width: 768px) {
+  .links-top .links-column { padding-block: 44px 34px; }
+  .links-mark { --px: 4px; --dx: 5px; --dy: 6px; }
+}
