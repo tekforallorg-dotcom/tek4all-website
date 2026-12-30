@@ -1,9 +1,14 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { ArrowDown, ArrowRight, ArrowUp, RotateCcw, Square, X } from "lucide-react";
-import { BotHead, type BotMood } from "@/components/bot/BotHead";
+import { BotIcon } from "@/components/bot/BotIcons";
+import { BubbleFrame } from "@/components/bot/BubbleFrame";
+import { Buddy, BuddyHead, type BuddyMood } from "@/components/bot/Buddy";
+import { LanguagePicker } from "@/components/bot/LanguagePicker";
 import { RichText } from "@/components/bot/RichText";
+import { useBuddyActs } from "@/components/bot/useBuddyActs";
+import { useLanguage } from "@/components/bot/useLanguage";
+import { BOT_STRINGS, type BotStrings } from "@/lib/ai/botStrings";
 import { ANSWER_END } from "@/lib/ai/chatProtocol";
 import "./bot.css";
 
@@ -16,20 +21,29 @@ interface Message {
   retry?: string;
 }
 
-const STARTERS = ["What programmes do you run?", "How do I join the trainer pool?", "How can my company partner with you?"];
 const MAX_CHARS = 400;
 const PHONE = "(max-width: 480px)";
 
 const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
+/** The curved corner that makes a card read as speech. */
+const Tail = () => (
+  <svg className="bot-tail" viewBox="0 0 26 22" width="26" height="22" aria-hidden="true"><path d="M10 0c0 9-2 16-9.4 19.6-.9.5-.7 1.7.4 1.8C8.5 22.2 15 20.5 20 16.5L26 0z" /></svg>
+);
+
 export function Tek4Bot() {
+  const [lang, setLang] = useLanguage();
+  const t = BOT_STRINGS[lang];
   const [open, setOpen] = useState(false);
-  const [greeting, setGreeting] = useState(false);
+  const [settled, setSettled] = useState(false);
+  const [typing, setTyping] = useState(false);
   const [messages, setMessages] = useState<Message[]>([]);
   const [draft, setDraft] = useState("");
   const [busy, setBusy] = useState(false);
   const [away, setAway] = useState(false);
   const [announcement, setAnnouncement] = useState("");
+  const [act, play] = useBuddyActs(open, busy || typing);
+  const rootRef = useRef<HTMLDivElement>(null);
   const launcherRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
@@ -39,6 +53,7 @@ export function Tek4Bot() {
   const pinned = useRef(true);
   const seen = useRef({ top: 0, view: 0, full: 0 });
   const wasOpen = useRef(false);
+  const lastWave = useRef(0);
 
   // Buttons here come and go, so focus moves somewhere that stays; otherwise Escape and typing stop working.
   // On touch screens focusing the box would throw the keyboard over the conversation.
@@ -53,11 +68,39 @@ export function Tek4Bot() {
     wasOpen.current = open;
   }, [open]);
 
+  // Once he has arrived he stays glued to the window, even if its height changes.
   useEffect(() => {
-    if (!greeting) return;
-    const t = setTimeout(() => setGreeting(false), 1100);
+    if (!open) return;
+    const t = setTimeout(() => setSettled(true), 620);
+    return () => {
+      clearTimeout(t);
+      setSettled(false);
+    };
+  }, [open]);
+
+  useEffect(() => {
+    if (!typing) return;
+    const t = setTimeout(() => setTyping(false), 700);
     return () => clearTimeout(t);
-  }, [greeting]);
+  }, [typing, draft]);
+
+  useEffect(() => play("wave", 1400), [play]);
+
+  const greet = () => {
+    if (open || Date.now() - lastWave.current < 8000) return;
+    lastWave.current = Date.now();
+    play("wave");
+  };
+
+  const show = () => {
+    setOpen(true);
+    play("land", 430);
+    play("wave", 850);
+  };
+  const hide = () => {
+    setOpen(false);
+    play("land", 320);
+  };
 
   useEffect(() => () => request.current?.abort(), []);
 
@@ -74,11 +117,13 @@ export function Tek4Bot() {
         const dx = e.clientX - (box.left + box.width / 2);
         const dy = e.clientY - (box.top + box.height / 2);
         const reach = Math.min(1, Math.hypot(dx, dy) / 260) / (Math.hypot(dx, dy) || 1);
-        gazeRef.current.style.transform = `translate(${(dx * reach * 7).toFixed(1)}px, ${(dy * reach * 6).toFixed(1)}px)`;
+        gazeRef.current.style.transform = `translate(${(dx * reach * 5).toFixed(1)}px, ${(dy * reach * 4).toFixed(1)}px)`;
       });
     };
     window.addEventListener("pointermove", look, { passive: true });
+    const gaze = gazeRef.current;
     return () => {
+      if (gaze) gaze.style.transform = "";
       window.removeEventListener("pointermove", look);
       cancelAnimationFrame(frame);
     };
@@ -87,13 +132,15 @@ export function Tek4Bot() {
   // Keeps the card above a phone keyboard, and keeps the page still while the card is scrolled.
   useEffect(() => {
     const panel = panelRef.current;
-    if (!open || !panel) return;
+    const root = rootRef.current;
+    if (!open || !panel || !root) return;
     const view = window.visualViewport;
     const fit = () => {
       if (!view || view.scale > 1.01) return;
       const hidden = Math.max(0, window.innerHeight - view.height - view.offsetTop);
-      panel.style.setProperty("--keyboard", `${hidden}px`);
-      panel.style.setProperty("--room", `${view.height}px`);
+      root.style.setProperty("--keyboard", `${hidden}px`);
+      root.style.setProperty("--room", `${view.height}px`);
+      root.toggleAttribute("data-compact", view.height < 520);
     };
     const hold = (e: Event) => {
       if ((e as WheelEvent).ctrlKey || (e as TouchEvent).touches?.length > 1) return;
@@ -179,18 +226,19 @@ export function Tek4Bot() {
       const partial: Message[] = received.trim() ? [{ role: "assistant", content: received }] : [];
       setMessages([...asked, ...partial, { role: "assistant", content: text, notice: true, retry: offerRetry ? content : undefined }]);
       setAnnouncement(text);
+      play("droop");
     };
 
     try {
       const res = await fetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ messages: history.map(({ role, content }) => ({ role, content: content.slice(0, 1500) })) }),
+        body: JSON.stringify({ lang, messages: history.map(({ role, content }) => ({ role, content: content.slice(0, 1500) })) }),
         signal: control.signal,
       });
       if (!res.ok || !res.body) {
-        const { error } = (await res.json().catch(() => ({}))) as { error?: string };
-        fail(error ?? "Something went wrong. Please try again.", res.status >= 500 && res.status !== 503);
+        const { code } = (await res.json().catch(() => ({}))) as { code?: keyof BotStrings };
+        fail(code && typeof t[code] === "string" ? t[code] : t.generic, res.status >= 500 && res.status !== 503);
         return;
       }
 
@@ -223,13 +271,16 @@ export function Tek4Bot() {
         finished = true;
         await drawn;
       }
-      if (!complete) fail("That answer was cut short.", true);
-      else setAnnouncement(received.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1"));
+      if (!complete) fail(t.cutShort, true);
+      else {
+        setAnnouncement(received.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1"));
+        play("nod");
+      }
     } catch {
       if (control.signal.aborted) {
-        if (!received.trim()) setMessages([...asked, { role: "assistant", content: "Stopped.", notice: true }]);
-        setAnnouncement("Stopped.");
-      } else fail(received.trim() ? "That answer was cut short." : "The connection dropped. Please try again.", true);
+        if (!received.trim()) setMessages([...asked, { role: "assistant", content: t.stopped, notice: true }]);
+        setAnnouncement(t.stopped);
+      } else fail(received.trim() ? t.cutShort : t.dropped, true);
     } finally {
       setBusy(false);
       request.current = null;
@@ -237,51 +288,48 @@ export function Tek4Bot() {
   };
 
   const waiting = busy && messages[messages.length - 1]?.role === "user";
-  const mood: BotMood = waiting ? "thinking" : busy ? "talking" : greeting ? "happy" : "idle";
+  const mood: BuddyMood = waiting ? "thinking" : busy ? "answering" : open && typing ? "typing" : "idle";
   const left = MAX_CHARS - draft.length;
 
   return (
-    <>
+    <div ref={rootRef} className="bot-root" data-open={open} data-settled={open && settled} lang={lang}>
       <button
         ref={launcherRef}
         type="button"
         className="bot-launcher"
-        data-hidden={open}
         inert={open}
-        onClick={() => {
-          setOpen(true);
-          setGreeting(true);
-        }}
-        aria-label="Ask the Tek4All assistant"
+        onClick={show}
+        onPointerEnter={(e) => e.pointerType === "mouse" && greet()}
+        aria-label={t.open}
         aria-expanded={open}
       >
-        <BotHead size={64} gazeRef={gazeRef} />
-        <span className="bot-label" aria-hidden="true">Ask Tek4All</span>
+        <span className="bot-label" aria-hidden="true">{t.ask}</span>
       </button>
 
       <section
         ref={panelRef}
         className="bot-panel"
-        data-open={open}
         inert={!open}
         role="dialog"
-        aria-label="Tek4All assistant"
+        aria-label={t.idle}
         tabIndex={-1}
-        onKeyDown={(e) => e.key === "Escape" && setOpen(false)}
+        onKeyDown={(e) => e.key === "Escape" && hide()}
       >
-        <header className="bot-panel-head">
-          <BotHead size={62} mood={mood} />
+        <BubbleFrame />
+        <header className="bot-bar">
+          <BuddyHead />
           <div className="min-w-0 flex-1">
-            <p className="font-heading text-[17px] font-semibold leading-tight tracking-tight">Ask Tek4All</p>
-            <p className="mt-0.5 text-[13px] leading-tight text-white/70">{waiting ? "Thinking" : busy ? "Answering" : "AI assistant"}</p>
+            <p className="bot-title">{t.ask}</p>
+            <p className="bot-status">{waiting ? t.thinking : busy ? t.answering : t.idle}</p>
           </div>
+          <LanguagePicker lang={lang} label={t.language} onChange={setLang} />
           {messages.length > 0 && !busy && (
-            <button type="button" className="bot-icon" aria-label="Start a new conversation" onClick={() => { setMessages([]); settleFocus(); }}>
-              <RotateCcw size={17} />
+            <button type="button" className="bot-icon" aria-label={t.newChat} title={t.newChat} onClick={() => { setMessages([]); settleFocus(); }}>
+              <BotIcon name="compose" size={18} />
             </button>
           )}
-          <button type="button" className="bot-icon" aria-label="Close assistant" onClick={() => setOpen(false)}>
-            <X size={19} />
+          <button type="button" className="bot-icon" aria-label={t.close} title={t.close} onClick={hide}>
+            <BotIcon name="close" size={18} />
           </button>
         </header>
 
@@ -290,36 +338,40 @@ export function Tek4Bot() {
             ref={logRef}
             className="bot-log"
             role="region"
-            aria-label="Conversation"
+            aria-label={t.conversation}
             tabIndex={0}
             onScroll={onScroll}
             onClick={(e) => {
               // On a phone the card covers the page a link opens.
-              if ((e.target as Element).closest("a") && window.matchMedia(PHONE).matches) setOpen(false);
+              if ((e.target as Element).closest("a") && window.matchMedia(PHONE).matches) hide();
             }}
           >
-            <div className="bot-msg" data-from="bot">Hello. Ask me about our programmes, partnering with us, or joining the trainer pool.</div>
+            <div className="bot-msg" data-from="bot" data-last={messages[0]?.role !== "assistant"}>{t.greeting}<Tail /></div>
             {messages.map((m, i) => (
-              <div key={i} className="bot-msg" data-from={m.role === "user" ? "you" : "bot"}>
+              <div key={i} className="bot-msg" data-from={m.role === "user" ? "you" : "bot"} data-last={messages[i + 1]?.role !== m.role}>
                 {m.role === "user" ? m.content : <RichText text={m.content} live={busy && i === messages.length - 1} />}
                 {m.retry && !busy && (
-                  <button type="button" className="bot-pick mt-3" onClick={() => send(m.retry!)}><RotateCcw size={14} aria-hidden /> Try again</button>
+                  <button type="button" className="bot-pick mt-3" onClick={() => send(m.retry!)}><BotIcon name="retry" size={16} /> {t.tryAgain}</button>
                 )}
+                <Tail />
               </div>
             ))}
-            {waiting && <div className="bot-msg" data-from="bot"><span className="bot-dots" aria-hidden="true"><i /><i /><i /></span></div>}
-            {messages.length === 0 && open &&
-              STARTERS.map((s, i) => (
-                <button key={s} type="button" className="bot-pick" style={{ animationDelay: `${120 + i * 50}ms` }} onClick={() => send(s)}>
-                  {s}<ArrowRight size={14} aria-hidden />
-                </button>
-              ))}
+            {waiting && <div className="bot-msg" data-from="bot" data-last="true"><span className="bot-dots" aria-hidden="true"><i /><i /><i /></span><Tail /></div>}
+            {messages.length === 0 && open && (
+              <div className="bot-picks">
+                {t.starters.map((s, i) => (
+                  <button key={i} type="button" className="bot-pick" style={{ animationDelay: `${260 + i * 50}ms` }} onClick={() => send(s)}>
+                    {s}<BotIcon name="next" size={16} />
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
-          <button type="button" className="bot-latest" data-show={away} inert={!away} onClick={toLatest} aria-label="Go to the latest message">
-            <ArrowDown size={18} />
+          <button type="button" className="bot-latest" data-show={away} inert={!away} onClick={toLatest} aria-label={t.latest}>
+            <BotIcon name="down" size={18} />
           </button>
         </div>
-        <p className="sr-only" role="status">{waiting ? "Thinking" : announcement}</p>
+        <p className="sr-only" role="status">{waiting ? t.thinking : announcement}</p>
 
         <form
           className="bot-form"
@@ -329,14 +381,17 @@ export function Tek4Bot() {
           }}
         >
           <div className="bot-box">
-            <label htmlFor="bot-question" className="sr-only">Your question</label>
+            <label htmlFor="bot-question" className="sr-only">{t.question}</label>
             <textarea
               id="bot-question"
               ref={inputRef}
               rows={1}
               maxLength={MAX_CHARS}
               value={draft}
-              onChange={(e) => setDraft(e.target.value)}
+              onChange={(e) => {
+                setDraft(e.target.value);
+                setTyping(true);
+              }}
               onKeyDown={(e) => {
                 if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
                   e.preventDefault();
@@ -344,17 +399,19 @@ export function Tek4Bot() {
                 }
               }}
               enterKeyHint="send"
-              placeholder="Ask about Tek4All"
+              placeholder={t.placeholder}
             />
             {busy ? (
-              <button type="button" className="bot-send" aria-label="Stop answering" onClick={() => { request.current?.abort(); settleFocus(); }}><Square size={14} fill="currentColor" /></button>
+              <button type="button" className="bot-send" aria-label={t.stop} onClick={() => { request.current?.abort(); settleFocus(); }}><BotIcon name="stop" /></button>
             ) : (
-              <button type="submit" className="bot-send" aria-label="Send" disabled={!draft.trim()}><ArrowUp size={19} /></button>
+              <button type="submit" className="bot-send" aria-label={t.send} disabled={!draft.trim()}><BotIcon name="send" /></button>
             )}
           </div>
-          <p className="bot-note">{left < 80 ? `${left} characters left.` : "AI can be wrong. Please do not share personal details."}</p>
+          <p className="bot-note">{left < 80 ? `${left} ${t.charsLeft}.` : t.note}</p>
         </form>
       </section>
-    </>
+
+      <Buddy pose={open ? "hang" : "stand"} mood={mood} act={act} gazeRef={gazeRef} />
+    </div>
   );
 }

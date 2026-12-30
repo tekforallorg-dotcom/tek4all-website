@@ -1,6 +1,6 @@
 import { Fragment, memo, type ReactNode } from "react";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { BotIcon } from "@/components/bot/BotIcons";
 
 const EMAIL = "impact@tekforall.org";
 const LINK = /^\[([^\]]+)\]\(([^)\s]+)\)$/;
@@ -41,7 +41,7 @@ export const RichText = memo(function RichText({ text, live = false }: { text: s
         const alone = line.replace(/^[-*]\s+/, "").match(LINK);
         const href = alone && target(alone[2]);
         if (alone && href) {
-          return <Link key={i} href={href} className="bot-link">{alone[1]}<ArrowRight size={15} aria-hidden /></Link>;
+          return <Link key={i} href={href} className="bot-link">{alone[1]}<BotIcon name="next" size={16} /></Link>;
         }
         const item = line.match(/^([-*]|\d+\.)\s+(.*)$/);
         return item ? (

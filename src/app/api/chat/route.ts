@@ -2,6 +2,7 @@ import { z } from "zod";
 import { AI_MODEL, getAnthropic } from "@/lib/ai/client";
 import { DeepSeekError, deepseekKey, deepseekStream, type ChatMessage } from "@/lib/ai/deepseek";
 import { plainDashStream } from "@/lib/ai/punctuation";
+import { BOT_LANGS, BOT_STRINGS, type BotLang } from "@/lib/ai/botStrings";
 import { ANSWER_END } from "@/lib/ai/chatProtocol";
 import { botSystemPrompt } from "@/lib/ai/siteKnowledge";
 import { clientIp, sameOrigin, visitor, withinLimits, type Limit } from "@/lib/rateLimit";
@@ -11,6 +12,7 @@ export const maxDuration = 60;
 const MAX_BODY = 12_000;
 
 const bodySchema = z.object({
+  lang: z.enum(BOT_LANGS).default("en"),
   messages: z
     .array(z.object({ role: z.enum(["user", "assistant"]), content: z.string().trim().min(1).max(1500) }))
     .min(1)
@@ -19,11 +21,11 @@ const bodySchema = z.object({
     .refine((m) => m.every((x) => x.role === "assistant" || x.content.length <= 400)),
 });
 
-const REFUSAL = "I cannot help with that one. Is there something about Tek4All I can answer?";
-
 type Question = z.infer<typeof bodySchema>["messages"][number];
 
-const reply = (status: number, error: string) => Response.json({ error }, { status });
+/** `code` lets the page show the same message in the visitor's language. */
+const reply = (status: number, code: "offline" | "busy" | "failed" | "long" | "generic", headers?: Headers) =>
+  Response.json({ code, error: BOT_STRINGS.en[code] }, { status, headers });
 
 class Refused extends Error {}
 
@@ -74,18 +76,19 @@ async function* answer(system: string, messages: Question[], signal: AbortSignal
 }
 
 export async function POST(request: Request) {
-  if (!sameOrigin(request)) return reply(403, "This request is not allowed.");
+  if (!sameOrigin(request)) return reply(403, "generic");
 
   const raw = await request.text();
-  if (raw.length > MAX_BODY) return reply(413, "That message is too long.");
+  if (raw.length > MAX_BODY) return reply(413, "long");
   let messages: Question[];
+  let lang: BotLang;
   try {
-    messages = bodySchema.parse(JSON.parse(raw)).messages;
+    ({ messages, lang } = bodySchema.parse(JSON.parse(raw)));
   } catch {
-    return reply(400, "Please send a shorter question.");
+    return reply(400, "long");
   }
 
-  if (!deepseekKey() && !getAnthropic()) return reply(503, "I am offline right now. Please email impact@tekforall.org.");
+  if (!deepseekKey() && !getAnthropic()) return reply(503, "offline");
 
   // There is no login, so limits stack: the browser, then its connection, then the whole site.
   const ip = clientIp(request.headers);
@@ -104,12 +107,13 @@ export async function POST(request: Request) {
     { name: "chat-ip-day", id: ip, max: 200, windowSeconds: 86_400 },
     { name: "chat-all", max: 1000, windowSeconds: 86_400 },
   ]);
-  if (!allowed) return reply(429, "That is a lot of questions in a short time. Please try again later, or email impact@tekforall.org.");
+  if (!allowed) return reply(429, "busy");
 
   const headers = new Headers({ "Cache-Control": "no-store" });
   if (setCookie) headers.set("Set-Cookie", setCookie);
 
-  const system = await botSystemPrompt();
+  const refusal = BOT_STRINGS[lang].refusal;
+  const system = await botSystemPrompt(lang);
   const abort = new AbortController();
   request.signal.addEventListener("abort", () => abort.abort());
   const words = plainDashStream(answer(system, messages, abort.signal));
@@ -121,13 +125,13 @@ export async function POST(request: Request) {
   let opening: string;
   try {
     const { value, done } = await words.next();
-    opening = done ? REFUSAL : value;
+    opening = done ? refusal : value;
   } catch (err) {
     if (!(err instanceof Refused)) {
       report(err);
-      return Response.json({ error: "I could not answer just now. Please try again, or email impact@tekforall.org." }, { status: 502, headers });
+      return reply(502, "failed", headers);
     }
-    opening = REFUSAL;
+    opening = refusal;
   }
 
   const encoder = new TextEncoder();
@@ -142,7 +146,7 @@ export async function POST(request: Request) {
         send(ANSWER_END);
       } catch (err) {
         // Without the end mark the page knows the answer was cut short.
-        if (err instanceof Refused) send(`\n\n${REFUSAL}${ANSWER_END}`);
+        if (err instanceof Refused) send(`\n\n${refusal}${ANSWER_END}`);
         else report(err);
       }
       if (!abort.signal.aborted) controller.close();
