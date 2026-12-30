@@ -74,7 +74,7 @@ export function VolunteerForm() {
           {PLACES.map((p) => <option key={p}>{p}</option>)}
         </select>
       </Field>
-      <Group id="volunteer-hours" label="Hours a week you can give" error={errors.hours}>
+      <Group id="volunteer-hours" label="Hours a week you can give" help="The minimum is 4 hours a week, at times that suit you." error={errors.hours}>
         <Choices id="volunteer-hours" type="radio" options={same(HOURS)} selected={[values.hours]} invalid={!!errors.hours} onToggle={(x) => set("hours", x)} />
       </Group>
       <Group id="volunteer-roles" label="How would you like to help?" help="Select all that apply." error={errors.roles} className="md:col-span-2">

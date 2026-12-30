@@ -42,7 +42,7 @@ export default function VolunteerAgreementPage() {
 
               <h2>3. What we ask of you</h2>
               <ul>
-                <li>Give the time we agreed together. Most roles need about 4 hours a week, and the hours are flexible.</li>
+                <li>Give the time we agreed together. The minimum is 4 hours a week, and the hours are flexible.</li>
                 <li>Tell us early if you cannot make a session or finish a task.</li>
                 <li>Reply to messages within two days.</li>
                 <li>Join the orientation, and the team meetings we agree with you.</li>

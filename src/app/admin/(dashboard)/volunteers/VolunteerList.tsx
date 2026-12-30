@@ -83,7 +83,7 @@ export function VolunteerList({ people }: { people: Volunteer[] }) {
           {select("role", "Role", "Any role", ROLES)}
           {select("place", "Location", "Anywhere", PLACES)}
           {select("free", "Free", "Any time", TIMES_FREE)}
-          {select("hours", "Hours a week", "Any hours", HOURS.slice(0, 3), " or more")}
+          {select("hours", "Hours a week", "Any hours", HOURS.slice(0, -1), " or more")}
           <div>
             <label htmlFor="v-sort" className="field-label">Sort by</label>
             <select id="v-sort" className="field" value={sort} onChange={(e) => setSort(e.target.value as keyof typeof SORTS)}>

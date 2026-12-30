@@ -15,7 +15,7 @@ const ROLE_CLUES = {
 
 export const ROLES = Object.keys(ROLE_CLUES) as (keyof typeof ROLE_CLUES)[];
 export const TIMES_FREE = ["Weekday daytime", "Weekday evenings", "Saturdays", "Sundays"] as const;
-export const HOURS = ["1 to 2", "3 to 5", "6 to 10", "More than 10"] as const;
+export const HOURS = ["4 to 5", "6 to 10", "More than 10"] as const;
 export const PLACES = [...NIGERIAN_STATES, "Outside Nigeria"] as const;
 
 export const STAGES = { new: "New", contacted: "Contacted", active: "Active", closed: "Closed" } as const;
