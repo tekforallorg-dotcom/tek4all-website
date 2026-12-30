@@ -5,6 +5,7 @@ import { FadeIn } from "@/components/ui/FadeIn";
 import { StatCounter } from "@/components/ui/StatCounter";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import type { ImpactStat, Programme, SocialPost, PartnerLogo, BlogPost } from "@/lib/types";
+import { withChildren } from "@/lib/publishedStats";
 
 // Revalidate every 60s so admin changes appear quickly
 export const revalidate = 60;
@@ -72,7 +73,7 @@ export default async function HomePage() {
     supabase.from("blog_posts").select("*").eq("status", "published").order("published_at", { ascending: false }).limit(3),
   ]);
 
-  const stats = (statsRes.data ?? []) as ImpactStat[];
+  const stats = withChildren((statsRes.data ?? []) as ImpactStat[]);
   const programmes = (programmesRes.data ?? []) as Programme[];
   const socialPosts = (socialRes.data ?? []) as SocialPost[];
   const partners = (partnersRes.data ?? []) as PartnerLogo[];
@@ -134,9 +135,9 @@ export default async function HomePage() {
       {stats.length > 0 && (
         <section className="border-b border-pale-silver bg-white">
           <div className="mx-auto max-w-7xl px-6 py-16 md:py-20">
-            <div className="grid grid-cols-2 gap-y-12 md:grid-cols-3 lg:grid-cols-6 lg:gap-y-0 lg:divide-x lg:divide-pale-silver">
+            <div className="flex flex-wrap justify-center gap-y-12 xl:flex-nowrap xl:divide-x xl:divide-pale-silver">
               {stats.map((stat) => (
-                <div key={stat.id} className="px-3">
+                <div key={stat.label} className="w-1/2 px-3 md:w-1/4 xl:w-auto xl:flex-1">
                   <StatCounter value={stat.value} label={stat.label} tone="light" />
                 </div>
               ))}

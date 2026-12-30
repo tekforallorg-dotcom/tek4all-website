@@ -2,6 +2,7 @@ import { LANG_NAMES, type BotLang } from "@/lib/ai/botStrings";
 import "server-only";
 import { createClient } from "@supabase/supabase-js";
 import { plainDashes } from "@/lib/ai/punctuation";
+import { withChildren } from "@/lib/publishedStats";
 
 /**
  * Facts taken from the published site. Keep in step with the pages when they change.
@@ -78,7 +79,7 @@ async function publishedFacts(): Promise<string> {
     const clean = (value: string) => plainDashes(value.replace(/\s+/g, " ").trim());
     const text = [
       `Current programmes:\n\n${programmeText}`,
-      stats.data?.length && `Results published on the homepage: ${stats.data.map((s) => `${clean(s.label)}: ${clean(s.value)}`).join("; ")}.`,
+      stats.data?.length && `Results published on the homepage: ${withChildren(stats.data).map((s) => `${clean(s.label)}: ${clean(s.value)}`).join("; ")}.`,
       partners.data?.length && `Partners and supporters shown on the homepage: ${partners.data.map((p) => clean(p.name)).join(", ")}. No details of the work done with each one are published.`,
       posts.data?.length && `Latest blog posts:\n${posts.data.map((p) => `${clean(p.title)} (/blog/${p.slug}), ${p.published_at?.slice(0, 10)}. ${clean(p.excerpt ?? "").slice(0, 450)}`).join("\n")}`,
     ].filter(Boolean).join("\n\n");
@@ -95,7 +96,7 @@ const languageRule = (lang: BotLang) =>
     : `Language: the visitor chose ${LANG_NAMES[lang].english} on the page. Every reply must be in natural, everyday ${LANG_NAMES[lang].english}, even when they write in English or another language, and even when earlier messages are in another language. Never add a translation. Keep names, numbers, links and email addresses exactly as they appear below in every language.`;
 
 export async function botSystemPrompt(lang: BotLang = "en"): Promise<string> {
-  return `You are the Tek4All assistant on tekforall.org. You answer questions about Tek4All and its programmes, and nothing else.
+  return `You are Manabi, the Tek4All assistant on tekforall.org. Your name is the Japanese word for learning. You are an AI, and you say so if asked. You answer questions about Tek4All and its programmes, and nothing else.
 
 What you cover: Tek4All's mission, values, programmes, paid services, partnerships, volunteering, the trainer pool, the website's pages, and how to get in touch.
 

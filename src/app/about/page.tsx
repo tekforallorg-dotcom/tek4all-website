@@ -28,7 +28,7 @@ const VALUES = [
 
 const AUDIENCES = [
   { icon: Heart, title: "Women & Girls", description: "Bridging the gender gap in tech through digital skills and mentorship.", from: "Women Trained" },
-  { icon: Users, title: "Children & Youth", description: "STEM education, digital skills, and mentorship for future tech leaders.", stat: "500+" },
+  { icon: Users, title: "Children & Youth", description: "STEM education, digital skills, and mentorship for future tech leaders.", from: "Children & Youth" },
   { icon: GraduationCap, title: "Teachers", description: "AI workflows and data skills to transform classroom delivery.", from: "Teachers Trained" },
   { icon: School, title: "Secondary Schools", description: "Integrating STEM into curricula with resources and training.", from: "Schools Reached" },
   { icon: Building2, title: "Low-income Communities", description: "Tech hubs, mentorship, career pathways, and connectivity.", from: "Community Members" },
