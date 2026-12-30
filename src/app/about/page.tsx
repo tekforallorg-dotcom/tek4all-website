@@ -5,6 +5,7 @@ import { FadeIn } from "@/components/ui/FadeIn";
 import { PageHero } from "@/components/ui/PageHero";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
+import { publishedStats } from "@/lib/publishedStats";
 import type { TeamMember } from "@/lib/types";
 import type { Metadata } from "next";
 
@@ -26,21 +27,20 @@ const VALUES = [
 ];
 
 const AUDIENCES = [
-  { icon: Heart, title: "Women & Girls", description: "Bridging the gender gap in tech through digital skills and mentorship.", stat: "283+" },
+  { icon: Heart, title: "Women & Girls", description: "Bridging the gender gap in tech through digital skills and mentorship.", from: "Women Trained" },
   { icon: Users, title: "Children & Youth", description: "STEM education, digital skills, and mentorship for future tech leaders.", stat: "500+" },
-  { icon: GraduationCap, title: "Teachers", description: "AI workflows and data skills to transform classroom delivery.", stat: "69+" },
-  { icon: School, title: "Secondary Schools", description: "Integrating STEM into curricula with resources and training.", stat: "4" },
-  { icon: Building2, title: "Low-income Communities", description: "Tech hubs, mentorship, career pathways, and connectivity.", stat: "1,850+" },
+  { icon: GraduationCap, title: "Teachers", description: "AI workflows and data skills to transform classroom delivery.", from: "Teachers Trained" },
+  { icon: School, title: "Secondary Schools", description: "Integrating STEM into curricula with resources and training.", from: "Schools Reached" },
+  { icon: Building2, title: "Low-income Communities", description: "Tech hubs, mentorship, career pathways, and connectivity.", from: "Community Members" },
   { icon: Users, title: "NGOs & Programme Teams", description: "Tools, training, and systems for operational excellence.", stat: "" },
 ];
 
 export default async function AboutPage() {
   const supabase = await createServerSupabaseClient();
-  const { data: team } = await supabase
-    .from("team_members")
-    .select("*")
-    .eq("is_visible", true)
-    .order("sort_order");
+  const [{ data: team }, stats] = await Promise.all([
+    supabase.from("team_members").select("*").eq("is_visible", true).order("sort_order"),
+    publishedStats(),
+  ]);
 
   const teamMembers = (team ?? []) as TeamMember[];
 
@@ -143,7 +143,7 @@ export default async function AboutPage() {
                   </span>
                   <h3 className="text-xl text-white md:text-2xl">{a.title}</h3>
                   <p className="text-right font-heading text-3xl font-semibold tabular-nums tracking-tight text-white md:col-start-4 md:row-start-1 md:text-5xl">
-                    {a.stat}
+                    {a.from ? stats[a.from] : a.stat}
                   </p>
                   <p className="col-span-full leading-relaxed text-white/70 md:col-span-1 md:col-start-3 md:row-start-1">
                     {a.description}

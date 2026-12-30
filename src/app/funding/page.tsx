@@ -3,7 +3,10 @@ import { ArrowRight, GraduationCap, Globe, Brain, Code, Layers, Check } from "lu
 import { FadeIn } from "@/components/ui/FadeIn";
 import { PageHero } from "@/components/ui/PageHero";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { publishedStats } from "@/lib/publishedStats";
 import type { Metadata } from "next";
+
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: "Funding & Sustainability",
@@ -47,11 +50,12 @@ const SERVICES = [
 const STATS = [
   { number: "100%", label: "Revenue funds impact" },
   { number: "5", label: "Service lines" },
-  { number: "1,850+", label: "Community members reached" },
-  { number: "545+", label: "People trained" },
+  { from: "Community Members", label: "Community members reached" },
+  { from: "People Trained", label: "People trained" },
 ];
 
-export default function FundingPage() {
+export default async function FundingPage() {
+  const stats = await publishedStats();
   return (
     <>
       <PageHero
@@ -79,7 +83,7 @@ export default function FundingPage() {
               {STATS.map((stat) => (
                 <li key={stat.label} className="bg-linear-to-br from-white to-soft-white px-5 py-9 md:px-8 md:py-12">
                   <p className="font-heading text-4xl font-semibold tabular-nums tracking-tight text-graphite md:text-[3.25rem] md:leading-none">
-                    {stat.number}
+                    {stat.from ? stats[stat.from] : stat.number}
                   </p>
                   <p className="mt-3 text-sm leading-snug text-dark-steel md:text-base">{stat.label}</p>
                 </li>

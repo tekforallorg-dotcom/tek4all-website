@@ -16,7 +16,7 @@ Three pillars: community digital inclusion (practical skills and hands-on commun
 Values: inclusivity, equality, sustainability, transparency, continuous learning, social impact.
 Who it serves: women and girls, children and youth, teachers, secondary schools, low-income communities, NGOs and other organisations.
 Head office: Ventures Park, 5 Kwaji Close, Maitama, Abuja 904101, FCT, Nigeria.
-Training Center: No. 10 Regent Park, Minfa One Estate, Lokogoma, Abuja, Nigeria. This is a different place from the Bwari Tek Center. Which programmes run there is not published.
+Training Center: No. 10 Regent Park, Minfa One Estate, Lokogoma, Abuja, Nigeria. Which programmes run there is not published.
 Hours: Monday to Friday, 9:00 AM to 5:00 PM (WAT). Email: impact@tekforall.org. Phone: +234-703-106-4144.
 Social media, always written as plain text and never as a link: Instagram @tekforallorg, LinkedIn linkedin.com/company/tekforall.
 
