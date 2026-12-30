@@ -217,7 +217,7 @@ export function Footer() {
         </div>
 
         {/* Bottom bar. The extra space keeps the links clear of the fixed assistant button. */}
-        <div className="mt-16 flex flex-col items-center justify-between gap-4 border-t border-white/10 pb-16 pt-8 md:flex-row md:pb-0 md:pr-24">
+        <div className="mt-16 flex flex-col items-center justify-between gap-4 border-t border-white/10 pb-16 pt-8 md:flex-row md:pb-0 md:pr-24 lg:pr-32">
           <p className="text-sm text-white/60">
             Tek4All &copy; {new Date().getFullYear()}. All rights reserved.
           </p>

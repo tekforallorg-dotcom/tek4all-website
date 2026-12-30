@@ -381,6 +381,19 @@
   .bot-link:hover svg, .bot-pick:hover svg { transform: translateX(3px); }
 }
 
+/* Computers only. Phones and tablets keep the sizes above and below, so neither change touches the other. */
+@media (min-width: 1024px) {
+  .bot-root {
+    --w: 374px;
+    --h: min(490px, calc(var(--room) - 76px));
+    --stand: 0.498;
+    --home-x: 64px;
+    --home-y: calc(max(24px, env(safe-area-inset-bottom)) + 46px);
+  }
+  .b-ground { left: -33px; top: 40px; width: 66px; height: 10px; }
+  .bot-launcher { right: calc(var(--home-x) - 39px); bottom: calc(var(--home-y) - 52px); width: 78px; height: 108px; }
+}
+
 @media (max-width: 480px) {
   .bot-root {
     --edge: 13px;
