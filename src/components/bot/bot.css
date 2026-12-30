@@ -1,0 +1,85 @@
+.bot-launcher {
+  position: fixed;
+  top: auto;
+  right: 20px;
+  bottom: max(20px, env(safe-area-inset-bottom));
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 78px;
+  background: none;
+  cursor: pointer;
+  filter: drop-shadow(0 12px 16px rgba(10, 10, 10, 0.28));
+}
+.bot-launcher .bot-head { overflow: visible; transform-origin: 50% 0; animation: bot-sway 6s ease-in-out infinite; }
+.bot-launcher:hover .bot-eyes { transform: translateY(-3px); }
+.bot-eyes { transition: transform 0.2s var(--ease-quiet); }
+.bot-head.is-thinking .bot-eyes { animation: bot-think 0.9s ease-in-out infinite alternate; }
+
+.bot-label {
+  position: absolute;
+  right: calc(100% + 10px);
+  top: 34px;
+  padding: 8px 14px;
+  border: 1px solid #e5e5e5;
+  border-radius: 9999px;
+  background: #fff;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 500;
+  color: #1c1c1c;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(6px);
+  transition: opacity 0.18s, transform 0.18s var(--ease-quiet);
+  pointer-events: none;
+}
+.bot-launcher:hover .bot-label,
+.bot-launcher:focus-visible .bot-label { opacity: 1; transform: none; }
+
+.bot-panel {
+  position: fixed;
+  right: 20px;
+  bottom: max(20px, env(safe-area-inset-bottom));
+  z-index: 45;
+  display: flex;
+  flex-direction: column;
+  width: min(392px, calc(100vw - 32px));
+  height: min(600px, calc(100dvh - 128px));
+  border: 1px solid #e5e5e5;
+  border-radius: 28px;
+  background: #fff;
+  box-shadow: var(--shadow-lift), 0 8px 40px -12px rgba(10, 10, 10, 0.28);
+}
+.bot-panel-head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 12px 14px 104px;
+  border-radius: 27px 27px 0 0;
+  background: linear-gradient(115deg, #0a0a0a 30%, #2b2b2b 100%);
+  color: #fff;
+}
+.bot-panel-head > .bot-head { position: absolute; left: 18px; bottom: 8px; }
+
+@media (max-width: 480px) {
+  .bot-launcher { right: 14px; width: 60px; height: 66px; }
+  .bot-panel { right: 16px; left: 16px; width: auto; }
+}
+
+@keyframes bot-sway {
+  0%, 100% { transform: rotate(-2deg); }
+  50% { transform: rotate(2deg); }
+}
+@keyframes bot-think {
+  from { opacity: 0.4; }
+  to { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bot-launcher .bot-head, .bot-head.is-thinking .bot-eyes { animation: none; }
+}
+@media print {
+  .bot-launcher, .bot-panel { display: none; }
+}

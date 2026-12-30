@@ -40,6 +40,7 @@ export const metadata: Metadata = {
   ],
   metadataBase: new URL("https://tekforall.org"),
   openGraph: {
+    images: [{ url: "/images/share.jpg", width: 1200, height: 630, alt: "Tek4All" }],
     type: "website",
     locale: "en_NG",
     url: "https://tekforall.org",
