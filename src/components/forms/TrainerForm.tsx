@@ -490,7 +490,9 @@ export function TrainerForm() {
                 I agree to this AI review of my application and public professional profile.
               </Consent>
               <Consent id={fid("safeguarding")} checked={v.safeguarding} error={errors.safeguarding} onChange={(c) => set({ safeguarding: c })}>
-                I agree to the Tek4All safeguarding policy and code of conduct.
+                I agree to the Tek4All{" "}
+                <Link href="/safeguarding" target="_blank" className="font-medium underline underline-offset-[3px]">Safeguarding Policy</Link> and{" "}
+                <Link href="/code-of-conduct" target="_blank" className="font-medium underline underline-offset-[3px]">Code of Conduct</Link>.
               </Consent>
             </div>
           </>

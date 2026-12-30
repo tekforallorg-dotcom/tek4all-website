@@ -70,7 +70,9 @@ export function VolunteerForm() {
           <Link href="/privacy" target="_blank" className="font-medium underline underline-offset-[3px]">Privacy Policy</Link>.
         </Consent>
         <Consent id="volunteer-safeguarding" checked={values.safeguarding} error={errors.safeguarding} onChange={(c) => set("safeguarding", c)}>
-          I agree to the Tek4All safeguarding policy and code of conduct.
+          I agree to the Tek4All{" "}
+          <Link href="/safeguarding" target="_blank" className="font-medium underline underline-offset-[3px]">Safeguarding Policy</Link> and{" "}
+          <Link href="/code-of-conduct" target="_blank" className="font-medium underline underline-offset-[3px]">Code of Conduct</Link>.
         </Consent>
       </div>
       <div className="flex flex-col gap-4 md:col-span-2 md:flex-row md:items-center">

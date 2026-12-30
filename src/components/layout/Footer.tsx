@@ -221,12 +221,18 @@ export function Footer() {
           <p className="text-sm text-white/60">
             Tek4All &copy; {new Date().getFullYear()}. All rights reserved.
           </p>
-          <div className="flex gap-7 text-sm text-white/60">
+          <div className="flex flex-wrap justify-center gap-x-7 text-sm text-white/60">
             <Link href="/privacy" className="inline-flex min-h-11 items-center transition-colors duration-200 hover:text-white">
               Privacy Policy
             </Link>
             <Link href="/terms" className="inline-flex min-h-11 items-center transition-colors duration-200 hover:text-white">
               Terms
+            </Link>
+            <Link href="/safeguarding" className="inline-flex min-h-11 items-center transition-colors duration-200 hover:text-white">
+              Safeguarding
+            </Link>
+            <Link href="/code-of-conduct" className="inline-flex min-h-11 items-center transition-colors duration-200 hover:text-white">
+              Code of Conduct
             </Link>
           </div>
         </div>

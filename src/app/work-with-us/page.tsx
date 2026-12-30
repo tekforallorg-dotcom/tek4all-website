@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { ArrowDown } from "lucide-react";
 import { ApplyPanels } from "@/components/forms/ApplyPanels";
@@ -93,9 +94,9 @@ export default function WorkWithUsPage() {
           <div className="mt-10 px-2 text-sm leading-relaxed text-dark-steel md:px-10">
             <p>
               <strong className="font-semibold text-graphite">Safeguarding Note.</strong> Tek4All is committed to safeguarding
-              children and vulnerable adults. All volunteers agree to our safeguarding policy and code of conduct. For a copy
-              of either, email{" "}
-              <a href="mailto:impact@tekforall.org" className="font-medium text-graphite underline underline-offset-[3px]">impact@tekforall.org</a>.
+              children and vulnerable adults. All volunteers and trainers agree to our{" "}
+              <Link href="/safeguarding" className="font-medium text-graphite underline underline-offset-[3px]">Safeguarding Policy</Link> and{" "}
+              <Link href="/code-of-conduct" className="font-medium text-graphite underline underline-offset-[3px]">Code of Conduct</Link>.
             </p>
           </div>
         </div>

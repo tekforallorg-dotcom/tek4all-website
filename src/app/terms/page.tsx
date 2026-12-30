@@ -111,7 +111,7 @@ export default function TermsPage() {
 
               <h2>10. Safeguarding</h2>
               <p>
-                Tek4All is committed to safeguarding children, young people, and vulnerable adults. All interactions facilitated through this website, including volunteer applications, programme participation, and community engagement, are subject to our safeguarding policies. If you become aware of any safeguarding concern involving Tek4All activities, please report it immediately to <a href="mailto:impact@tekforall.org">impact@tekforall.org</a>.
+                Tek4All is committed to safeguarding children, young people, and vulnerable adults. All interactions facilitated through this website, including volunteer applications, programme participation, and community engagement, are subject to our <a href="/safeguarding">Safeguarding Policy</a>. If you become aware of any safeguarding concern involving Tek4All activities, please report it immediately to <a href="mailto:impact@tekforall.org">impact@tekforall.org</a>.
               </p>
 
               <h2>11. Disclaimer of Warranties</h2>
