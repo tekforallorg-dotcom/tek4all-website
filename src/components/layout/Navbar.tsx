@@ -125,7 +125,7 @@ export function Navbar() {
     hoverTimer.current = setTimeout(() => setMenu(label), delay);
   };
 
-  const linkTone = solid ? "text-dark-steel hover:text-matte-black" : "text-white/80 hover:text-white";
+  const linkTone = solid ? "text-dark-steel hover:text-matte-black" : "text-white/95 hover:text-white";
   const activeTone = solid ? "text-matte-black" : "text-white";
 
   return (
@@ -135,19 +135,19 @@ export function Navbar() {
         mobileOpen ? "border-pale-silver bg-white" : solid ? "border-pale-silver bg-white" : "border-transparent"
       }`}
     >
-      <nav aria-label="Main" className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-6">
+      <nav aria-label="Main" className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-6 lg:h-[88px]">
         <Link href="/" className="shrink-0" aria-label="Tek4All home">
           <Image
-            src={solid ? "/images/tek4all-logo-dark.png" : "/images/tek4all-logo-white.png"}
+            src={solid ? "/images/tek4all-wordmark-dark.png" : "/images/tek4all-wordmark-white.png"}
             alt="Tek4All"
-            width={140}
-            height={42}
-            className="h-8 w-auto md:h-10"
+            width={157}
+            height={39}
+            className="h-[31px] w-auto lg:h-[34px] xl:h-[39px]"
             priority
           />
         </Link>
 
-        <ul className="hidden items-center gap-8 text-sm font-medium font-ui lg:flex">
+        <ul className="hidden items-center gap-6 text-[clamp(17px,1.64vw,21px)] font-semibold font-ui lg:flex xl:gap-8">
           {NAV.map((item) => {
             if ("href" in item) {
               const active = isActive(item.href);
@@ -179,10 +179,10 @@ export function Navbar() {
                   className={`inline-flex min-h-11 cursor-pointer items-center gap-1.5 transition-colors ${active || open ? activeTone : linkTone}`}
                 >
                   <span className={active ? underline : ""}>{item.label}</span>
-                  <ChevronDown size={14} className={`transition-transform duration-200 ${open ? "rotate-180" : ""}`} />
+                  <ChevronDown size={20} strokeWidth={2.2} className={`transition-transform duration-200 ${open ? "rotate-180" : ""}`} />
                 </button>
                 {open && (
-                  <div id={`nav-${id}`} className="absolute left-1/2 top-full w-[336px] -translate-x-1/2 pt-2">
+                  <div id={`nav-${id}`} className="absolute left-1/2 top-full w-[380px] -translate-x-1/2 pt-2">
                     <ul className="pop-in rounded-2xl border-2 border-matte-black bg-white p-1.5 shadow-[4px_5px_0_#525252]">
                       {item.children.map((c) => (
                         <li key={c.href}>
@@ -192,8 +192,8 @@ export function Navbar() {
                             onClick={() => setMenu(null)}
                             className="block rounded-[10px] px-3.5 py-3 transition-colors hover:bg-pale-silver/60"
                           >
-                            <span className={`text-[15px] text-matte-black ${isActive(c.href) ? underline : ""}`}>{c.label}</span>
-                            <span className="mt-1 block text-[13px] font-normal leading-snug text-dark-steel font-body">{c.description}</span>
+                            <span className={`text-[18px] text-matte-black ${isActive(c.href) ? underline : ""}`}>{c.label}</span>
+                            <span className="mt-1 block text-[15px] font-normal leading-snug text-dark-steel font-body">{c.description}</span>
                           </Link>
                         </li>
                       ))}
@@ -213,12 +213,12 @@ export function Navbar() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={s.label}
-              className={`flex h-11 w-10 items-center justify-center transition-colors ${linkTone}`}
+              className={`flex h-12 w-11 items-center justify-center transition-colors xl:w-12 ${linkTone}`}
             >
-              <s.icon size={17} strokeWidth={1.8} />
+              <s.icon className="size-[22px] xl:size-[26px]" strokeWidth={2} />
             </a>
           ))}
-          <Link href="/partnerships" className={`btn btn-sm ml-3 ${solid ? "btn-primary" : "btn-inverse"}`}>
+          <Link href="/partnerships" className={`btn btn-sm ml-3 whitespace-nowrap lg:text-[16px] xl:min-h-[52px] xl:px-6 xl:text-[18px] ${solid ? "btn-primary" : "btn-inverse"}`}>
             Partner With Us
           </Link>
         </div>
@@ -230,9 +230,9 @@ export function Navbar() {
           aria-label={mobileOpen ? "Close menu" : "Open menu"}
           aria-expanded={mobileOpen}
           aria-controls="mobile-menu"
-          className={`-mr-2.5 flex h-11 w-11 items-center justify-center lg:hidden ${solid ? "text-matte-black" : "text-white"}`}
+          className={`-mr-2.5 flex h-12 w-12 items-center justify-center lg:hidden ${solid ? "text-matte-black" : "text-white"}`}
         >
-          {mobileOpen ? <X size={24} /> : <Menu size={24} />}
+          {mobileOpen ? <X size={32} /> : <Menu size={32} />}
         </button>
       </nav>
 
