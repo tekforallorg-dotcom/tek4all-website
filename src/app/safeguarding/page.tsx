@@ -10,6 +10,8 @@ export const metadata: Metadata = {
 
 const mail = (address: string) => <a href={`mailto:${address}`}>{address}</a>;
 const LEAD_PHONE = <a href="tel:+2347031064144">+234 703 106 4144</a>;
+const DEPUTY_PHONE = <a href="tel:+2349055662724">+234 905 566 2724</a>;
+const PRIVATE_INBOX = mail("v.mabia@tekforall.org");
 
 export default function SafeguardingPage() {
   return (
@@ -23,14 +25,14 @@ export default function SafeguardingPage() {
         <div className="mx-auto max-w-3xl px-6">
           <FadeIn>
             <div className="prose-t4a [&_h2+h3]:mt-5 [&_li+li]:mt-2 [&_strong]:text-graphite">
-              <p className="font-ui text-sm">Approved: 13 June 2025. Published here: 30 December 2026.</p>
+              <p className="font-ui text-sm">Approved: 13 June 2025.</p>
               <p>
                 Tek4All does not tolerate harm to any child or adult at risk in our programmes. Everyone who works with us must prevent harm, and report any concern the same day.
               </p>
               <div className="my-8 rounded-[18px] border border-graphite p-5 text-graphite md:p-6">
                 <p className="!mt-0 font-semibold">Worried about someone?</p>
                 <p className="!mb-0 mt-2">
-                  If they are in danger now, call <a href="tel:112">112</a>. Otherwise tell our Safeguarding Lead, Esther Ekpe, today on {LEAD_PHONE} or at {mail("impact@tekforall.org")}.
+                  If they are in danger now, call <a href="tel:112">112</a>. Otherwise tell our Safeguarding Lead, Esther Ekpe, today on {LEAD_PHONE}, or write to our private safeguarding inbox at {PRIVATE_INBOX}.
                 </p>
               </div>
 
@@ -48,9 +50,9 @@ export default function SafeguardingPage() {
               <h2>2. Who is responsible</h2>
               <ul>
                 <li><strong>Safeguarding Lead, Esther Ekpe:</strong> receives concerns, decides next steps, contacts the authorities and keeps the records.</li>
-                <li><strong>Deputy Safeguarding Lead, Vitalis Mabia:</strong> acts when the Lead is away, or when a concern is about the Lead.</li>
+                <li><strong>Deputy Safeguarding Lead, Vitalis Mabia:</strong> reads the private safeguarding inbox and passes each report to the Lead the same day. Acts when the Lead is away, or when a concern is about the Lead.</li>
                 <li><strong>Session lead, named for each session:</strong> checks the venue, keeps the two-adult rule, takes attendance and passes on concerns.</li>
-                <li><strong>Leadership:</strong> approves this policy, provides training and reviews it.</li>
+                <li><strong>Leadership:</strong> approves this policy, provides training, and reviews the policy at least once a year and after any serious incident.</li>
                 <li><strong>Everyone:</strong> follows this policy and reports concerns the same day.</li>
               </ul>
 
@@ -70,6 +72,7 @@ export default function SafeguardingPage() {
               <h3>In person</h3>
               <ul>
                 <li>Follow the two-adult rule for every activity with children. Never be alone with a child or an adult at risk.</li>
+                <li>Have at least one adult for every 25 children, and never fewer than two adults.</li>
                 <li>Take attendance, and know who is collecting each young child.</li>
                 <li>Check the venue first: exits, toilets, power cables, access for disabled learners and the nearest clinic.</li>
                 <li>Keep parent or guardian contacts and a first aid kit within reach.</li>
@@ -95,10 +98,10 @@ export default function SafeguardingPage() {
                 <li><strong>Within 24 hours:</strong> write down what you saw or heard.</li>
               </ul>
               <p>
-                Report by email to {mail("impact@tekforall.org")} with the subject &ldquo;Safeguarding&rdquo;, or by phone to the Safeguarding Lead, Esther Ekpe, on {LEAD_PHONE}. Keep names out of the subject line.
+                Call the Safeguarding Lead, Esther Ekpe, on {LEAD_PHONE}, or write to our private safeguarding inbox at {PRIVATE_INBOX} with the subject &ldquo;Safeguarding&rdquo;. Keep names out of the subject line.
               </p>
               <p>
-                If the concern is about the Safeguarding Lead, or about anyone who reads that inbox, write only to the Deputy, Vitalis Mabia, at {mail("v.mabia@tekforall.org")}. If it is about the Deputy, tell the Safeguarding Lead by phone or in person.
+                If the concern is about the Safeguarding Lead, tell only the Deputy, Vitalis Mabia, on {DEPUTY_PHONE} or at {PRIVATE_INBOX}. If it is about the Deputy, do not use the inbox: tell the Safeguarding Lead by phone or in person.
               </p>
               <p>
                 The Lead decides the next step and records why. A possible crime or serious harm goes to the police, NAPTIP or social welfare. A lower-level concern gets support, a safety plan and a follow-up date.
@@ -123,12 +126,19 @@ export default function SafeguardingPage() {
               <p>
                 Only people who need to know are told. Records are kept separately from other files, with access limited to the Safeguarding Lead and Deputy. We share information without consent only when someone is at risk of harm or the law requires it.
               </p>
+              <p>We keep records only as long as they are needed:</p>
+              <ul>
+                <li><strong>A concern where no harm or risk was found:</strong> 3 years after it is closed.</li>
+                <li><strong>A child who was harmed or at risk:</strong> until they turn 25, or 75 if the record is about sexual abuse.</li>
+                <li><strong>An adult who may be a risk to children:</strong> 10 years, or until they reach pension age, whichever is longer.</li>
+              </ul>
+              <p>We keep a record longer only while a legal case or official inquiry needs it. After that, it is securely destroyed.</p>
 
               <h2>8. Emergency and support contacts</h2>
               <ul>
                 <li><strong>Someone is in danger now:</strong> <a href="tel:112">112</a>, toll free, 24 hours.</li>
                 <li><strong>Trafficking, exploitation, violence or abuse:</strong> NAPTIP on <a href="tel:627">627</a> or <a href="tel:+2347030000203">0703 0000 203</a>.</li>
-                <li><strong>Any concern about a Tek4All activity:</strong> {LEAD_PHONE} or {mail("impact@tekforall.org")}.</li>
+                <li><strong>Any concern about a Tek4All activity:</strong> {LEAD_PHONE} or {PRIVATE_INBOX}.</li>
               </ul>
             </div>
           </FadeIn>

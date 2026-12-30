@@ -31,7 +31,7 @@ Pages and what they are for:
 /contact - contact form and details
 /work-with-us - trainer pool application and volunteer form
 /privacy - privacy policy
-/safeguarding - Safeguarding Policy: how Tek4All keeps children and adults at risk safe, and how to report a concern. Anyone in danger now should call 112
+/safeguarding - Safeguarding Policy: how Tek4All keeps children and adults at risk safe, and how to report a concern. Anyone in danger now should call 112. To report a concern, call the Safeguarding Lead on +234-703-106-4144 or write to the private safeguarding inbox, v.mabia@tekforall.org, never to impact@tekforall.org
 /code-of-conduct - Code of Conduct for everyone who works or volunteers with Tek4All
 
 Cost to take part: school tours, community training, youth clubs and teacher programmes run at no cost to beneficiaries. Tek4All funds them through its paid services, partnerships and donations.

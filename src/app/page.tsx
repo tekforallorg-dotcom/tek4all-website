@@ -61,6 +61,9 @@ function SectionAction({ href, children }: { href: string; children: React.React
    PAGE - fetches all dynamic content
    ============================================ */
 
+// The four results shown here, in this order. The others stay in Admin because About and the chatbot use them.
+const HOME_STATS = ["Community Members", "Children & Youth Reached", "People Trained", "Women Trained"];
+
 export default async function HomePage() {
   const supabase = await createServerSupabaseClient();
 
@@ -73,7 +76,8 @@ export default async function HomePage() {
     supabase.from("blog_posts").select("*").eq("status", "published").order("published_at", { ascending: false }).limit(3),
   ]);
 
-  const stats = withChildren((statsRes.data ?? []) as ImpactStat[]);
+  const allStats = withChildren((statsRes.data ?? []) as ImpactStat[]);
+  const stats = HOME_STATS.flatMap((label) => allStats.find((s) => s.label.trim() === label) ?? []);
   const programmes = (programmesRes.data ?? []) as Programme[];
   const socialPosts = (socialRes.data ?? []) as SocialPost[];
   const partners = (partnersRes.data ?? []) as PartnerLogo[];
@@ -135,10 +139,10 @@ export default async function HomePage() {
       {stats.length > 0 && (
         <section className="border-b border-pale-silver bg-white">
           <div className="mx-auto max-w-7xl px-6 py-16 md:py-20">
-            <div className="flex flex-wrap justify-center gap-y-12 xl:flex-nowrap xl:divide-x xl:divide-pale-silver">
+            <div className="grid grid-cols-2 gap-y-12 md:grid-cols-4 md:divide-x md:divide-pale-silver">
               {stats.map((stat) => (
-                <div key={stat.label} className="w-1/2 px-3 md:w-1/4 xl:w-auto xl:flex-1">
-                  <StatCounter value={stat.value} label={stat.label} tone="light" />
+                <div key={stat.label} className="px-3">
+                  <StatCounter value={stat.value.replace(/^\d{4,}/, (n) => Number(n).toLocaleString("en"))} label={stat.label} tone="light" />
                 </div>
               ))}
             </div>

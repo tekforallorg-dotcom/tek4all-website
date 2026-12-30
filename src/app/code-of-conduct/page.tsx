@@ -22,7 +22,7 @@ export default function CodeOfConductPage() {
         <div className="mx-auto max-w-3xl px-6">
           <FadeIn>
             <div className="prose-t4a [&_li+li]:mt-2 [&_strong]:text-graphite">
-              <p className="font-ui text-sm">Approved by Vitalis Mabia: 13 June 2025. Published here: 30 December 2026.</p>
+              <p className="font-ui text-sm">Approved by Vitalis Mabia: 13 June 2025.</p>
               <p>
                 You agree to this code before your first session, together with the <Link href="/safeguarding">Safeguarding Policy</Link>.
               </p>

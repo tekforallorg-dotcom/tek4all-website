@@ -122,7 +122,7 @@ export default function PrivacyPage() {
 
               <h2>8. Data Retention</h2>
               <p>
-                We retain personal information only for as long as necessary to fulfil the purposes for which it was collected, comply with legal obligations, resolve disputes, and enforce our agreements. Programme participant data may be retained for the duration needed for impact reporting and evaluation. Contact form submissions are retained for a reasonable period to ensure follow-up and then archived or deleted. You may request deletion of your data at any time (see Section 9).
+                We retain personal information only for as long as necessary to fulfil the purposes for which it was collected, comply with legal obligations, resolve disputes, and enforce our agreements. Programme participant data may be retained for the duration needed for impact reporting and evaluation. Contact form submissions are retained for a reasonable period to ensure follow-up and then archived or deleted. Safeguarding records are kept for the periods set out in our <a href="/safeguarding">Safeguarding Policy</a>. You may request deletion of your data at any time (see Section 9).
               </p>
 
               <h2>9. Your Rights</h2>

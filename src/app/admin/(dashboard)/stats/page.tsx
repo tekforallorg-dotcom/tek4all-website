@@ -49,12 +49,16 @@ export default function AdminStatsPage() {
       <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold text-graphite md:text-3xl">Impact Stats</h1>
-          <p className="mt-2 text-dark-steel">Numbers displayed on the homepage.</p>
+          <p className="mt-2 text-dark-steel">Results shown across the site.</p>
         </div>
         <button onClick={() => { setShowForm(true); setEditing(null); setForm({ label: "", value: "" }); }} className="btn btn-primary btn-sm">
           <Plus size={16} /> Add Stat
         </button>
       </div>
+
+      <p className="mb-6 max-w-2xl text-sm leading-relaxed text-dark-steel">
+        The homepage shows four results: Community Members, Children &amp; Youth Reached, People Trained and Women Trained. Keep those labels as they are. The others appear on the About page and in the chat assistant, so removing one here removes it there too.
+      </p>
 
       {showForm && (
         <div className="soft-in fixed inset-0 z-50 flex overflow-y-auto bg-matte-black/45 p-4 md:p-6" onClick={() => setShowForm(false)}>
