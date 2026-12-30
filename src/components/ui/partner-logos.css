@@ -1,0 +1,65 @@
+.partners { display: flex; flex-wrap: wrap; justify-content: center; margin-inline: -8px; --lift: -31px; }
+.partners > li { width: 50%; padding-inline: 2px; }
+
+.partner {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 156px;
+  border: 1px solid transparent;
+  border-radius: 22px;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.3s var(--ease-quiet), box-shadow 0.3s var(--ease-quiet), border-color 0.3s, opacity 0.3s;
+}
+.partner-logo {
+  position: relative;
+  width: min(168px, 100%);
+  height: 72px;
+  filter: grayscale(1);
+  opacity: 0.6;
+  transition: transform 0.4s var(--ease-quiet), filter 0.3s, opacity 0.3s;
+}
+.partner-note {
+  position: absolute;
+  inset: auto 8px 12px;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.25s, transform 0.3s var(--ease-quiet);
+}
+.partner-name { display: block; font-size: 13px; font-weight: 600; line-height: 1.3; color: var(--color-graphite); }
+.partner-visit { display: inline-flex; align-items: center; gap: 3px; margin-top: 3px; font-size: 12.5px; color: var(--color-dark-steel); }
+
+/* Brought up: full colour, a lifted card, and who they are. */
+.partner[data-on], .partner:focus-visible { border-color: var(--color-pale-silver); box-shadow: var(--shadow-lift); transform: translateY(-4px); }
+.partner[data-on] .partner-logo, .partner:focus-visible .partner-logo { animation: none; filter: none; opacity: 1; transform: translateY(var(--lift)); }
+.partner[data-on] .partner-note, .partner:focus-visible .partner-note { opacity: 1; transform: none; }
+.partners[data-lit] .partner:not([data-on]) { opacity: 0.55; }
+.partner:active { transform: scale(0.97); transition-duration: 0.12s; }
+
+@media (hover: hover) and (pointer: fine) {
+  .partner:hover { border-color: var(--color-pale-silver); box-shadow: var(--shadow-lift); transform: translateY(-4px); }
+  .partner:hover .partner-logo { animation: none; filter: none; opacity: 1; transform: translateY(var(--lift)); }
+  .partner:hover .partner-note { opacity: 1; transform: none; }
+  .partner:hover:active { transform: scale(0.98); }
+}
+
+@media (min-width: 768px) {
+  .partners { margin-inline: 0; row-gap: 8px; --lift: -24px; }
+  .partners > li { width: 33.333%; padding-inline: 6px; }
+  .partner { height: 184px; }
+  .partner-logo { width: min(192px, 100%); }
+}
+@media (min-width: 1024px) {
+  .partners > li { width: 20%; padding-inline: 4px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .partners[data-seen] .partner-logo { animation: partner-colour 1.5s ease-in-out calc(0.35s + var(--i) * 0.22s) 1; }
+}
+@keyframes partner-colour {
+  45%, 60% { filter: grayscale(0); opacity: 1; transform: scale(1.05); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .partner, .partner-logo, .partner-note { transition-property: opacity, filter; }
+}

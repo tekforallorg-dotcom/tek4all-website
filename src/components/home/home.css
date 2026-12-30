@@ -1,0 +1,29 @@
+/* Photo uncovered tile by tile. */
+.hero-tiles { position: absolute; inset: 0; display: grid; grid-template: repeat(12, 1fr) / repeat(8, 1fr); pointer-events: none; }
+.hero-tiles span { margin: -0.5px; background: #0a0a0a; animation: tile-off 0.28s ease-out both; }
+.hero-tiles span:nth-child(3n) { background: #1c1c1c; }
+.hero-tiles span:nth-child(7n) { background: #333; }
+@keyframes tile-off { to { opacity: 0; visibility: hidden; } }
+
+.hero-mark { --px: 5px; --line: 0px; --dx: 6px; --dy: 7px; display: inline-block; margin: 0.12em 0 0 -0.14em; padding: 0.02em 0.2em 0.1em 0.14em; color: #0a0a0a; white-space: nowrap; }
+.hero-button { box-shadow: 4px 5px 0 #525252; transition: transform 0.18s var(--ease-quiet), box-shadow 0.18s var(--ease-quiet), background-color 0.2s, border-color 0.2s; }
+.hero-button:active { transform: translate(3px, 4px); box-shadow: 1px 1px 0 #525252; transition-duration: 0.08s; }
+
+.stat-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 14px; }
+.stat-card { padding: 16px 16px 15px; transition: transform 0.2s var(--ease-quiet); }
+
+@media (min-width: 768px) {
+  .hero-tiles { grid-template: repeat(8, 1fr) / repeat(12, 1fr); }
+  .hero-mark { --px: 7px; --dx: 8px; --dy: 10px; }
+  .stat-cards { grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .stat-card { padding: 20px 22px 19px; }
+}
+@media (hover: hover) and (pointer: fine) {
+  .stat-card:hover { transform: translate(-2px, -3px); }
+  .hero-button:hover { transform: translate(-1px, -2px); box-shadow: 6px 8px 0 #525252; }
+  .hero-button:hover:active { transform: translate(3px, 4px); box-shadow: 1px 1px 0 #525252; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-tiles { display: none; }
+  .stat-card, .hero-button { transition: none; }
+}

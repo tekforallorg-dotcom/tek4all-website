@@ -27,9 +27,19 @@ const PROGRAMME_LINKS = [
   { href: "https://sabitek.app", label: "Sabitek" },
 ];
 
+/** Loose pixels thinning out from the card's top corner. */
+const PIXELS = "0,0 1,0 2,0 3,0 4,0 5,0 7,0 9,0 0,1 1,1 2,1 4,1 6,1 0,2 1,2 3,2 5,2 0,3 2,3 0,4 1,4 0,6".split(" ").map((p) => p.split(",").map(Number));
+function PixelDrift() {
+  return (
+    <svg className="absolute right-[14px] top-[14px] h-[84px] w-[120px] text-pale-silver md:h-[126px] md:w-[180px]" viewBox="0 0 10 7" shapeRendering="crispEdges" aria-hidden="true">
+      {PIXELS.map(([x, y]) => <rect key={`${x},${y}`} x={9 - x} y={y} width="1" height="1" fill="currentColor" opacity={1 - (x + y) * 0.075} />)}
+    </svg>
+  );
+}
+
 export function Footer() {
-  // /funding closes with its own call to action
-  const showCta = usePathname() !== "/funding";
+  // These pages close with their own call to action
+  const showCta = !["/about", "/funding"].includes(usePathname() ?? "");
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
 
@@ -53,29 +63,35 @@ export function Footer() {
   };
 
   return (
-    <footer className="bg-matte-black text-white [&_:focus-visible]:outline-white!">
-      {/* ===== JOIN THE MOVEMENT ===== */}
+    <>
+      {/* ===== JOIN THE MOVEMENT: a card across the line where the page ends and the footer begins ===== */}
       {showCta && (
-        <div className="gradient-cta border-b border-white/10">
-          <div className="mx-auto max-w-7xl px-6 py-20 text-center md:py-32">
-            <h2 className="mx-auto mb-6 max-w-3xl text-4xl md:text-6xl">Join the Movement</h2>
-            <p className="mx-auto mb-12 max-w-xl text-lg leading-relaxed text-white/70">
-              Partner with us to bridge the digital divide and empower communities
-              with future-ready skills.
-            </p>
-            <div className="flex flex-col justify-center gap-3 sm:flex-row">
-              <Link href="/partnerships" className="btn btn-lg btn-inverse">
-                Partner With Us
-                <ArrowRight size={16} className="btn-arrow" />
-              </Link>
-              <Link href="/work-with-us" className="btn btn-lg btn-outline-inverse">
-                Work With Us
-              </Link>
+        <section className="bg-[linear-gradient(var(--color-soft-white)_52%,var(--color-matte-black)_52%)] px-4 pt-4 md:px-6 md:pt-8" aria-label="Join the Movement">
+          <div className="pixel-card mx-auto max-w-[1080px] px-6 py-10 [--dx:7px] [--dy:8px] [--px:6px] md:px-14 md:py-14">
+            <PixelDrift />
+            <div className="relative flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between lg:gap-14">
+              <div>
+                <h2 className="mb-4 text-[2.4rem] leading-[1.05] text-graphite md:text-[3.4rem]">Join the Movement</h2>
+                <p className="max-w-lg text-base leading-relaxed text-dark-steel md:text-lg">
+                  Partner with us to bridge the digital divide and empower communities
+                  with future-ready skills.
+                </p>
+              </div>
+              <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
+                <Link href="/partnerships" className="btn btn-lg btn-primary">
+                  Partner With Us
+                  <ArrowRight size={16} className="btn-arrow" />
+                </Link>
+                <Link href="/work-with-us" className="btn btn-lg btn-secondary">
+                  Work With Us
+                </Link>
+              </div>
             </div>
           </div>
-        </div>
+        </section>
       )}
 
+    <footer className="bg-matte-black text-white [&_:focus-visible]:outline-white!">
       {/* ===== MAIN FOOTER ===== */}
       <div className="mx-auto max-w-7xl px-6 pb-12 pt-16 md:pt-20">
         <div className="grid grid-cols-2 gap-x-6 gap-y-12 md:gap-x-8 lg:grid-cols-12">
@@ -238,5 +254,6 @@ export function Footer() {
         </div>
       </div>
     </footer>
+    </>
   );
 }

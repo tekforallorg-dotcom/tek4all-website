@@ -2,6 +2,9 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, Monitor, Wifi, Users, ChevronRight, Instagram, Linkedin, ExternalLink, GraduationCap, BookOpen, Bot, Award } from "lucide-react";
 import { FadeIn } from "@/components/ui/FadeIn";
+import { HeroPixels } from "@/components/home/HeroPixels";
+import "@/components/home/home.css";
+import { PartnerLogos } from "@/components/ui/PartnerLogos";
 import { StatCounter } from "@/components/ui/StatCounter";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import type { ImpactStat, Programme, SocialPost, PartnerLogo, BlogPost } from "@/lib/types";
@@ -96,13 +99,14 @@ export default async function HomePage() {
           quality={85}
           sizes="100vw"
         />
+        <HeroPixels />
         {/* Layered overlay: quiet at the top, matte black where the type sits */}
         <div className="absolute inset-0 gradient-hero" aria-hidden="true" />
         <div className="absolute inset-0 bg-matte-black/20" aria-hidden="true" />
 
         <div className="relative z-10 mx-auto w-full max-w-7xl px-6 pb-24 pt-44 md:pb-32">
-          <h1 className="mb-6 max-w-4xl font-heading text-[clamp(2.9rem,7.5vw,5.75rem)] font-bold leading-[1.04] tracking-[-0.03em] text-white">
-            Skilling Lives,<br />Uplifting Minds
+          <h1 className="mb-6 max-w-4xl font-heading text-[clamp(min(2.9rem,11.4vw),7.5vw,5.75rem)] font-bold leading-[1.04] tracking-[-0.03em] text-white">
+            Skilling Lives,<br /><span className="pixel-card hero-mark">Uplifting Minds</span>
           </h1>
           <p className="mb-10 max-w-xl text-lg leading-relaxed text-white/75 md:text-xl">
             Equipping underserved communities and organisations with the digital skills and tools to thrive in the AI era.
@@ -110,7 +114,7 @@ export default async function HomePage() {
           <div className="flex flex-col gap-3 sm:flex-row">
             <Link
               href="/programmes"
-              className="group inline-flex h-[54px] items-center justify-center gap-2 rounded-full bg-white px-8 text-[15px] font-medium text-matte-black font-ui transition-all duration-300 hover:bg-soft-white hover:shadow-cta"
+              className="hero-button group inline-flex h-[54px] items-center justify-center gap-2 rounded-full bg-white px-8 text-[15px] font-medium text-matte-black font-ui"
             >
               Our Programmes
               <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-0.5" />
@@ -137,12 +141,12 @@ export default async function HomePage() {
 
       {/* ===== IMPACT STATS (from Supabase) ===== */}
       {stats.length > 0 && (
-        <section className="border-b border-pale-silver bg-white">
-          <div className="mx-auto max-w-7xl px-6 py-16 md:py-20">
-            <div className="grid grid-cols-2 gap-y-12 md:grid-cols-4 md:divide-x md:divide-pale-silver">
+        <section className="relative z-10 flow-root" aria-label="Our results">
+          <div className="mx-auto max-w-7xl px-6 pb-14 md:pb-16">
+            <div className="stat-cards -mt-12 md:-mt-14">
               {stats.map((stat) => (
-                <div key={stat.label} className="px-3">
-                  <StatCounter value={stat.value.replace(/^\d{4,}/, (n) => Number(n).toLocaleString("en"))} label={stat.label} tone="light" />
+                <div key={stat.label} className="pixel-card stat-card">
+                  <StatCounter value={stat.value.replace(/^\d{4,}/, (n) => Number(n).toLocaleString("en"))} label={stat.label} />
                 </div>
               ))}
             </div>
@@ -478,31 +482,7 @@ export default async function HomePage() {
               <p className="mb-3 text-[11.5px] font-semibold uppercase tracking-[0.22em] text-dark-steel font-ui">Trusted By</p>
               <h2 className="font-heading text-2xl font-bold tracking-tight text-graphite md:text-3xl">Our Partners &amp; Supporters</h2>
             </FadeIn>
-            <div className="flex flex-wrap items-center justify-center gap-x-14 gap-y-10 md:gap-x-20">
-              {partners.map((partner) => (
-                <FadeIn key={partner.id}>
-                  {partner.website_url ? (
-                    <a
-                      href={partner.website_url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="block opacity-55 grayscale transition-all duration-300 hover:opacity-100 hover:grayscale-0"
-                      title={partner.name}
-                    >
-                      <div className="relative h-12 w-28 md:w-32">
-                        <Image src={partner.logo_url} alt={partner.name} fill sizes="128px" className="object-contain" />
-                      </div>
-                    </a>
-                  ) : (
-                    <div className="opacity-55 grayscale" title={partner.name}>
-                      <div className="relative h-12 w-28 md:w-32">
-                        <Image src={partner.logo_url} alt={partner.name} fill sizes="128px" className="object-contain" />
-                      </div>
-                    </div>
-                  )}
-                </FadeIn>
-              ))}
-            </div>
+            <PartnerLogos partners={partners} />
           </div>
         </section>
       )}
