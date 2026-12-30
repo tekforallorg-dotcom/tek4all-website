@@ -1,6 +1,8 @@
 import { z } from "zod";
 import { AI_MODEL, getAnthropic } from "@/lib/ai/client";
 import { DeepSeekError, deepseekKey, deepseekStream, type ChatMessage } from "@/lib/ai/deepseek";
+import { plainDashStream } from "@/lib/ai/punctuation";
+import { ANSWER_END } from "@/lib/ai/chatProtocol";
 import { botSystemPrompt } from "@/lib/ai/siteKnowledge";
 import { clientIp, sameOrigin, visitor, withinLimits, type Limit } from "@/lib/rateLimit";
 
@@ -104,35 +106,51 @@ export async function POST(request: Request) {
   ]);
   if (!allowed) return reply(429, "That is a lot of questions in a short time. Please try again later, or email impact@tekforall.org.");
 
-  const system = await botSystemPrompt();
-  const encoder = new TextEncoder();
-  const abort = new AbortController();
+  const headers = new Headers({ "Cache-Control": "no-store" });
+  if (setCookie) headers.set("Set-Cookie", setCookie);
 
+  const system = await botSystemPrompt();
+  const abort = new AbortController();
+  request.signal.addEventListener("abort", () => abort.abort());
+  const words = plainDashStream(answer(system, messages, abort.signal));
+  const report = (err: unknown) => {
+    if (!abort.signal.aborted) console.error("[chat] failed", { reason: err instanceof Error ? err.message.slice(0, 200) : "unknown" });
+  };
+
+  // Nothing is sent until there are words to send, so a total failure is a proper error the visitor can retry.
+  let opening: string;
+  try {
+    const { value, done } = await words.next();
+    opening = done ? REFUSAL : value;
+  } catch (err) {
+    if (!(err instanceof Refused)) {
+      report(err);
+      return Response.json({ error: "I could not answer just now. Please try again, or email impact@tekforall.org." }, { status: 502, headers });
+    }
+    opening = REFUSAL;
+  }
+
+  const encoder = new TextEncoder();
   const body = new ReadableStream<Uint8Array>({
     async start(controller) {
-      let sent = false;
+      const send = (text: string) => {
+        if (!abort.signal.aborted) controller.enqueue(encoder.encode(text));
+      };
+      send(opening);
       try {
-        for await (const text of answer(system, messages, abort.signal)) {
-          sent = true;
-          controller.enqueue(encoder.encode(text));
-        }
-        if (!sent) controller.enqueue(encoder.encode(REFUSAL));
+        for await (const text of words) send(text);
+        send(ANSWER_END);
       } catch (err) {
-        if (err instanceof Refused) {
-          controller.enqueue(encoder.encode(`${sent ? "\n\n" : ""}${REFUSAL}`));
-        } else if (!abort.signal.aborted) {
-          console.error("[chat] failed", { reason: err instanceof Error ? err.message.slice(0, 200) : "unknown" });
-          controller.enqueue(encoder.encode(`${sent ? "\n\n" : ""}Something went wrong on my side. Please try again, or email impact@tekforall.org.`));
-        }
-      } finally {
-        if (!abort.signal.aborted) controller.close();
+        // Without the end mark the page knows the answer was cut short.
+        if (err instanceof Refused) send(`\n\n${REFUSAL}${ANSWER_END}`);
+        else report(err);
       }
+      if (!abort.signal.aborted) controller.close();
     },
     cancel() {
       abort.abort();
     },
   });
-  const headers = new Headers({ "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" });
-  if (setCookie) headers.set("Set-Cookie", setCookie);
+  headers.set("Content-Type", "text/plain; charset=utf-8");
   return new Response(body, { headers });
 }

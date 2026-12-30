@@ -1,9 +1,10 @@
 "use client";
 
-import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
-import Link from "next/link";
-import { ArrowUp, X } from "lucide-react";
-import { BotHead } from "@/components/bot/BotHead";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { ArrowDown, ArrowRight, ArrowUp, RotateCcw, Square, X } from "lucide-react";
+import { BotHead, type BotMood } from "@/components/bot/BotHead";
+import { RichText } from "@/components/bot/RichText";
+import { ANSWER_END } from "@/lib/ai/chatProtocol";
 import "./bot.css";
 
 interface Message {
@@ -11,66 +12,155 @@ interface Message {
   content: string;
   /** Shown to the visitor but never sent back as conversation history. */
   notice?: boolean;
+  /** The question to offer again after a failure. */
+  retry?: string;
 }
 
 const STARTERS = ["What programmes do you run?", "How do I join the trainer pool?", "How can my company partner with you?"];
 const MAX_CHARS = 400;
+const PHONE = "(max-width: 480px)";
 
-/** Renders the few marks the assistant uses. Only links to this site become links. */
-function RichText({ text }: { text: string }) {
-  const inline = (line: string): ReactNode[] =>
-    line.split(/(\[[^\]]+\]\([^)\s]+\)|\*\*[^*]+\*\*)/g).map((part, i) => {
-      const link = part.match(/^\[([^\]]+)\]\(([^)\s]+)\)$/);
-      if (link) {
-        return /^\/(?!\/)/.test(link[2]) ? (
-          <Link key={i} href={link[2]} className="font-medium underline underline-offset-[3px]">{link[1]}</Link>
-        ) : (
-          <Fragment key={i}>{link[1]}</Fragment>
-        );
-      }
-      return part.startsWith("**") ? <strong key={i}>{part.slice(2, -2)}</strong> : <Fragment key={i}>{part}</Fragment>;
-    });
-
-  return (
-    <div className="space-y-2">
-      {text.trim().split(/\n+/).map((line, i) =>
-        /^\s*[-*] /.test(line) ? (
-          <p key={i} className="relative pl-4 before:absolute before:left-0.5 before:top-[0.62em] before:h-1 before:w-1 before:rounded-full before:bg-current">
-            {inline(line.replace(/^\s*[-*] /, ""))}
-          </p>
-        ) : (
-          <p key={i}>{inline(line)}</p>
-        ),
-      )}
-    </div>
-  );
-}
+const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 export function Tek4Bot() {
   const [open, setOpen] = useState(false);
+  const [greeting, setGreeting] = useState(false);
   const [messages, setMessages] = useState<Message[]>([]);
   const [draft, setDraft] = useState("");
   const [busy, setBusy] = useState(false);
+  const [away, setAway] = useState(false);
   const [announcement, setAnnouncement] = useState("");
   const launcherRef = useRef<HTMLButtonElement>(null);
+  const panelRef = useRef<HTMLElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const logRef = useRef<HTMLDivElement>(null);
+  const gazeRef = useRef<SVGGElement>(null);
+  const request = useRef<AbortController | null>(null);
+  const pinned = useRef(true);
+  const seen = useRef({ top: 0, view: 0, full: 0 });
   const wasOpen = useRef(false);
 
+  // Buttons here come and go, so focus moves somewhere that stays; otherwise Escape and typing stop working.
+  // On touch screens focusing the box would throw the keyboard over the conversation.
+  const settleFocus = () => {
+    const target = window.matchMedia("(pointer: coarse)").matches ? panelRef.current : inputRef.current;
+    target?.focus({ preventScroll: true });
+  };
+
   useEffect(() => {
-    if (open) inputRef.current?.focus();
-    else if (wasOpen.current) launcherRef.current?.focus();
+    if (open) settleFocus();
+    else if (wasOpen.current) launcherRef.current?.focus({ preventScroll: true });
     wasOpen.current = open;
   }, [open]);
 
   useEffect(() => {
-    logRef.current?.scrollTo({ top: logRef.current.scrollHeight });
-  }, [messages, busy, open]);
+    if (!greeting) return;
+    const t = setTimeout(() => setGreeting(false), 1100);
+    return () => clearTimeout(t);
+  }, [greeting]);
+
+  useEffect(() => () => request.current?.abort(), []);
+
+  // Closed, the character looks towards the pointer.
+  useEffect(() => {
+    if (open || !window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)").matches) return;
+    let frame = 0;
+    const look = (e: PointerEvent) => {
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        const box = launcherRef.current?.getBoundingClientRect();
+        if (!box || !gazeRef.current) return;
+        const dx = e.clientX - (box.left + box.width / 2);
+        const dy = e.clientY - (box.top + box.height / 2);
+        const reach = Math.min(1, Math.hypot(dx, dy) / 260) / (Math.hypot(dx, dy) || 1);
+        gazeRef.current.style.transform = `translate(${(dx * reach * 7).toFixed(1)}px, ${(dy * reach * 6).toFixed(1)}px)`;
+      });
+    };
+    window.addEventListener("pointermove", look, { passive: true });
+    return () => {
+      window.removeEventListener("pointermove", look);
+      cancelAnimationFrame(frame);
+    };
+  }, [open]);
+
+  // Keeps the card above a phone keyboard, and keeps the page still while the card is scrolled.
+  useEffect(() => {
+    const panel = panelRef.current;
+    if (!open || !panel) return;
+    const view = window.visualViewport;
+    const fit = () => {
+      if (!view || view.scale > 1.01) return;
+      const hidden = Math.max(0, window.innerHeight - view.height - view.offsetTop);
+      panel.style.setProperty("--keyboard", `${hidden}px`);
+      panel.style.setProperty("--room", `${view.height}px`);
+    };
+    const hold = (e: Event) => {
+      if ((e as WheelEvent).ctrlKey || (e as TouchEvent).touches?.length > 1) return;
+      const scrolls = [logRef.current, inputRef.current].some((el) => el?.contains(e.target as Node) && el.scrollHeight > el.clientHeight + 1);
+      if (!scrolls && e.cancelable) e.preventDefault();
+    };
+    fit();
+    view?.addEventListener("resize", fit);
+    view?.addEventListener("scroll", fit);
+    panel.addEventListener("wheel", hold, { passive: false });
+    panel.addEventListener("touchmove", hold, { passive: false });
+    return () => {
+      view?.removeEventListener("resize", fit);
+      view?.removeEventListener("scroll", fit);
+      panel.removeEventListener("wheel", hold);
+      panel.removeEventListener("touchmove", hold);
+    };
+  }, [open]);
+
+  // Follows the answer only while the visitor is at the end of the conversation.
+  const follow = () => {
+    const log = logRef.current;
+    if (!log || !pinned.current) return;
+    log.scrollTop = log.scrollHeight;
+    seen.current = { top: log.scrollTop, view: log.clientHeight, full: log.scrollHeight };
+  };
+
+  useIsoLayoutEffect(follow, [messages, busy, open]);
+
+  // A phone keyboard or a turned screen changes the card's height; the latest message stays in view.
+  useEffect(() => {
+    const watch = new ResizeObserver(follow);
+    watch.observe(logRef.current!);
+    return () => watch.disconnect();
+  }, []);
+
+  const onScroll = () => {
+    const { scrollTop: top, clientHeight: view, scrollHeight: full } = logRef.current!;
+    const gap = full - view - top;
+    // Only an upward move in an unchanged card is the visitor's own; the rest is the layout shifting.
+    const movedUp = top < seen.current.top - 1 && view === seen.current.view && full >= seen.current.full;
+    if (gap < 12) pinned.current = true;
+    else if (movedUp) pinned.current = false;
+    seen.current = { top, view, full };
+    setAway(!pinned.current && gap > 60);
+  };
+
+  const toLatest = () => {
+    pinned.current = true;
+    setAway(false);
+    settleFocus();
+    const smooth = window.matchMedia("(prefers-reduced-motion: no-preference)").matches && !busy;
+    logRef.current?.scrollTo({ top: logRef.current.scrollHeight, behavior: smooth ? "smooth" : "auto" });
+  };
 
   const send = async (question: string) => {
     const content = question.trim();
     if (!content || busy || content.length > MAX_CHARS) return;
-    const asked: Message[] = [...messages, { role: "user", content }];
+    // Trying again picks up from the question already on screen, without the failed answer.
+    const again = messages[messages.length - 1]?.retry === content;
+    const asked: Message[] = again
+      ? messages.slice(0, messages.findLastIndex((m) => m.role === "user") + 1)
+      : [...messages.filter((m) => !m.retry), { role: "user", content }];
+    pinned.current = true;
+    setAway(false);
+    // Someone typing on a phone keeps their keyboard; everyone else lands somewhere stable.
+    if (document.activeElement !== inputRef.current) settleFocus();
     setMessages(asked);
     setDraft("");
     setBusy(true);
@@ -80,127 +170,191 @@ export function Tek4Bot() {
     const history = asked.filter((m) => !m.notice).slice(-9);
     while (history[0]?.role === "assistant") history.shift();
 
-    let answer = "";
+    const control = new AbortController();
+    request.current = control;
+    let received = "";
+    let finished = false;
+    let complete = false;
+    const fail = (text: string, offerRetry: boolean) => {
+      const partial: Message[] = received.trim() ? [{ role: "assistant", content: received }] : [];
+      setMessages([...asked, ...partial, { role: "assistant", content: text, notice: true, retry: offerRetry ? content : undefined }]);
+      setAnnouncement(text);
+    };
+
     try {
       const res = await fetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ messages: history.map(({ role, content }) => ({ role, content: content.slice(0, 1500) })) }),
+        signal: control.signal,
       });
       if (!res.ok || !res.body) {
         const { error } = (await res.json().catch(() => ({}))) as { error?: string };
-        const text = error ?? "Something went wrong. Please try again.";
-        setMessages([...asked, { role: "assistant", content: text, notice: true }]);
-        setAnnouncement(text);
+        fail(error ?? "Something went wrong. Please try again.", res.status >= 500 && res.status !== 503);
         return;
       }
+
+      // Text arrives in uneven lumps, so it is shown at an even pace that speeds up when it falls behind.
+      const steady = window.matchMedia("(prefers-reduced-motion: no-preference)").matches;
+      let shown = 0;
+      const drawn = new Promise<void>((resolve) => {
+        const draw = () => {
+          const behind = received.length - shown;
+          if (behind > 0) {
+            shown += steady && !document.hidden && !control.signal.aborted ? Math.max(1, Math.ceil(behind / 16)) : behind;
+            const done = finished && shown >= received.length;
+            setMessages([...asked, { role: "assistant", content: received.slice(0, shown) }]);
+            if (done) return resolve();
+          } else if (finished) return resolve();
+          if (document.hidden) setTimeout(draw, 80);
+          else requestAnimationFrame(draw);
+        };
+        draw();
+      });
       const reader = res.body.pipeThrough(new TextDecoderStream()).getReader();
-      for (;;) {
-        const { done, value } = await reader.read();
-        if (done) break;
-        answer += value;
-        setMessages([...asked, { role: "assistant", content: answer }]);
+      try {
+        for (;;) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          complete = value.endsWith(ANSWER_END);
+          received += complete ? value.slice(0, -ANSWER_END.length) : value;
+        }
+      } finally {
+        finished = true;
+        await drawn;
       }
-      setAnnouncement(answer.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1"));
+      if (!complete) fail("That answer was cut short.", true);
+      else setAnnouncement(received.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1"));
     } catch {
-      const text = "The connection dropped. Please try again.";
-      setMessages([...asked, { role: "assistant", content: answer || text, notice: !answer }]);
-      setAnnouncement(text);
+      if (control.signal.aborted) {
+        if (!received.trim()) setMessages([...asked, { role: "assistant", content: "Stopped.", notice: true }]);
+        setAnnouncement("Stopped.");
+      } else fail(received.trim() ? "That answer was cut short." : "The connection dropped. Please try again.", true);
     } finally {
       setBusy(false);
+      request.current = null;
     }
   };
 
   const waiting = busy && messages[messages.length - 1]?.role === "user";
-
-  if (!open) {
-    return (
-      <button ref={launcherRef} type="button" className="bot-launcher" onClick={() => setOpen(true)} aria-label="Ask the Tek4All assistant">
-        <BotHead hanging size={72} className="h-full w-full" />
-        <span className="bot-label" aria-hidden="true">Ask Tek4All</span>
-      </button>
-    );
-  }
+  const mood: BotMood = waiting ? "thinking" : busy ? "talking" : greeting ? "happy" : "idle";
+  const left = MAX_CHARS - draft.length;
 
   return (
-    <section
-      className="bot-panel pop-in"
-      role="dialog"
-      aria-label="Tek4All assistant"
-      onKeyDown={(e) => e.key === "Escape" && setOpen(false)}
-    >
-      <header className="bot-panel-head">
-        <BotHead size={66} thinking={busy} />
-        <div className="min-w-0 flex-1">
-          <p className="font-semibold tracking-tight font-heading">Tek4All assistant</p>
-          <p className="text-[13px] text-white/70">AI answers about our work</p>
-        </div>
-        <button
-          type="button"
-          onClick={() => setOpen(false)}
-          aria-label="Close assistant"
-          className="flex h-11 w-11 items-center justify-center rounded-full text-white/80 transition-colors hover:bg-white/10 hover:text-white focus-visible:!outline-white"
-        >
-          <X size={19} />
-        </button>
-      </header>
-
-      <div ref={logRef} className="flex-1 space-y-3 overflow-y-auto overscroll-contain bg-gradient-to-b from-soft-white to-white px-4 py-5 text-[15px] leading-relaxed">
-        <div className="max-w-[88%] rounded-[18px] rounded-tl-md border border-pale-silver bg-white px-4 py-3 text-graphite">
-          Hello. Ask me about our programmes, partnering with us, or joining the trainer pool.
-        </div>
-        {messages.map((m, i) => (
-          <div
-            key={i}
-            className={`w-fit max-w-[88%] break-words rounded-[18px] px-4 py-3 ${
-              m.role === "user" ? "ml-auto rounded-br-md bg-matte-black text-white" : "rounded-tl-md border border-pale-silver bg-white text-graphite"
-            }`}
-          >
-            {m.role === "user" ? m.content : <RichText text={m.content} />}
-          </div>
-        ))}
-        {waiting && <p className="px-1 text-sm text-dark-steel">Thinking</p>}
-        {messages.length === 0 && (
-          <div className="flex flex-col items-start gap-2 pt-1">
-            {STARTERS.map((s) => (
-              <button key={s} type="button" className="chip !px-4 text-left" onClick={() => send(s)}>{s}</button>
-            ))}
-          </div>
-        )}
-      </div>
-      <p className="sr-only" role="status">{busy ? "Thinking" : announcement}</p>
-
-      <form
-        onSubmit={(e) => {
-          e.preventDefault();
-          send(draft);
+    <>
+      <button
+        ref={launcherRef}
+        type="button"
+        className="bot-launcher"
+        data-hidden={open}
+        inert={open}
+        onClick={() => {
+          setOpen(true);
+          setGreeting(true);
         }}
-        className="border-t border-pale-silver p-3"
+        aria-label="Ask the Tek4All assistant"
+        aria-expanded={open}
       >
-        <div className="flex items-end gap-2">
-          <label htmlFor="bot-question" className="sr-only">Your question</label>
-          <textarea
-            id="bot-question"
-            ref={inputRef}
-            rows={1}
-            maxLength={MAX_CHARS}
-            value={draft}
-            onChange={(e) => setDraft(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
-                e.preventDefault();
-                send(draft);
-              }
+        <BotHead size={64} gazeRef={gazeRef} />
+        <span className="bot-label" aria-hidden="true">Ask Tek4All</span>
+      </button>
+
+      <section
+        ref={panelRef}
+        className="bot-panel"
+        data-open={open}
+        inert={!open}
+        role="dialog"
+        aria-label="Tek4All assistant"
+        tabIndex={-1}
+        onKeyDown={(e) => e.key === "Escape" && setOpen(false)}
+      >
+        <header className="bot-panel-head">
+          <BotHead size={62} mood={mood} />
+          <div className="min-w-0 flex-1">
+            <p className="font-heading text-[17px] font-semibold leading-tight tracking-tight">Ask Tek4All</p>
+            <p className="mt-0.5 text-[13px] leading-tight text-white/70">{waiting ? "Thinking" : busy ? "Answering" : "AI assistant"}</p>
+          </div>
+          {messages.length > 0 && !busy && (
+            <button type="button" className="bot-icon" aria-label="Start a new conversation" onClick={() => { setMessages([]); settleFocus(); }}>
+              <RotateCcw size={17} />
+            </button>
+          )}
+          <button type="button" className="bot-icon" aria-label="Close assistant" onClick={() => setOpen(false)}>
+            <X size={19} />
+          </button>
+        </header>
+
+        <div className="bot-body">
+          <div
+            ref={logRef}
+            className="bot-log"
+            role="region"
+            aria-label="Conversation"
+            tabIndex={0}
+            onScroll={onScroll}
+            onClick={(e) => {
+              // On a phone the card covers the page a link opens.
+              if ((e.target as Element).closest("a") && window.matchMedia(PHONE).matches) setOpen(false);
             }}
-            placeholder="Ask a question"
-            className="field !min-h-0 max-h-28 !resize-none !py-[11px] [field-sizing:content]"
-          />
-          <button type="submit" disabled={busy || !draft.trim()} aria-label="Send" className="btn btn-primary !h-12 !w-12 shrink-0 !p-0">
-            <ArrowUp size={19} />
+          >
+            <div className="bot-msg" data-from="bot">Hello. Ask me about our programmes, partnering with us, or joining the trainer pool.</div>
+            {messages.map((m, i) => (
+              <div key={i} className="bot-msg" data-from={m.role === "user" ? "you" : "bot"}>
+                {m.role === "user" ? m.content : <RichText text={m.content} live={busy && i === messages.length - 1} />}
+                {m.retry && !busy && (
+                  <button type="button" className="bot-pick mt-3" onClick={() => send(m.retry!)}><RotateCcw size={14} aria-hidden /> Try again</button>
+                )}
+              </div>
+            ))}
+            {waiting && <div className="bot-msg" data-from="bot"><span className="bot-dots" aria-hidden="true"><i /><i /><i /></span></div>}
+            {messages.length === 0 && open &&
+              STARTERS.map((s, i) => (
+                <button key={s} type="button" className="bot-pick" style={{ animationDelay: `${120 + i * 50}ms` }} onClick={() => send(s)}>
+                  {s}<ArrowRight size={14} aria-hidden />
+                </button>
+              ))}
+          </div>
+          <button type="button" className="bot-latest" data-show={away} inert={!away} onClick={toLatest} aria-label="Go to the latest message">
+            <ArrowDown size={18} />
           </button>
         </div>
-        <p className="px-1 pt-2 text-xs leading-snug text-dark-steel">AI can be wrong. Please do not share personal details here.</p>
-      </form>
-    </section>
+        <p className="sr-only" role="status">{waiting ? "Thinking" : announcement}</p>
+
+        <form
+          className="bot-form"
+          onSubmit={(e) => {
+            e.preventDefault();
+            send(draft);
+          }}
+        >
+          <div className="bot-box">
+            <label htmlFor="bot-question" className="sr-only">Your question</label>
+            <textarea
+              id="bot-question"
+              ref={inputRef}
+              rows={1}
+              maxLength={MAX_CHARS}
+              value={draft}
+              onChange={(e) => setDraft(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
+                  e.preventDefault();
+                  send(draft);
+                }
+              }}
+              enterKeyHint="send"
+              placeholder="Ask about Tek4All"
+            />
+            {busy ? (
+              <button type="button" className="bot-send" aria-label="Stop answering" onClick={() => { request.current?.abort(); settleFocus(); }}><Square size={14} fill="currentColor" /></button>
+            ) : (
+              <button type="submit" className="bot-send" aria-label="Send" disabled={!draft.trim()}><ArrowUp size={19} /></button>
+            )}
+          </div>
+          <p className="bot-note">{left < 80 ? `${left} characters left.` : "AI can be wrong. Please do not share personal details."}</p>
+        </form>
+      </section>
+    </>
   );
 }
