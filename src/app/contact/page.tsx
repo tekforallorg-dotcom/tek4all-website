@@ -52,10 +52,15 @@ export default function ContactPage() {
                   +234-703-106-4144
                 </a>
               </Detail>
-              <Detail term="Location">
+              <Detail term="Head Office">
                 Ventures Park, 5 Kwaji Close,
                 <br />
                 Maitama, Abuja 904101, FCT, Nigeria
+              </Detail>
+              <Detail term="Training Center">
+                No. 10 Regent Park, Minfa One Estate,
+                <br />
+                Lokogoma, Abuja, Nigeria
               </Detail>
               <Detail term="Hours">Monday – Friday, 9:00 AM – 5:00 PM (WAT)</Detail>
             </dl>

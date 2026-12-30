@@ -172,7 +172,17 @@ export function Footer() {
               </li>
               <li className="flex items-start gap-2.5 pt-1.5 text-sm leading-relaxed text-white/70">
                 <MapPin size={15} strokeWidth={1.8} className="mt-1 shrink-0 text-white/60" />
-                <span>Ventures Park, 5 Kwaji Close, Maitama, Abuja, Nigeria</span>
+                <span>
+                  <span className="block text-white">Head Office</span>
+                  Ventures Park, 5 Kwaji Close, Maitama, Abuja, Nigeria
+                </span>
+              </li>
+              <li className="flex items-start gap-2.5 pt-3 text-sm leading-relaxed text-white/70">
+                <MapPin size={15} strokeWidth={1.8} className="mt-1 shrink-0 text-white/60" />
+                <span>
+                  <span className="block text-white">Training Center</span>
+                  No. 10 Regent Park, Minfa One Estate, Lokogoma, Abuja, Nigeria
+                </span>
               </li>
             </ul>
 

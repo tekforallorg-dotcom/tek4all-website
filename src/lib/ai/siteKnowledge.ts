@@ -8,14 +8,15 @@ import { plainDashes } from "@/lib/ai/punctuation";
  * Every visitor can get this text out of the chatbot, so nothing goes in here that is not
  * already on a public page: no internal plans, budgets, funders in talks, or personal details.
  */
-const FACTS = `Tek4All (Technology for All Initiative) is a non-governmental organisation registered in Nigeria.
+const FACTS = `Tek4All (Technology for All Initiative) is a non-governmental organisation established in 2024 and registered in Nigeria.
 Tagline: Skilling Lives, Uplifting Minds.
 Mission: equipping underserved communities with future-ready digital skills.
 Vision: an inclusive digital economy where everyone can thrive.
 Three pillars: community digital inclusion (practical skills and hands-on community work), systems and infrastructure (connectivity, hardware, safe learning spaces), workforce enablement (tools and training that help organisations adopt digital systems).
 Values: inclusivity, equality, sustainability, transparency, continuous learning, social impact.
 Who it serves: women and girls, children and youth, teachers, secondary schools, low-income communities, NGOs and other organisations.
-Address: Ventures Park, 5 Kwaji Close, Maitama, Abuja 904101, FCT, Nigeria.
+Head office: Ventures Park, 5 Kwaji Close, Maitama, Abuja 904101, FCT, Nigeria.
+Training Center: No. 10 Regent Park, Minfa One Estate, Lokogoma, Abuja, Nigeria. This is a different place from the Bwari Tek Center. Which programmes run there is not published.
 Hours: Monday to Friday, 9:00 AM to 5:00 PM (WAT). Email: impact@tekforall.org. Phone: +234-703-106-4144.
 Social media, always written as plain text and never as a link: Instagram @tekforallorg, LinkedIn linkedin.com/company/tekforall.
 
