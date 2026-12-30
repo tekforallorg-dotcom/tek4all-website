@@ -69,8 +69,9 @@ export function trainerAcceptedEmail(app: AcceptedTrainer, programmes: Suggested
   const start = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(app.start_date.slice(0, 10)));
   const travel = app.delivery === "online" ? "" : app.can_travel ? ", and you can travel" : ", close to home";
 
+  const state = app.state === "FCT Abuja" ? "FCT" : app.state;
   const rows: [string, string[]][] = [
-    ["Based in", [app.city.toLowerCase() === app.state.toLowerCase() ? app.city : `${app.city}, ${app.state}`]],
+    ["Based in", [app.city.toLowerCase() === state.toLowerCase() ? app.city : `${app.city}, ${state}`]],
     ["Delivery", [`${{ ...DELIVERY, both: "In person and online" }[app.delivery]}${travel}`]],
     ["Available", availability(app.slots)],
     ["Time", [`Up to ${app.hours_per_week} ${app.hours_per_week === 1 ? "hour" : "hours"} a week`]],
