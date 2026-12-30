@@ -43,66 +43,58 @@ export default async function BlogPostPage({ params }: Props) {
 
   return (
     <>
-      {/* Hero */}
-      <section className="bg-deep-black pt-32 pb-16 md:pt-40 md:pb-20">
-        <div className="mx-auto max-w-4xl px-6">
+      {/* Not PageHero: article titles run past 100 characters and need a smaller size than its h1. */}
+      <section className={`gradient-dark pt-36 md:pt-44 ${post.cover_image_url ? "pb-36 md:pb-52" : "pb-16 md:pb-20"}`}>
+        <div className="mx-auto max-w-5xl px-6">
           <FadeIn>
             <Link
               href="/blog"
-              className="inline-flex items-center gap-2 text-white/50 text-sm font-[family-name:var(--font-inter)] hover:text-white/70 transition-colors mb-6"
+              className="mb-6 inline-flex min-h-11 items-center gap-2 font-ui text-sm text-white/70 transition-colors hover:text-white"
             >
-              <ArrowLeft size={14} /> All Posts
+              <ArrowLeft size={15} /> All Posts
             </Link>
-            <div className="flex items-center gap-3 mb-4">
-              {post.published_at && (
-                <p className="text-white/50 text-sm font-[family-name:var(--font-inter)]">
-                  {new Date(post.published_at).toLocaleDateString("en-NG", {
-                    year: "numeric",
-                    month: "long",
-                    day: "numeric",
-                  })}
-                </p>
-              )}
-              {post.read_time && (
-                <p className="text-white/30 text-sm font-[family-name:var(--font-inter)]">
-                  {post.read_time}
-                </p>
-              )}
-            </div>
-            <h1 className="font-[family-name:var(--font-heading)] text-3xl md:text-4xl lg:text-5xl font-bold text-white leading-tight">
-              {post.title}
-            </h1>
+            <h1 className="max-w-4xl text-[clamp(2rem,4.2vw,3.25rem)] font-bold text-white">{post.title}</h1>
+            {(post.published_at || post.read_time) && (
+              <p className="mt-7 flex flex-wrap gap-x-5 gap-y-1 font-ui text-sm text-white/70">
+                {post.published_at && (
+                  <time dateTime={post.published_at}>
+                    {new Date(post.published_at).toLocaleDateString("en-NG", { year: "numeric", month: "long", day: "numeric" })}
+                  </time>
+                )}
+                {post.read_time && <span>{post.read_time}</span>}
+              </p>
+            )}
           </FadeIn>
         </div>
       </section>
 
-      {/* Cover Image */}
-      {post.cover_image_url && (
-        <div className="mx-auto max-w-5xl px-6 -mt-4">
-          <FadeIn>
-            <div className="relative aspect-[2/1] rounded-2xl overflow-hidden">
+      <section className="bg-white pb-20 md:pb-28">
+        {post.cover_image_url && (
+          <div className="relative mx-auto -mt-24 max-w-5xl px-6 md:-mt-36">
+            <div className="relative aspect-video overflow-hidden rounded-[22px] bg-light-gray shadow-lift md:aspect-[2/1] md:rounded-[28px]">
               <Image
                 src={post.cover_image_url}
                 alt={post.title}
                 fill
-                className="object-cover"
                 priority
+                sizes="(min-width: 1024px) 976px, 100vw"
+                className="object-cover"
               />
             </div>
-          </FadeIn>
-        </div>
-      )}
-
-      {/* Body */}
-      <section className="bg-white py-16 md:py-24">
-        <div className="mx-auto max-w-3xl px-6">
-          <FadeIn>
-            <article className="prose prose-lg max-w-none text-mid-gray leading-relaxed">
-              {post.body?.split("\n").map((paragraph, i) =>
-                paragraph.trim() ? <p key={i}>{paragraph}</p> : null
-              )}
-            </article>
-          </FadeIn>
+          </div>
+        )}
+        <div className="mx-auto max-w-3xl px-6 pt-14 md:pt-20">
+          <article className="prose-t4a">
+            {post.body
+              ?.split("\n")
+              .filter((paragraph) => paragraph.trim())
+              .map((paragraph, i) => <p key={i}>{paragraph}</p>)}
+          </article>
+          <div className="mt-14 border-t border-pale-silver pt-8">
+            <Link href="/blog" className="btn btn-secondary">
+              <ArrowLeft size={16} /> All Posts
+            </Link>
+          </div>
         </div>
       </section>
     </>

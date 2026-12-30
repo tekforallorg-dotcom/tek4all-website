@@ -1,166 +1,113 @@
-"use client";
-
-import { useState } from "react";
-import { ArrowRight, Handshake, Gift, Heart } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight, Check, Gift, Handshake, Heart } from "lucide-react";
+import { PartnershipForm } from "@/components/forms/PartnershipForm";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { PageHero } from "@/components/ui/PageHero";
-import { createClient } from "@/lib/supabase/client";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import type { Metadata } from "next";
 
-const PARTNERSHIP_TYPES = [
-  {
-    icon: Handshake,
-    title: "Corporate Partnerships",
-    description:
-      "Collaborate on tech education, digital literacy, infrastructure, and mentorship programmes aligned with your CSR goals. We bring community reach, programme expertise, and measurable outcomes.",
-  },
-  {
-    icon: Gift,
-    title: "Donations & In-Kind Support",
-    description:
-      "Cash or in-kind contributions (laptops, tablets, internet devices, learning materials) from individuals, corporates, and institutions. Every contribution directly reaches communities.",
-  },
-  {
-    icon: Heart,
-    title: "Volunteer Your Skills",
-    description:
-      "Remote and flexible volunteer opportunities for educators, tech experts, writers, marketers, and community leaders. Share your expertise from anywhere in the world.",
-  },
+export const metadata: Metadata = {
+  title: "Partnerships",
+  description:
+    "Together we can bridge the digital divide, empower communities, and build an inclusive digital economy. Your partnership creates lasting impact.",
+};
+
+const REASONS = [
+  "Direct community reach across underserved populations in Nigeria",
+  "Transparent reporting and measurable impact metrics",
+  "Structured programmes with proven delivery track record",
+  "Alignment with SDGs and CSR frameworks",
+  "Flexible partnership models tailored to your goals",
+  "Dedicated partnership management and regular updates",
 ];
 
 export default function PartnershipsPage() {
-  const [form, setForm] = useState({ name: "", email: "", phone: "", message: "" });
-  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setStatus("loading");
-    try {
-      const supabase = createClient();
-      const { error } = await supabase.from("form_submissions").insert({
-        form_type: "partnership",
-        data: form,
-      });
-      if (error) throw error;
-      setStatus("success");
-      setForm({ name: "", email: "", phone: "", message: "" });
-    } catch {
-      setStatus("error");
-    }
-  };
-
   return (
     <>
-      {/* Hero */}
       <PageHero
         eyebrow="Partnerships"
         title="Partner With Us"
         description="Together we can bridge the digital divide, empower communities, and build an inclusive digital economy. Your partnership creates lasting impact."
+        image="/images/heroes/partnerships.webp"
       />
 
-      {/* Partnership Types */}
-      <section className="bg-off-white py-16 md:py-24">
+      {/* Ways to partner: one lead card, two supporting */}
+      <section className="bg-white py-20 md:py-28">
         <div className="mx-auto max-w-7xl px-6">
-          <FadeIn className="text-center mb-16">
-            <h2 className="font-[family-name:var(--font-heading)] text-3xl md:text-4xl font-bold text-near-black mb-4">
-              Ways to Partner
-            </h2>
+          <FadeIn>
+            <SectionHeading title="Ways to Partner" />
           </FadeIn>
-          <div className="grid md:grid-cols-3 gap-8">
-            {PARTNERSHIP_TYPES.map((type, i) => (
-              <FadeIn key={type.title} delay={i * 0.12}>
-                <div className="bg-white rounded-2xl p-8 h-full shadow-sm">
-                  <div className="w-12 h-12 bg-near-black rounded-xl flex items-center justify-center mb-6">
-                    <type.icon size={22} className="text-white" />
-                  </div>
-                  <h3 className="font-[family-name:var(--font-heading)] text-xl font-semibold text-near-black mb-3">
-                    {type.title}
-                  </h3>
-                  <p className="text-mid-gray leading-relaxed text-sm">
-                    {type.description}
-                  </p>
-                </div>
-              </FadeIn>
-            ))}
+          <div className="grid gap-6 lg:grid-cols-2">
+            <FadeIn className="lg:row-span-2">
+              <div className="card flex h-full flex-col bg-linear-to-br from-white to-pale-silver/60 md:p-12">
+                <span className="icon-tile">
+                  <Handshake size={21} strokeWidth={1.8} aria-hidden="true" />
+                </span>
+                <h3 className="mt-10 text-3xl text-graphite md:text-[2.6rem] lg:mt-auto lg:pt-16">Corporate Partnerships</h3>
+                <p className="mt-5 max-w-xl text-lg leading-relaxed text-dark-steel">
+                  Collaborate on tech education, digital literacy, infrastructure, and mentorship programmes aligned with your CSR goals. We bring community reach, programme expertise, and measurable outcomes.
+                </p>
+              </div>
+            </FadeIn>
+            <FadeIn delay={0.08}>
+              <div className="card h-full">
+                <h3 className="flex items-center gap-3 text-xl text-graphite">
+                  <Gift size={20} strokeWidth={1.8} className="shrink-0" aria-hidden="true" />
+                  Donations & In-Kind Support
+                </h3>
+                <p className="mt-4 leading-relaxed text-dark-steel">
+                  Cash or in-kind contributions (laptops, tablets, internet devices, learning materials) from individuals, corporates, and institutions. Every contribution directly reaches communities.
+                </p>
+              </div>
+            </FadeIn>
+            <FadeIn delay={0.16}>
+              <Link href="/work-with-us" className="card card-link group block h-full">
+                <h3 className="flex items-center gap-3 text-xl text-graphite">
+                  <Heart size={20} strokeWidth={1.8} className="shrink-0" aria-hidden="true" />
+                  Volunteer Your Skills
+                  <ArrowRight
+                    size={18}
+                    strokeWidth={1.8}
+                    className="ml-auto shrink-0 text-dark-steel transition-transform duration-300 group-hover:translate-x-0.5"
+                    aria-hidden="true"
+                  />
+                </h3>
+                <p className="mt-4 leading-relaxed text-dark-steel">
+                  Remote and flexible volunteer opportunities for educators, tech experts, writers, marketers, and community leaders. Share your expertise from anywhere in the world.
+                </p>
+              </Link>
+            </FadeIn>
           </div>
         </div>
       </section>
 
-      {/* Why Partner */}
-      <section className="gradient-dark py-16 md:py-24">
-        <div className="mx-auto max-w-7xl px-6">
-          <div className="grid md:grid-cols-2 gap-16 items-center">
-            <FadeIn>
-              <h2 className="font-[family-name:var(--font-heading)] text-3xl md:text-4xl font-bold text-white mb-6">
-                Why Partner with Tek4All?
-              </h2>
-              <ul className="space-y-4">
-                {[
-                  "Direct community reach across underserved populations in Nigeria",
-                  "Transparent reporting and measurable impact metrics",
-                  "Structured programmes with proven delivery track record",
-                  "Alignment with SDGs and CSR frameworks",
-                  "Flexible partnership models tailored to your goals",
-                  "Dedicated partnership management and regular updates",
-                ].map((item) => (
-                  <li key={item} className="flex items-start gap-3 text-white/70 text-sm">
-                    <ArrowRight size={14} className="mt-1 flex-shrink-0 text-white/40" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </FadeIn>
-            <FadeIn delay={0.15}>
-              <div className="bg-white/5 border border-white/10 rounded-2xl p-8">
-                <h3 className="font-[family-name:var(--font-heading)] text-2xl font-bold text-white mb-6">
-                  Programme Partnership
-                </h3>
-                <form onSubmit={handleSubmit} className="space-y-4">
-                  <input
-                    type="text"
-                    required
-                    value={form.name}
-                    onChange={(e) => setForm({ ...form, name: e.target.value })}
-                    placeholder="Your full name"
-                    className="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/10 text-white placeholder:text-white/40 focus:outline-none focus:border-white/30 transition-colors"
-                  />
-                  <input
-                    type="email"
-                    required
-                    value={form.email}
-                    onChange={(e) => setForm({ ...form, email: e.target.value })}
-                    placeholder="Your email address"
-                    className="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/10 text-white placeholder:text-white/40 focus:outline-none focus:border-white/30 transition-colors"
-                  />
-                  <input
-                    type="tel"
-                    value={form.phone}
-                    onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                    placeholder="Your phone number"
-                    className="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/10 text-white placeholder:text-white/40 focus:outline-none focus:border-white/30 transition-colors"
-                  />
-                  <textarea
-                    rows={3}
-                    value={form.message}
-                    onChange={(e) => setForm({ ...form, message: e.target.value })}
-                    placeholder="Tell us about your partnership interest"
-                    className="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/10 text-white placeholder:text-white/40 focus:outline-none focus:border-white/30 transition-colors resize-none"
-                  />
-                  <button
-                    type="submit"
-                    disabled={status === "loading"}
-                    className="w-full bg-white text-near-black px-6 py-3.5 rounded-full font-medium font-[family-name:var(--font-inter)] hover:bg-off-white transition-colors disabled:opacity-50"
-                  >
-                    {status === "loading" ? "Submitting..." : "Submit Partnership Enquiry"}
-                  </button>
-                  {status === "success" && (
-                    <p className="text-green-400 text-sm text-center">Thank you! We&apos;ll be in touch.</p>
-                  )}
-                  {status === "error" && (
-                    <p className="text-red-400 text-sm text-center">Something went wrong. Please try again.</p>
-                  )}
-                </form>
-              </div>
-            </FadeIn>
+      {/* Why partner, with the enquiry form alongside */}
+      <section className="bg-soft-white py-20 md:py-28">
+        <div className="mx-auto grid max-w-7xl gap-14 px-6 lg:grid-cols-2 lg:gap-20">
+          <FadeIn>
+            <h2 className="text-3xl text-graphite md:text-[2.6rem]">Why Partner with Tek4All?</h2>
+            <ul className="mt-8 border-b border-pale-silver">
+              {REASONS.map((reason) => (
+                <li key={reason} className="flex items-start gap-3 border-t border-pale-silver py-4 leading-relaxed text-graphite">
+                  <Check size={17} strokeWidth={1.8} className="mt-1 shrink-0 text-dark-steel" aria-hidden="true" />
+                  {reason}
+                </li>
+              ))}
+            </ul>
+            <div className="relative mt-10 hidden aspect-[3/2] overflow-hidden rounded-[22px] lg:block">
+              <Image
+                src="/images/art/partnership-join.webp"
+                alt=""
+                fill
+                sizes="(min-width: 1024px) 576px, 1px"
+                className="object-cover"
+              />
+            </div>
+          </FadeIn>
+          <div className="card rounded-[28px] md:p-10 lg:sticky lg:top-28 lg:self-start">
+            <h2 className="mb-8 text-2xl text-graphite">Programme Partnership</h2>
+            <PartnershipForm />
           </div>
         </div>
       </section>

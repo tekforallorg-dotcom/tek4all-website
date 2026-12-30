@@ -1,11 +1,12 @@
 import Link from "next/link";
-import { ArrowRight, GraduationCap, Globe, Smartphone, Brain, Server, Code, Layers, CheckCircle } from "lucide-react";
+import { ArrowRight, GraduationCap, Globe, Brain, Code, Layers, Check } from "lucide-react";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { PageHero } from "@/components/ui/PageHero";
+import { SectionHeading } from "@/components/ui/SectionHeading";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Funding & Sustainability | Tek4All",
+  title: "Funding & Sustainability",
   description: "How Tek4All sustains its digital inclusion programmes through technical expertise and B2B services.",
 };
 
@@ -43,116 +44,108 @@ const SERVICES = [
   },
 ];
 
+const STATS = [
+  { number: "100%", label: "Revenue funds impact" },
+  { number: "5", label: "Service lines" },
+  { number: "1,850+", label: "Community members reached" },
+  { number: "545+", label: "People trained" },
+];
+
 export default function FundingPage() {
   return (
     <>
-      {/* Hide the global "Join the Movement" CTA since this page has its own */}
-      <style>{`.gradient-cta { display: none !important; }`}</style>
-
       <PageHero
         eyebrow="Sustainability"
         title="How We Fund Our Mission"
         description="Technical expertise that powers digital inclusion. Every service contract directly funds our programmes."
+        image="/images/heroes/funding.webp"
       />
 
-      {/* How it works */}
-      <section className="bg-white py-16 md:py-20">
-        <div className="mx-auto max-w-7xl px-6">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <FadeIn>
-              <p className="text-xs font-medium uppercase tracking-wider mb-3 font-[family-name:var(--font-inter)]" style={{ color: "#6b7280" }}>The Model</p>
-              <h2 className="font-[family-name:var(--font-heading)] text-3xl md:text-4xl font-bold text-near-black mb-6">
-                Impact Through Expertise
-              </h2>
-              <p className="text-mid-gray text-lg leading-relaxed mb-4">
-                Tek4All runs school tours, community training, youth clubs, and teacher programmes at no cost to beneficiaries. We fund this by offering our technical skills as commercial services.
-              </p>
-              <p className="text-mid-gray text-lg leading-relaxed">
-                Every corporate training delivered, every LMS built, every product shipped. The revenue goes directly into funding the next cohort. When you work with us, you invest in a quality technical partner and a mission that matters.
-              </p>
-            </FadeIn>
-            <FadeIn delay={0.15}>
-              <div className="grid grid-cols-2 gap-4">
-                {[
-                  { number: "100%", label: "Revenue funds impact" },
-                  { number: "5", label: "Service lines" },
-                  { number: "1,850+", label: "Community members reached" },
-                  { number: "545+", label: "People trained" },
-                ].map((stat) => (
-                  <div key={stat.label} className="rounded-2xl p-6 text-center" style={{ backgroundColor: "#f7f7f7" }}>
-                    <p className="text-2xl md:text-3xl font-bold font-[family-name:var(--font-heading)] text-near-black">{stat.number}</p>
-                    <p className="text-xs text-mid-gray mt-1 font-[family-name:var(--font-inter)]">{stat.label}</p>
-                  </div>
-                ))}
-              </div>
-            </FadeIn>
-          </div>
+      {/* The model */}
+      <section className="bg-soft-white py-20 md:py-28">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 lg:grid-cols-2 lg:gap-20">
+          <FadeIn>
+            <h2 className="text-3xl text-graphite md:text-[2.6rem]">Impact Through Expertise</h2>
+            <p className="mt-6 text-lg leading-relaxed text-dark-steel">
+              Tek4All runs school tours, community training, youth clubs, and teacher programmes at no cost to beneficiaries. We fund this by offering our technical skills as commercial services.
+            </p>
+            <p className="mt-4 text-lg leading-relaxed text-dark-steel">
+              Every corporate training delivered, every LMS built, every product shipped. The revenue goes directly into funding the next cohort. When you work with us, you invest in a quality technical partner and a mission that matters.
+            </p>
+          </FadeIn>
+          <FadeIn delay={0.1}>
+            {/* The 1px gap over a silver ground draws the inner hairlines */}
+            <ul className="card grid grid-cols-2 gap-px overflow-hidden bg-pale-silver p-0">
+              {STATS.map((stat) => (
+                <li key={stat.label} className="bg-linear-to-br from-white to-soft-white px-5 py-9 md:px-8 md:py-12">
+                  <p className="font-heading text-4xl font-semibold tabular-nums tracking-tight text-graphite md:text-[3.25rem] md:leading-none">
+                    {stat.number}
+                  </p>
+                  <p className="mt-3 text-sm leading-snug text-dark-steel md:text-base">{stat.label}</p>
+                </li>
+              ))}
+            </ul>
+          </FadeIn>
         </div>
       </section>
 
       {/* Services */}
-      <section style={{ backgroundColor: "#f7f7f7" }} className="py-16 md:py-20">
+      <section className="bg-white py-20 md:py-28">
         <div className="mx-auto max-w-7xl px-6">
-          <FadeIn className="text-center mb-12">
-            <p className="text-xs font-medium uppercase tracking-wider mb-2 font-[family-name:var(--font-inter)]" style={{ color: "#6b7280" }}>Our Services</p>
-            <h2 className="font-[family-name:var(--font-heading)] text-3xl md:text-4xl font-bold text-near-black mb-3">
-              What We Build
-            </h2>
-            <p className="text-mid-gray text-lg max-w-2xl mx-auto">
-              Five service lines that turn our technical expertise into sustainable impact.
-            </p>
+          <FadeIn>
+            <SectionHeading
+              title="What We Build"
+              lede="Five service lines that turn our technical expertise into sustainable impact."
+            />
           </FadeIn>
-
-          <div className="space-y-5">
-            {SERVICES.map((svc, i) => (
-              <FadeIn key={svc.title} delay={i * 0.06}>
-                <div className="bg-white rounded-2xl overflow-hidden" style={{ boxShadow: "0 1px 3px rgba(0,0,0,0.06)" }}>
-                  <div className="p-6 md:p-8">
-                    <div className="flex flex-col md:flex-row md:items-start gap-6">
-                      <div className="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0" style={{ backgroundColor: "#0d141a" }}>
-                        <svc.icon size={22} className="text-white" />
-                      </div>
-                      <div className="flex-1">
-                        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-2 mb-3">
-                          <h3 className="font-[family-name:var(--font-heading)] text-xl font-semibold text-near-black">{svc.title}</h3>
-                          {svc.cta && (
-                            <a href={svc.cta.href} target="_blank" rel="noopener noreferrer" className="text-xs font-medium px-4 py-1.5 rounded-full font-[family-name:var(--font-inter)] inline-flex items-center gap-1 w-fit" style={{ backgroundColor: "#0d141a", color: "#fff" }}>
-                              {svc.cta.label} <ArrowRight size={10} />
-                            </a>
-                          )}
-                        </div>
-                        <p className="text-mid-gray leading-relaxed mb-4">{svc.description}</p>
-                        <div className="grid sm:grid-cols-2 gap-2">
-                          {svc.capabilities.map((cap) => (
-                            <div key={cap} className="flex items-center gap-2 text-sm text-near-black/70">
-                              <CheckCircle size={14} className="text-near-black/30 flex-shrink-0" />
-                              {cap}
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-                    </div>
+          <ul className="border-b border-pale-silver">
+            {SERVICES.map((svc) => (
+              <li key={svc.title} className="border-t border-pale-silver py-10 md:py-14">
+                <FadeIn className="grid gap-6 lg:grid-cols-12 lg:gap-12">
+                  <div className="flex items-start gap-5 lg:col-span-5">
+                    <span className="icon-tile">
+                      <svc.icon size={21} strokeWidth={1.8} aria-hidden="true" />
+                    </span>
+                    <h3 className="pt-2 text-2xl text-graphite md:text-[1.75rem]">{svc.title}</h3>
                   </div>
-                </div>
-              </FadeIn>
+                  <div className="lg:col-span-7">
+                    <p className="text-lg leading-relaxed text-dark-steel">{svc.description}</p>
+                    <ul className="mt-6 grid gap-x-8 gap-y-3 sm:grid-cols-2">
+                      {svc.capabilities.map((cap) => (
+                        <li key={cap} className="flex items-start gap-2.5 text-graphite">
+                          <Check size={16} strokeWidth={1.8} className="mt-1 shrink-0 text-dark-steel" aria-hidden="true" />
+                          {cap}
+                        </li>
+                      ))}
+                    </ul>
+                    {svc.cta && (
+                      <a href={svc.cta.href} target="_blank" rel="noopener noreferrer" className="btn btn-sm btn-secondary mt-8">
+                        {svc.cta.label} <ArrowRight size={14} className="btn-arrow" />
+                      </a>
+                    )}
+                  </div>
+                </FadeIn>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 
-      {/* CTA */}
-      <section style={{ backgroundColor: "#0d141a" }} className="py-16 md:py-20">
+      {/* Closer. Footer.tsx leaves out its own call to action on this route. */}
+      <section className="bg-soft-white py-20 md:py-28">
         <div className="mx-auto max-w-7xl px-6">
-          <FadeIn className="text-center">
-            <h2 className="font-[family-name:var(--font-heading)] text-3xl md:text-4xl font-bold text-white mb-4">
-              Work With Us
-            </h2>
-            <p className="text-lg max-w-2xl mx-auto mb-8" style={{ color: "rgba(255,255,255,0.5)" }}>
-              Need a technical partner for your next project? Every engagement funds our digital inclusion programmes across Nigeria.
-            </p>
-            <Link href="/contact" className="bg-white text-near-black px-8 py-4 rounded-full font-medium font-[family-name:var(--font-inter)] hover:bg-off-white transition-colors inline-flex items-center justify-center gap-2">
-              Get in Touch <ArrowRight size={16} />
-            </Link>
+          <FadeIn>
+            <div className="card flex flex-col gap-10 rounded-[28px] bg-linear-to-br from-white to-pale-silver/50 md:p-14 lg:flex-row lg:items-end lg:justify-between">
+              <div className="max-w-2xl">
+                <h2 className="text-3xl text-graphite md:text-[2.6rem]">Work With Us</h2>
+                <p className="mt-4 text-lg leading-relaxed text-dark-steel">
+                  Need a technical partner for your next project? Every engagement funds our digital inclusion programmes across Nigeria.
+                </p>
+              </div>
+              <Link href="/contact" className="btn btn-lg btn-primary">
+                Get in Touch <ArrowRight size={16} className="btn-arrow" />
+              </Link>
+            </div>
           </FadeIn>
         </div>
       </section>

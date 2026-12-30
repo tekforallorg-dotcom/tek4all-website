@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import { ArrowRight } from "lucide-react";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { PageHero } from "@/components/ui/PageHero";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
@@ -25,75 +26,76 @@ export default async function GalleryPage() {
 
   return (
     <>
-      <section className="bg-deep-black pt-32 pb-20 md:pt-40 md:pb-28">
-        <div className="mx-auto max-w-7xl px-6">
-          <FadeIn>
-            <h1 className="font-[family-name:var(--font-heading)] text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6">
-              Gallery
-            </h1>
-            <p className="text-white/70 text-lg md:text-xl max-w-2xl leading-relaxed">
-              Moments from our programmes, events, and community engagements across Nigeria.
-            </p>
-          </FadeIn>
-        </div>
-      </section>
+      <PageHero
+        title="Gallery"
+        description="Moments from our programmes, events, and community engagements across Nigeria."
+        image="/images/heroes/gallery.webp"
+      />
 
-      <section className="bg-off-white py-16 md:py-24">
+      <section className="bg-soft-white py-20 md:py-28">
         <div className="mx-auto max-w-7xl px-6">
           {albums.length === 0 ? (
-            <FadeIn>
-              <div className="text-center py-20">
-                <p className="text-mid-gray text-lg mb-2">No albums yet.</p>
-                <p className="text-mid-gray/60 text-sm">
-                  Albums will appear here once published from the admin panel.
-                </p>
-              </div>
+            <FadeIn className="mx-auto flex max-w-md flex-col items-center text-center">
+              <Image src="/images/art/empty-recess.webp" alt="" width={640} height={480} className="mb-8 h-auto w-72 rounded-[22px]" />
+              <p className="mb-2 font-heading text-xl font-semibold text-graphite">No albums yet.</p>
+              <p className="text-dark-steel">Albums will appear here once published from the admin panel.</p>
             </FadeIn>
           ) : (
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
-              {albums.map((album, i) => (
-                <FadeIn key={album.id} delay={i * 0.08}>
-                  <Link
-                    href={`/gallery/${album.slug}`}
-                    className="group block bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-all"
+            <div className="grid gap-x-6 gap-y-12 md:grid-cols-5 md:gap-y-16">
+              {albums.map((album, i) => {
+                // Rows alternate wide/narrow then narrow/wide; an odd last album takes the full row.
+                const alone = i === albums.length - 1 && i % 2 === 0;
+                const wide = i % 4 === 0 || i % 4 === 3;
+                return (
+                  <FadeIn
+                    key={album.id}
+                    delay={(i % 2) * 0.1}
+                    className={alone ? "md:col-span-5" : wide ? "md:col-span-3" : "md:col-span-2"}
                   >
-                    <div className="relative aspect-[16/10] overflow-hidden bg-light-gray">
-                      {album.cover_image_url ? (
-                        <Image
-                          src={album.cover_image_url}
-                          alt={album.title}
-                          fill
-                          className="object-cover group-hover:scale-105 transition-transform duration-500"
-                        />
-                      ) : (
-                        <div className="absolute inset-0 flex items-center justify-center">
-                          <span className="text-mid-gray/30 font-[family-name:var(--font-heading)]">
-                            {album.title}
-                          </span>
+                    <Link href={`/gallery/${album.slug}`} className="group block">
+                      <div className="relative aspect-[4/3] overflow-hidden rounded-[22px] bg-light-gray md:aspect-auto md:h-[340px] lg:h-[440px]">
+                        {album.cover_image_url ? (
+                          <Image
+                            src={album.cover_image_url}
+                            alt={album.title}
+                            fill
+                            priority={i === 0}
+                            sizes={
+                              alone
+                                ? "(min-width: 1280px) 1232px, 100vw"
+                                : wide
+                                  ? "(min-width: 1280px) 730px, (min-width: 768px) 60vw, 100vw"
+                                  : "(min-width: 1280px) 480px, (min-width: 768px) 40vw, 100vw"
+                            }
+                            className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                          />
+                        ) : (
+                          <div className="absolute inset-0 bg-gradient-to-br from-white to-pale-silver" />
+                        )}
+                      </div>
+                      <div className="mt-5 flex items-start justify-between gap-6">
+                        <div>
+                          <h2 className="text-xl font-semibold text-graphite md:text-2xl">{album.title}</h2>
+                          {album.description && (
+                            <p className="mt-2 line-clamp-2 max-w-xl leading-relaxed text-dark-steel">{album.description}</p>
+                          )}
+                          {album.event_date && (
+                            <p className="mt-2 font-ui text-sm text-dark-steel">
+                              {new Date(album.event_date).toLocaleDateString("en-NG", { year: "numeric", month: "long" })}
+                            </p>
+                          )}
                         </div>
-                      )}
-                    </div>
-                    <div className="p-5">
-                      <h2 className="font-[family-name:var(--font-heading)] text-lg font-semibold text-near-black mb-1">
-                        {album.title}
-                      </h2>
-                      {album.description && (
-                        <p className="text-mid-gray text-sm line-clamp-2">
-                          {album.description}
-                        </p>
-                      )}
-                      {album.event_date && (
-                        <p className="text-mid-gray/50 text-xs mt-2 font-[family-name:var(--font-inter)]">
-                          {new Date(album.event_date).toLocaleDateString("en-NG", {
-                            year: "numeric",
-                            month: "long",
-                          })}
-                        </p>
-                      )}
-                    </div>
-                  </Link>
-                </FadeIn>
-              ))}
+                        <ArrowRight
+                          size={20}
+                          strokeWidth={1.8}
+                          aria-hidden="true"
+                          className="mt-1 shrink-0 text-graphite transition-transform duration-300 group-hover:translate-x-0.5"
+                        />
+                      </div>
+                    </Link>
+                  </FadeIn>
+                );
+              })}
             </div>
           )}
         </div>

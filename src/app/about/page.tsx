@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, Globe, Equal, Leaf, Eye, BookOpen, Zap, Heart, GraduationCap, School, Users, Building2 } from "lucide-react";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { PageHero } from "@/components/ui/PageHero";
+import { SectionHeading } from "@/components/ui/SectionHeading";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import type { TeamMember } from "@/lib/types";
 import type { Metadata } from "next";
@@ -49,211 +50,162 @@ export default async function AboutPage() {
         eyebrow="About Tek4All"
         title="Bridging the Digital Divide, One Community at a Time"
         description="We equip underserved communities with future-ready digital skills, empowering individuals and organisations to thrive in the digital economy."
+        image="/images/heroes/about.webp"
       />
 
-      {/* Mission & Vision - editorial two-column */}
-      <section className="bg-white py-16 md:py-24">
-        <div className="mx-auto max-w-7xl px-6">
-          <div className="grid md:grid-cols-2 gap-0 md:gap-0">
-            {/* Mission */}
-            <FadeIn>
-              <div className="relative p-8 md:p-12 md:border-r border-b md:border-b-0 border-ash">
-                <span className="inline-block text-[8rem] md:text-[10rem] font-bold font-[family-name:var(--font-heading)] text-light-gray leading-none select-none absolute top-4 left-6 md:left-10">
-                  01
-                </span>
-                <div className="relative">
-                  <p className="text-mid-gray text-xs font-medium font-[family-name:var(--font-inter)] uppercase tracking-[0.2em] mb-4">
-                    Our Mission
-                  </p>
-                  <h2 className="font-[family-name:var(--font-heading)] text-2xl md:text-3xl font-bold text-near-black mb-4 leading-tight">
-                    Equipping underserved communities with future-ready digital skills.
-                  </h2>
-                  <p className="text-mid-gray leading-relaxed">
-                    A dedication to fair and equitable access to technology, empowering
-                    all Nigerians to thrive through inclusive opportunities, digital
-                    education, and connectivity, unlocking the potential of
-                    marginalised populations and fostering inclusive socio-economic
-                    development.
-                  </p>
-                </div>
-              </div>
-            </FadeIn>
-            {/* Vision */}
-            <FadeIn delay={0.15}>
-              <div className="relative p-8 md:p-12">
-                <span className="inline-block text-[8rem] md:text-[10rem] font-bold font-[family-name:var(--font-heading)] text-light-gray leading-none select-none absolute top-4 left-6 md:left-10">
-                  02
-                </span>
-                <div className="relative">
-                  <p className="text-mid-gray text-xs font-medium font-[family-name:var(--font-inter)] uppercase tracking-[0.2em] mb-4">
-                    Our Vision
-                  </p>
-                  <h2 className="font-[family-name:var(--font-heading)] text-2xl md:text-3xl font-bold text-near-black mb-4 leading-tight">
-                    An inclusive digital economy where everyone can thrive.
-                  </h2>
-                  <p className="text-mid-gray leading-relaxed">
-                    To build a digitally empowered Nigeria, one community at a time,
-                    where every individual has equitable access to the tools, skills,
-                    and opportunities needed to realise their potential, secure
-                    meaningful livelihoods, and drive inclusive growth.
-                  </p>
-                </div>
-              </div>
-            </FadeIn>
-          </div>
+      {/* Mission, vision and the programme photograph read as one block */}
+      <section className="bg-white py-20 md:py-28">
+        <div className="mx-auto grid max-w-7xl gap-6 px-6 lg:grid-cols-12">
+          <FadeIn className="lg:col-span-7">
+            <div className="card flex h-full flex-col bg-linear-to-br from-white to-pale-silver/60 md:p-12">
+              <h2 className="text-lg text-dark-steel">Our Mission</h2>
+              <p className="mt-5 font-heading text-3xl font-semibold leading-[1.12] tracking-tight text-graphite md:text-[2.6rem]">
+                Equipping underserved communities with future-ready digital skills.
+              </p>
+              <p className="mt-10 max-w-xl leading-relaxed text-dark-steel lg:mt-auto lg:pt-14">
+                A dedication to fair and equitable access to technology, empowering
+                all Nigerians to thrive through inclusive opportunities, digital
+                education, and connectivity, unlocking the potential of
+                marginalised populations and fostering inclusive socio-economic
+                development.
+              </p>
+            </div>
+          </FadeIn>
+          <FadeIn delay={0.1} className="lg:col-span-5">
+            <div className="gradient-dark flex h-full flex-col rounded-[22px] p-6 md:p-12">
+              <h2 className="text-lg text-white/70">Our Vision</h2>
+              <p className="mt-5 font-heading text-2xl font-semibold leading-[1.15] tracking-tight text-white md:text-[2rem]">
+                An inclusive digital economy where everyone can thrive.
+              </p>
+              <p className="mt-10 leading-relaxed text-white/70 lg:mt-auto lg:pt-14">
+                To build a digitally empowered Nigeria, one community at a time,
+                where every individual has equitable access to the tools, skills,
+                and opportunities needed to realise their potential, secure
+                meaningful livelihoods, and drive inclusive growth.
+              </p>
+            </div>
+          </FadeIn>
+          <FadeIn className="lg:col-span-12">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-[22px] bg-light-gray md:aspect-[21/9]">
+              <Image
+                src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=1920,fit=crop/dWxBMoMroJirPV5w/d2153507-8151-4d70-9f30-306d831d9f67-m6LjXoZZ5xS54W87.jpg"
+                alt="Tek4All community training session"
+                fill
+                sizes="(max-width: 1280px) 100vw, 1232px"
+                className="object-cover"
+              />
+            </div>
+          </FadeIn>
         </div>
       </section>
 
-      {/* Photo break */}
-      <section className="relative h-[40vh] md:h-[50vh] overflow-hidden">
-        <Image
-          src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=1920,fit=crop/dWxBMoMroJirPV5w/d2153507-8151-4d70-9f30-306d831d9f67-m6LjXoZZ5xS54W87.jpg"
-          alt="Tek4All community training session"
-          fill
-          className="object-cover"
-        />
-        <div className="absolute inset-0 bg-deep-black/20" />
-      </section>
-
-      {/* Values - with icons */}
-      <section className="bg-off-white py-16 md:py-24">
-        <div className="mx-auto max-w-7xl px-6">
-          <FadeIn className="text-center mb-12">
-            <p className="text-mid-gray text-xs font-medium font-[family-name:var(--font-inter)] uppercase tracking-[0.2em] mb-3">
-              Guiding Principles
-            </p>
-            <h2 className="font-[family-name:var(--font-heading)] text-3xl md:text-4xl font-bold text-near-black">
-              Our Values
-            </h2>
+      {/* Values */}
+      <section className="bg-soft-white py-20 md:py-28">
+        <div className="mx-auto grid max-w-7xl px-6 lg:grid-cols-12 lg:gap-12">
+          <FadeIn className="lg:sticky lg:top-28 lg:col-span-4 lg:self-start">
+            <SectionHeading title="Our Values" />
           </FadeIn>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {VALUES.map((v, i) => (
-              <FadeIn key={v.title} delay={i * 0.06}>
-                <div className="bg-white rounded-2xl p-6 h-full border border-ash/50 hover:border-ash transition-colors group">
-                  <div className="w-10 h-10 rounded-xl bg-near-black flex items-center justify-center mb-4 group-hover:scale-105 transition-transform">
-                    <v.icon size={18} className="text-white" />
-                  </div>
-                  <h3 className="font-[family-name:var(--font-heading)] text-base font-semibold text-near-black mb-1.5">
+          <FadeIn className="lg:col-span-8">
+            <ul className="grid gap-x-12 sm:grid-cols-2">
+              {VALUES.map((v) => (
+                <li key={v.title} className="border-t border-pale-silver pb-10 pt-7">
+                  <h3 className="flex items-center gap-3 text-xl text-graphite">
+                    <v.icon size={19} strokeWidth={1.8} className="shrink-0" aria-hidden="true" />
                     {v.title}
                   </h3>
-                  <p className="text-mid-gray text-sm leading-relaxed">
-                    {v.description}
-                  </p>
-                </div>
-              </FadeIn>
-            ))}
-          </div>
+                  <p className="mt-3 leading-relaxed text-dark-steel">{v.description}</p>
+                </li>
+              ))}
+            </ul>
+          </FadeIn>
         </div>
       </section>
 
-      {/* Who We Serve - dark with stats */}
-      <section className="relative bg-deep-black py-16 md:py-24 overflow-hidden">
-        <div className="absolute inset-0">
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-charcoal/30 rounded-full blur-[150px]" />
-        </div>
-        <div className="relative mx-auto max-w-7xl px-6">
-          <FadeIn className="text-center mb-12">
-            <p className="text-white/40 text-xs font-medium font-[family-name:var(--font-inter)] uppercase tracking-[0.2em] mb-3">
-              Target Audience
-            </p>
-            <h2 className="font-[family-name:var(--font-heading)] text-3xl md:text-4xl font-bold text-white mb-3">
-              Who We Serve
-            </h2>
-            <p className="text-white/50 max-w-lg mx-auto">
-              Focusing on the critical leverage points in the ecosystem to drive
-              sustainable inclusion.
-            </p>
+      {/* Who We Serve */}
+      <section className="gradient-dark py-20 md:py-28">
+        <div className="mx-auto max-w-7xl px-6">
+          <FadeIn>
+            <SectionHeading
+              tone="dark"
+              title="Who We Serve"
+              lede="Focusing on the critical leverage points in the ecosystem to drive sustainable inclusion."
+            />
           </FadeIn>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {AUDIENCES.map((a, i) => (
-              <FadeIn key={a.title} delay={i * 0.06}>
-                <div className="relative bg-white/[0.04] backdrop-blur-sm border border-white/[0.08] rounded-2xl p-6 h-full hover:bg-white/[0.07] transition-colors group">
-                  <div className="flex items-start justify-between mb-4">
-                    <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center group-hover:bg-white/15 transition-colors">
-                      <a.icon size={18} className="text-white/70" />
-                    </div>
-                    <span className="text-2xl font-bold font-[family-name:var(--font-heading)] text-white/20">
-                      {a.stat}
-                    </span>
-                  </div>
-                  <h3 className="font-[family-name:var(--font-heading)] text-base font-semibold text-white mb-1.5">
-                    {a.title}
-                  </h3>
-                  <p className="text-white/50 text-sm leading-relaxed">
+          <FadeIn>
+            <ul className="border-b border-white/10">
+              {AUDIENCES.map((a) => (
+                <li
+                  key={a.title}
+                  className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-5 gap-y-4 border-t border-white/10 py-7 md:grid-cols-[auto_minmax(0,1fr)_minmax(0,1.4fr)_10rem] md:gap-x-8 md:py-8"
+                >
+                  <span className="icon-tile icon-tile-inverse">
+                    <a.icon size={21} strokeWidth={1.8} aria-hidden="true" />
+                  </span>
+                  <h3 className="text-xl text-white md:text-2xl">{a.title}</h3>
+                  <p className="text-right font-heading text-3xl font-semibold tabular-nums tracking-tight text-white md:col-start-4 md:row-start-1 md:text-5xl">
+                    {a.stat}
+                  </p>
+                  <p className="col-span-full leading-relaxed text-white/70 md:col-span-1 md:col-start-3 md:row-start-1">
                     {a.description}
                   </p>
-                </div>
-              </FadeIn>
-            ))}
-          </div>
+                </li>
+              ))}
+            </ul>
+          </FadeIn>
         </div>
       </section>
 
       {/* Team */}
-      <section className="bg-white py-16 md:py-24">
-        <div className="mx-auto max-w-7xl px-6">
-          <FadeIn className="mb-12">
-            <p className="text-mid-gray text-xs font-medium font-[family-name:var(--font-inter)] uppercase tracking-[0.2em] mb-3">
-              Leadership
-            </p>
-            <h2 className="font-[family-name:var(--font-heading)] text-3xl md:text-4xl font-bold text-near-black">
-              Our Team
-            </h2>
-          </FadeIn>
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-6 gap-y-10">
-            {teamMembers.map((member, i) => (
-              <FadeIn key={member.id} delay={i * 0.04}>
-                <div className="group">
-                  <div className="relative aspect-[3/4] rounded-2xl overflow-hidden mb-3 bg-light-gray">
-                    {member.image_url && (
-                      <Image
-                        src={member.image_url}
-                        alt={member.name}
-                        fill
-                        className="object-cover object-top group-hover:scale-[1.03] transition-transform duration-500"
-                      />
-                    )}
-                    <div className="absolute inset-0 bg-gradient-to-t from-near-black/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-                  </div>
-                  <h3 className="font-[family-name:var(--font-heading)] font-semibold text-near-black text-sm">
-                    {member.name}
-                  </h3>
-                  <p className="text-mid-gray text-xs mt-0.5 font-[family-name:var(--font-inter)]">
-                    {member.role}
-                  </p>
-                </div>
-              </FadeIn>
-            ))}
+      {teamMembers.length > 0 && (
+        <section className="bg-white py-20 md:py-28">
+          <div className="mx-auto max-w-7xl px-6">
+            <FadeIn>
+              <SectionHeading title="Our Team" />
+            </FadeIn>
+            <ul className="grid grid-cols-2 gap-x-4 gap-y-10 sm:grid-cols-3 sm:gap-x-6 lg:grid-cols-4 lg:gap-y-14">
+              {teamMembers.map((member, i) => (
+                <li key={member.id}>
+                  <FadeIn delay={(i % 4) * 0.06}>
+                    <div className="relative aspect-[3/4] overflow-hidden rounded-[22px] bg-linear-to-b from-soft-white to-pale-silver">
+                      {member.image_url && (
+                        <Image
+                          src={member.image_url}
+                          alt={member.name}
+                          fill
+                          sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 290px"
+                          className="object-cover object-top"
+                        />
+                      )}
+                    </div>
+                    <h3 className="mt-5 text-lg text-graphite">{member.name}</h3>
+                    <p className="mt-1 text-sm text-dark-steel">{member.role}</p>
+                  </FadeIn>
+                </li>
+              ))}
+            </ul>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
-      {/* CTA */}
-      <section className="relative bg-deep-black py-16 md:py-24 overflow-hidden">
-        <div className="absolute inset-0">
-          <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-charcoal/40 rounded-full blur-[120px] translate-y-1/2 translate-x-1/4" />
-        </div>
-        <div className="relative mx-auto max-w-7xl px-6 text-center">
+      {/* Closer */}
+      <section className="bg-soft-white py-20 md:py-28">
+        <div className="mx-auto max-w-7xl px-6">
           <FadeIn>
-            <h2 className="font-[family-name:var(--font-heading)] text-3xl md:text-4xl font-bold text-white mb-4">
-              Ready to Make an Impact?
-            </h2>
-            <p className="text-white/50 text-lg max-w-md mx-auto mb-8">
-              Partner with us, volunteer your skills, or support our programmes.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-3 justify-center">
-              <Link
-                href="/partnerships"
-                className="bg-white text-near-black px-8 py-3.5 rounded-full font-medium font-[family-name:var(--font-inter)] hover:bg-off-white transition-colors inline-flex items-center justify-center gap-2"
-              >
-                Partner With Us <ArrowRight size={16} />
-              </Link>
-              <Link
-                href="/volunteer"
-                className="border border-white/20 text-white px-8 py-3.5 rounded-full font-medium font-[family-name:var(--font-inter)] hover:bg-white/5 transition-colors"
-              >
-                Volunteer
-              </Link>
+            <div className="card flex flex-col gap-10 rounded-[28px] bg-linear-to-br from-white to-pale-silver/50 md:p-14 lg:flex-row lg:items-end lg:justify-between">
+              <div className="max-w-xl">
+                <h2 className="text-3xl text-graphite md:text-[2.6rem]">Ready to Make an Impact?</h2>
+                <p className="mt-4 text-lg leading-relaxed text-dark-steel">
+                  Partner with us, volunteer your skills, or support our programmes.
+                </p>
+              </div>
+              <div className="flex flex-col gap-3 sm:flex-row">
+                <Link href="/partnerships" className="btn btn-lg btn-primary">
+                  Partner With Us <ArrowRight size={16} className="btn-arrow" />
+                </Link>
+                <Link href="/work-with-us" className="btn btn-lg btn-secondary">
+                  Volunteer
+                </Link>
+              </div>
             </div>
           </FadeIn>
         </div>
