@@ -42,58 +42,58 @@ export default function AdminSettingsPage() {
     setTimeout(() => setSaved(false), 2000);
   };
 
-  if (loading) return <div className="animate-pulse bg-white rounded-xl h-64" />;
+  if (loading) return <div className="h-64 animate-pulse rounded-[22px] bg-white" />;
 
   return (
     <div>
-      <div className="flex items-center justify-between mb-8">
+      <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="font-[family-name:var(--font-heading)] text-2xl font-bold text-near-black">Site Settings</h1>
-          <p className="text-mid-gray text-sm mt-1">Global site configuration. Super admin only.</p>
+          <h1 className="text-2xl font-bold text-graphite md:text-3xl">Site Settings</h1>
+          <p className="mt-2 text-dark-steel">Global site configuration. Super admin only.</p>
         </div>
-        <button onClick={handleSave} disabled={saving} className="bg-near-black text-white px-4 py-2.5 rounded-xl text-sm font-medium flex items-center gap-2 hover:bg-charcoal transition-colors disabled:opacity-50">
+        <button onClick={handleSave} disabled={saving} className="btn btn-primary btn-sm">
           <Save size={16} /> {saving ? "Saving..." : saved ? "Saved!" : "Save All"}
         </button>
       </div>
 
-      <div className="bg-white rounded-2xl p-6 shadow-sm space-y-6">
+      <div className="card space-y-8">
         <div>
-          <h2 className="font-[family-name:var(--font-heading)] text-lg font-semibold mb-4">Homepage Hero</h2>
+          <h2 className="text-xl font-semibold text-graphite mb-4">Homepage Hero</h2>
           <div className="space-y-4">
             <div>
-              <label className="block text-sm font-medium mb-1">Heading</label>
-              <input type="text" value={settings.hero_heading} onChange={(e) => setSettings({ ...settings, hero_heading: e.target.value })} className="w-full px-3 py-2.5 rounded-xl border border-ash text-sm" />
+              <label className="field-label">Heading</label>
+              <input type="text" value={settings.hero_heading} onChange={(e) => setSettings({ ...settings, hero_heading: e.target.value })} className="field" />
             </div>
             <div>
-              <label className="block text-sm font-medium mb-1">Subtext</label>
-              <textarea rows={2} value={settings.hero_subtext} onChange={(e) => setSettings({ ...settings, hero_subtext: e.target.value })} className="w-full px-3 py-2.5 rounded-xl border border-ash text-sm resize-none" />
+              <label className="field-label">Subtext</label>
+              <textarea rows={2} value={settings.hero_subtext} onChange={(e) => setSettings({ ...settings, hero_subtext: e.target.value })} className="field min-h-[88px]" />
             </div>
           </div>
         </div>
-        <hr className="border-ash" />
+        <hr className="border-pale-silver" />
         <div>
-          <h2 className="font-[family-name:var(--font-heading)] text-lg font-semibold mb-4">Contact Info</h2>
+          <h2 className="text-xl font-semibold text-graphite mb-4">Contact Info</h2>
           <div className="grid sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-medium mb-1">Email</label>
-              <input type="email" value={settings.contact_email} onChange={(e) => setSettings({ ...settings, contact_email: e.target.value })} className="w-full px-3 py-2.5 rounded-xl border border-ash text-sm" />
+              <label className="field-label">Email</label>
+              <input type="email" value={settings.contact_email} onChange={(e) => setSettings({ ...settings, contact_email: e.target.value })} className="field" />
             </div>
             <div>
-              <label className="block text-sm font-medium mb-1">Phone</label>
-              <input type="tel" value={settings.contact_phone} onChange={(e) => setSettings({ ...settings, contact_phone: e.target.value })} className="w-full px-3 py-2.5 rounded-xl border border-ash text-sm" />
+              <label className="field-label">Phone</label>
+              <input type="tel" value={settings.contact_phone} onChange={(e) => setSettings({ ...settings, contact_phone: e.target.value })} className="field" />
             </div>
             <div className="sm:col-span-2">
-              <label className="block text-sm font-medium mb-1">Address</label>
-              <input type="text" value={settings.contact_address} onChange={(e) => setSettings({ ...settings, contact_address: e.target.value })} className="w-full px-3 py-2.5 rounded-xl border border-ash text-sm" />
+              <label className="field-label">Address</label>
+              <input type="text" value={settings.contact_address} onChange={(e) => setSettings({ ...settings, contact_address: e.target.value })} className="field" />
             </div>
           </div>
         </div>
-        <hr className="border-ash" />
+        <hr className="border-pale-silver" />
         <div>
-          <h2 className="font-[family-name:var(--font-heading)] text-lg font-semibold mb-4">Footer</h2>
+          <h2 className="text-xl font-semibold text-graphite mb-4">Footer</h2>
           <div>
-            <label className="block text-sm font-medium mb-1">Tagline</label>
-            <input type="text" value={settings.footer_tagline} onChange={(e) => setSettings({ ...settings, footer_tagline: e.target.value })} className="w-full px-3 py-2.5 rounded-xl border border-ash text-sm" />
+            <label className="field-label">Tagline</label>
+            <input type="text" value={settings.footer_tagline} onChange={(e) => setSettings({ ...settings, footer_tagline: e.target.value })} className="field" />
           </div>
         </div>
       </div>

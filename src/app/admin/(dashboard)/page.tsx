@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
-import { FileText, Users, ImageIcon, BookOpen, MessageSquare, Handshake, BarChart3, Share2, Eye, ArrowUpRight, TrendingUp, Clock } from "lucide-react";
+import { FileText, Users, ImageIcon, BookOpen, MessageSquare, Handshake, BarChart3, Share2, Eye, ArrowUpRight, TrendingUp } from "lucide-react";
 import Link from "next/link";
 
 export default async function AdminDashboard() {
@@ -46,12 +46,12 @@ export default async function AdminDashboard() {
   ]);
 
   const contentStats = [
-    { label: "Programmes", count: programmes.count ?? 0, icon: FileText, href: "/admin/programmes", color: "#0d141a" },
-    { label: "Team Members", count: team.count ?? 0, icon: Users, href: "/admin/team", color: "#1d1e20" },
-    { label: "Partners", count: partners.count ?? 0, icon: Handshake, href: "/admin/partners", color: "#0d141a" },
-    { label: "Gallery Albums", count: albums.count ?? 0, icon: ImageIcon, href: "/admin/gallery", color: "#1d1e20" },
-    { label: "Blog Posts", count: posts.count ?? 0, icon: BookOpen, href: "/admin/blog", color: "#0d141a" },
-    { label: "Social Posts", count: socialPosts.count ?? 0, icon: Share2, href: "/admin/social", color: "#1d1e20" },
+    { label: "Programmes", count: programmes.count ?? 0, icon: FileText, href: "/admin/programmes" },
+    { label: "Team Members", count: team.count ?? 0, icon: Users, href: "/admin/team" },
+    { label: "Partners", count: partners.count ?? 0, icon: Handshake, href: "/admin/partners" },
+    { label: "Gallery Albums", count: albums.count ?? 0, icon: ImageIcon, href: "/admin/gallery" },
+    { label: "Blog Posts", count: posts.count ?? 0, icon: BookOpen, href: "/admin/blog" },
+    { label: "Social Posts", count: socialPosts.count ?? 0, icon: Share2, href: "/admin/social" },
   ];
 
   const submissionStats = [
@@ -69,120 +69,94 @@ export default async function AdminDashboard() {
     created_at: string;
   }>;
 
+  const metrics = [
+    { label: "Total Submissions", count: forms.count ?? 0, icon: MessageSquare, unread: unreadForms.count ?? 0 },
+    { label: "Gallery Photos", count: photos.count ?? 0, icon: Eye, unread: 0 },
+    { label: "Impact Stats", count: stats.count ?? 0, icon: BarChart3, unread: 0 },
+  ];
+
   return (
     <div>
-      {/* Header */}
-      <div className="mb-8">
-        <h1 className="font-[family-name:var(--font-heading)] text-2xl font-bold text-near-black">
-          Dashboard
-        </h1>
-        <p className="text-mid-gray text-sm mt-1">
-          Welcome back. Here&apos;s what&apos;s happening with Tek4All.
-        </p>
+      <div className="mb-10">
+        <h1 className="text-2xl font-bold text-graphite md:text-3xl">Dashboard</h1>
+        <p className="mt-2 text-dark-steel">Welcome back. Here&apos;s what&apos;s happening with Tek4All.</p>
       </div>
 
-      {/* Top metrics row */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
-        <div className="bg-white rounded-2xl p-5" style={{ boxShadow: "0 1px 3px rgba(0,0,0,0.06)" }}>
-          <div className="flex items-center justify-between mb-3">
-            <div className="w-9 h-9 rounded-xl flex items-center justify-center" style={{ backgroundColor: "#0d141a" }}>
-              <MessageSquare size={16} className="text-white" />
-            </div>
-            {(unreadForms.count ?? 0) > 0 && (
-              <span className="text-xs font-medium px-2 py-0.5 rounded-full" style={{ backgroundColor: "#fee2e2", color: "#dc2626" }}>
-                {unreadForms.count} new
+      <div className="mb-12 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        {metrics.map((metric) => (
+          <div key={metric.label} className="card md:p-6">
+            <div className="mb-6 flex items-start justify-between">
+              <span className="icon-tile">
+                <metric.icon size={21} strokeWidth={1.8} aria-hidden="true" />
               </span>
-            )}
-          </div>
-          <p className="text-2xl font-bold font-[family-name:var(--font-heading)] text-near-black">{forms.count ?? 0}</p>
-          <p className="text-xs text-mid-gray mt-0.5">Total Submissions</p>
-        </div>
-
-        <div className="bg-white rounded-2xl p-5" style={{ boxShadow: "0 1px 3px rgba(0,0,0,0.06)" }}>
-          <div className="flex items-center justify-between mb-3">
-            <div className="w-9 h-9 rounded-xl flex items-center justify-center" style={{ backgroundColor: "#0d141a" }}>
-              <Eye size={16} className="text-white" />
+              {metric.unread > 0 && (
+                <span className="rounded-full bg-matte-black px-3 py-1 font-ui text-xs font-medium text-white">
+                  {metric.unread} new
+                </span>
+              )}
             </div>
+            <p className="font-heading text-3xl font-semibold tabular-nums text-graphite">{metric.count}</p>
+            <p className="mt-1 text-sm text-dark-steel">{metric.label}</p>
           </div>
-          <p className="text-2xl font-bold font-[family-name:var(--font-heading)] text-near-black">{photos.count ?? 0}</p>
-          <p className="text-xs text-mid-gray mt-0.5">Gallery Photos</p>
-        </div>
+        ))}
 
-        <div className="bg-white rounded-2xl p-5" style={{ boxShadow: "0 1px 3px rgba(0,0,0,0.06)" }}>
-          <div className="flex items-center justify-between mb-3">
-            <div className="w-9 h-9 rounded-xl flex items-center justify-center" style={{ backgroundColor: "#0d141a" }}>
-              <BarChart3 size={16} className="text-white" />
-            </div>
+        <Link
+          href="https://vercel.com/tekforallorg-dotcoms-projects/tek4all-website/analytics"
+          target="_blank"
+          className="card card-link flex flex-col md:p-6"
+        >
+          <div className="mb-6 flex items-start justify-between">
+            <span className="icon-tile">
+              <TrendingUp size={21} strokeWidth={1.8} aria-hidden="true" />
+            </span>
+            <ArrowUpRight size={18} className="text-dark-steel" aria-hidden="true" />
           </div>
-          <p className="text-2xl font-bold font-[family-name:var(--font-heading)] text-near-black">{stats.count ?? 0}</p>
-          <p className="text-xs text-mid-gray mt-0.5">Impact Stats</p>
-        </div>
-
-        <Link href="https://vercel.com/tekforallorg-dotcoms-projects/tek4all-website/analytics" target="_blank" className="bg-white rounded-2xl p-5 hover:shadow-md transition-shadow" style={{ boxShadow: "0 1px 3px rgba(0,0,0,0.06)" }}>
-          <div className="flex items-center justify-between mb-3">
-            <div className="w-9 h-9 rounded-xl flex items-center justify-center" style={{ backgroundColor: "#0d141a" }}>
-              <TrendingUp size={16} className="text-white" />
-            </div>
-            <ArrowUpRight size={14} className="text-mid-gray" />
-          </div>
-          <p className="text-sm font-semibold font-[family-name:var(--font-heading)] text-near-black">Web Analytics</p>
-          <p className="text-xs text-mid-gray mt-0.5">View on Vercel →</p>
+          <p className="mt-auto font-heading text-lg font-semibold text-graphite">Web Analytics</p>
+          <p className="mt-1 text-sm text-dark-steel">View on Vercel →</p>
         </Link>
       </div>
 
-      {/* Content grid - clickable cards */}
-      <div className="mb-8">
-        <h2 className="font-[family-name:var(--font-heading)] text-lg font-semibold text-near-black mb-4">Content</h2>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div className="mb-12">
+        <h2 className="mb-5 text-xl font-semibold text-graphite">Content</h2>
+        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {contentStats.map((stat) => (
-            <Link
-              key={stat.label}
-              href={stat.href}
-              className="bg-white rounded-2xl p-5 hover:shadow-md transition-all group"
-              style={{ boxShadow: "0 1px 3px rgba(0,0,0,0.06)" }}
-            >
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ backgroundColor: "#f2f2f2" }}>
-                    <stat.icon size={18} className="text-near-black" />
-                  </div>
-                  <div>
-                    <p className="text-2xl font-bold font-[family-name:var(--font-heading)] text-near-black">{stat.count}</p>
-                    <p className="text-xs text-mid-gray">{stat.label}</p>
-                  </div>
-                </div>
-                <ArrowUpRight size={16} className="text-mid-gray/0 group-hover:text-mid-gray transition-colors" />
-              </div>
+            <Link key={stat.label} href={stat.href} className="card card-link group flex items-center gap-4 p-5 md:p-5">
+              <stat.icon size={21} strokeWidth={1.8} className="ml-1 shrink-0 text-graphite" aria-hidden="true" />
+              <span className="flex-1 text-graphite">{stat.label}</span>
+              <span className="font-heading text-2xl font-semibold tabular-nums text-graphite">{stat.count}</span>
+              <ArrowUpRight
+                size={16}
+                className="shrink-0 text-steel transition-colors group-hover:text-graphite"
+                aria-hidden="true"
+              />
             </Link>
           ))}
         </div>
       </div>
 
-      {/* Two-column: Submissions breakdown + Recent Activity */}
-      <div className="grid lg:grid-cols-2 gap-6">
-        {/* Submissions breakdown */}
-        <div className="bg-white rounded-2xl p-6" style={{ boxShadow: "0 1px 3px rgba(0,0,0,0.06)" }}>
-          <div className="flex items-center justify-between mb-5">
-            <h2 className="font-[family-name:var(--font-heading)] text-base font-semibold text-near-black">Submissions by Type</h2>
-            <Link href="/admin/forms" className="text-xs text-mid-gray hover:text-near-black transition-colors font-[family-name:var(--font-inter)]">
+      <div className="grid gap-6 lg:grid-cols-2">
+        <div className="card">
+          <div className="mb-6 flex items-center justify-between">
+            <h2 className="text-xl font-semibold text-graphite">Submissions by Type</h2>
+            <Link
+              href="/admin/forms"
+              className="-my-2 inline-flex min-h-11 items-center font-ui text-sm font-medium text-dark-steel transition-colors hover:text-graphite"
+            >
               View all →
             </Link>
           </div>
-          <div className="space-y-4">
+          <div className="space-y-5">
             {submissionStats.map((s) => {
               const total = (forms.count ?? 1) || 1;
               const pct = Math.round((s.count / total) * 100);
               return (
                 <div key={s.label}>
-                  <div className="flex justify-between text-sm mb-1.5">
-                    <span className="text-near-black font-medium">{s.label}</span>
-                    <span className="text-mid-gray">{s.count}</span>
+                  <div className="mb-2 flex justify-between text-sm">
+                    <span className="font-medium text-graphite">{s.label}</span>
+                    <span className="tabular-nums text-dark-steel">{s.count}</span>
                   </div>
-                  <div className="h-2 rounded-full" style={{ backgroundColor: "#f2f2f2" }}>
-                    <div
-                      className="h-2 rounded-full transition-all"
-                      style={{ width: `${Math.max(pct, 2)}%`, backgroundColor: "#0d141a" }}
-                    />
+                  <div className="h-1.5 rounded-full bg-pale-silver">
+                    <div className="h-1.5 rounded-full bg-matte-black" style={{ width: `${Math.max(pct, 2)}%` }} />
                   </div>
                 </div>
               );
@@ -190,36 +164,31 @@ export default async function AdminDashboard() {
           </div>
         </div>
 
-        {/* Recent activity */}
-        <div className="bg-white rounded-2xl p-6" style={{ boxShadow: "0 1px 3px rgba(0,0,0,0.06)" }}>
-          <div className="flex items-center justify-between mb-5">
-            <h2 className="font-[family-name:var(--font-heading)] text-base font-semibold text-near-black">Recent Activity</h2>
-            <Clock size={14} className="text-mid-gray" />
-          </div>
+        <div className="card">
+          <h2 className="mb-4 flex min-h-7 items-center text-xl font-semibold text-graphite">Recent Activity</h2>
           {recent.length === 0 ? (
-            <p className="text-mid-gray text-sm">No recent submissions.</p>
+            <p className="text-dark-steel">No recent submissions.</p>
           ) : (
-            <div className="space-y-3">
+            <ul className="divide-y divide-pale-silver">
               {recent.map((item) => (
-                <div key={item.id} className="flex items-start gap-3 py-2" style={{ borderBottom: "1px solid #f2f2f2" }}>
-                  <div className="w-2 h-2 rounded-full mt-2 flex-shrink-0" style={{ backgroundColor: item.is_read ? "#e5e5e5" : "#0d141a" }} />
-                  <div className="flex-1 min-w-0">
-                    <p className="text-sm font-medium text-near-black truncate">
+                <li key={item.id} className="flex items-center gap-3 py-3.5">
+                  <span className={`h-2 w-2 shrink-0 rounded-full ${item.is_read ? "bg-pale-silver" : "bg-matte-black"}`}>
+                    {!item.is_read && <span className="sr-only">Unread</span>}
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-sm font-medium text-graphite">
                       {item.data.name || item.data.email || "Anonymous"}
                     </p>
-                    <p className="text-xs text-mid-gray">
-                      {item.form_type} · {new Date(item.created_at).toLocaleDateString("en-NG", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}
+                    <p className="text-[13px] text-dark-steel">
+                      {new Date(item.created_at).toLocaleDateString("en-NG", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}
                     </p>
                   </div>
-                  <span className="text-[10px] font-medium px-2 py-0.5 rounded-full capitalize flex-shrink-0" style={{
-                    backgroundColor: item.form_type === "contact" ? "#dbeafe" : item.form_type === "partnership" ? "#f3e8ff" : item.form_type === "volunteer" ? "#dcfce7" : "#fef9c3",
-                    color: item.form_type === "contact" ? "#1d4ed8" : item.form_type === "partnership" ? "#7c3aed" : item.form_type === "volunteer" ? "#16a34a" : "#ca8a04",
-                  }}>
+                  <span className="shrink-0 rounded-full border border-pale-silver bg-soft-white px-3 py-1 font-ui text-xs font-medium capitalize text-graphite">
                     {item.form_type}
                   </span>
-                </div>
+                </li>
               ))}
-            </div>
+            </ul>
           )}
         </div>
       </div>

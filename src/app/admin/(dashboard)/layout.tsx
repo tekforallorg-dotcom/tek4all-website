@@ -27,22 +27,14 @@ export default async function AdminLayout({
   }
 
   return (
-    <>
-      {/* Hide root navbar/footer in admin */}
-      <style>{`
-        .site-navbar, .site-mobile-menu,
-        body > div > footer, .gradient-cta { display: none !important; }
-        body > div > main { padding: 0 !important; }
-      `}</style>
-    <div className="min-h-screen bg-light-gray flex">
+    <div className="min-h-screen bg-soft-white">
       <AdminSidebar
         userName={profile.full_name || profile.email}
         userRole={profile.role}
       />
-      <main className="flex-1 ml-0 lg:ml-64 min-h-screen">
-        <div className="p-6 md:p-8 max-w-7xl">{children}</div>
+      <main className="min-h-screen lg:ml-64">
+        <div className="max-w-7xl px-6 pb-16 pt-20 md:px-8 lg:pt-10">{children}</div>
       </main>
     </div>
-    </>
   );
 }

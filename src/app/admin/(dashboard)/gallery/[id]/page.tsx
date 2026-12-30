@@ -73,48 +73,46 @@ export default function AdminAlbumPhotosPage() {
     fetchData();
   };
 
-  if (loading) return <div className="animate-pulse bg-white rounded-xl h-64" />;
-  if (!album) return <p className="text-mid-gray">Album not found.</p>;
+  if (loading) return <div className="h-64 animate-pulse rounded-[22px] bg-white" />;
+  if (!album) return <p className="text-dark-steel">Album not found.</p>;
 
   return (
     <div>
-      <Link href="/admin/gallery" className="inline-flex items-center gap-2 text-mid-gray text-sm hover:text-near-black transition-colors mb-4">
+      <Link href="/admin/gallery" className="mb-4 inline-flex min-h-11 items-center gap-2 font-ui text-sm text-dark-steel transition-colors hover:text-graphite">
         <ArrowLeft size={14} /> Back to Albums
       </Link>
 
-      <div className="flex items-center justify-between mb-8">
+      <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="font-[family-name:var(--font-heading)] text-2xl font-bold text-near-black">{album.title}</h1>
-          <p className="text-mid-gray text-sm mt-1">{photos.length} photos</p>
+          <h1 className="text-2xl font-bold text-graphite md:text-3xl">{album.title}</h1>
+          <p className="mt-2 text-dark-steel">{photos.length} photos</p>
         </div>
-        <label className="bg-near-black text-white px-4 py-2.5 rounded-xl text-sm font-medium flex items-center gap-2 hover:bg-charcoal transition-colors cursor-pointer">
+        <label className="btn btn-primary btn-sm relative focus-within:outline-2 focus-within:outline-offset-3 focus-within:outline-graphite">
           {uploading ? <><Upload size={16} className="animate-spin" /> Uploading...</> : <><Plus size={16} /> Upload Photos</>}
-          <input type="file" accept="image/*" multiple onChange={handleUploadPhotos} className="hidden" disabled={uploading} />
+          <input type="file" accept="image/*" multiple onChange={handleUploadPhotos} className="sr-only" disabled={uploading} />
         </label>
       </div>
 
       {photos.length === 0 ? (
-        <div className="bg-white rounded-2xl p-12 text-center">
-          <p className="text-mid-gray">No photos yet. Upload some to get started.</p>
+        <div className="card py-14 text-center">
+          <p className="text-dark-steel">No photos yet. Upload some to get started.</p>
         </div>
       ) : (
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
           {photos.map((photo) => (
-            <div key={photo.id} className="bg-white rounded-xl overflow-hidden shadow-sm group">
+            <div key={photo.id} className="card overflow-hidden p-0">
               <div className="relative aspect-square">
                 <Image src={photo.image_url} alt={photo.caption || "Photo"} fill className="object-cover" />
-                <button onClick={() => handleDelete(photo.id)} className="absolute top-2 right-2 bg-red-500 text-white p-1.5 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity">
-                  <Trash2 size={12} />
-                </button>
+                <button onClick={() => handleDelete(photo.id)} className="btn btn-secondary btn-sm absolute right-2 top-2 px-4"><Trash2 size={15} aria-hidden="true" /> Remove</button>
               </div>
-              <div className="p-3 space-y-2">
-                <div className="flex items-center gap-2">
-                  <label className="flex items-center gap-1.5 text-xs text-mid-gray cursor-pointer">
-                    <input type="checkbox" checked={photo.consent_confirmed} onChange={() => toggleConsent(photo)} className="rounded" />
+              <div className="px-4 py-1">
+                <div className="flex flex-wrap items-center gap-x-5">
+                  <label className="flex min-h-11 cursor-pointer items-center gap-2 text-sm text-dark-steel">
+                    <input type="checkbox" checked={photo.consent_confirmed} onChange={() => toggleConsent(photo)} className="h-4 w-4 accent-matte-black" />
                     Consent
                   </label>
-                  <label className="flex items-center gap-1.5 text-xs text-mid-gray cursor-pointer">
-                    <input type="checkbox" checked={photo.minors_present} onChange={() => toggleMinors(photo)} className="rounded" />
+                  <label className="flex min-h-11 cursor-pointer items-center gap-2 text-sm text-dark-steel">
+                    <input type="checkbox" checked={photo.minors_present} onChange={() => toggleMinors(photo)} className="h-4 w-4 accent-matte-black" />
                     Minors
                   </label>
                 </div>

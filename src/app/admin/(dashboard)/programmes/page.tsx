@@ -84,62 +84,62 @@ export default function AdminProgrammesPage() {
 
   return (
     <div>
-      <div className="flex items-center justify-between mb-8">
+      <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="font-[family-name:var(--font-heading)] text-2xl font-bold text-near-black">Programmes</h1>
-          <p className="text-mid-gray text-sm mt-1">Manage programme pages and content.</p>
+          <h1 className="text-2xl font-bold text-graphite md:text-3xl">Programmes</h1>
+          <p className="mt-2 text-dark-steel">Manage programme pages and content.</p>
         </div>
-        <button onClick={() => { setShowForm(true); setEditing(null); setForm(EMPTY); }} className="bg-near-black text-white px-4 py-2.5 rounded-xl text-sm font-medium flex items-center gap-2 hover:bg-charcoal transition-colors">
+        <button onClick={() => { setShowForm(true); setEditing(null); setForm(EMPTY); }} className="btn btn-primary btn-sm">
           <Plus size={16} /> Add Programme
         </button>
       </div>
 
       {showForm && (
-        <div className="fixed inset-0 bg-black/30 z-50 flex items-center justify-center p-4 overflow-y-auto" onClick={() => setShowForm(false)}>
-          <div className="bg-white rounded-2xl p-6 w-full max-w-2xl shadow-xl my-8" onClick={(e) => e.stopPropagation()}>
+        <div className="soft-in fixed inset-0 z-50 flex overflow-y-auto bg-matte-black/45 p-4 md:p-6" onClick={() => setShowForm(false)}>
+          <div className="card pop-in m-auto w-full max-w-2xl rounded-[28px] shadow-panel" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between mb-6">
-              <h2 className="font-[family-name:var(--font-heading)] text-lg font-bold">{editing ? "Edit" : "Add"} Programme</h2>
-              <button onClick={() => setShowForm(false)} className="text-mid-gray hover:text-near-black"><X size={20} /></button>
+              <h2 className="text-xl font-semibold text-graphite">{editing ? "Edit" : "Add"} Programme</h2>
+              <button type="button" aria-label="Close" onClick={() => setShowForm(false)} className="-mr-3 btn btn-sm w-11 px-0 text-dark-steel hover:bg-light-gray hover:text-graphite"><X size={20} /></button>
             </div>
-            <div className="space-y-4 max-h-[70vh] overflow-y-auto pr-2">
+            <div className="-mx-1 max-h-[70vh] space-y-4 overflow-y-auto px-1 pb-1">
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-medium mb-1">Title</label>
-                  <input type="text" value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value, slug: editing ? form.slug : slugify(e.target.value) })} className="w-full px-3 py-2.5 rounded-xl border border-ash text-sm focus:outline-none focus:border-near-black/30" />
+                  <label className="field-label">Title</label>
+                  <input type="text" value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value, slug: editing ? form.slug : slugify(e.target.value) })} className="field" />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium mb-1">Category</label>
-                  <select value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })} className="w-full px-3 py-2.5 rounded-xl border border-ash text-sm focus:outline-none focus:border-near-black/30">
+                  <label className="field-label">Category</label>
+                  <select value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })} className="field">
                     {PROGRAMME_CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}
                   </select>
                 </div>
               </div>
               <div>
-                <label className="block text-sm font-medium mb-1">Short Description</label>
-                <textarea rows={2} value={form.short_description} onChange={(e) => setForm({ ...form, short_description: e.target.value })} className="w-full px-3 py-2.5 rounded-xl border border-ash text-sm focus:outline-none focus:border-near-black/30 resize-none" />
+                <label className="field-label">Short Description</label>
+                <textarea rows={2} value={form.short_description} onChange={(e) => setForm({ ...form, short_description: e.target.value })} className="field min-h-[88px]" />
               </div>
               <div>
-                <label className="block text-sm font-medium mb-1">Full Content</label>
-                <textarea rows={8} value={form.body} onChange={(e) => setForm({ ...form, body: e.target.value })} className="w-full px-3 py-2.5 rounded-xl border border-ash text-sm focus:outline-none focus:border-near-black/30 resize-y font-mono" />
+                <label className="field-label">Full Content</label>
+                <textarea rows={8} value={form.body} onChange={(e) => setForm({ ...form, body: e.target.value })} className="field font-mono" />
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-medium mb-1">Who It Serves</label>
-                  <input type="text" value={form.who_it_serves} onChange={(e) => setForm({ ...form, who_it_serves: e.target.value })} className="w-full px-3 py-2.5 rounded-xl border border-ash text-sm focus:outline-none focus:border-near-black/30" />
+                  <label className="field-label">Who It Serves</label>
+                  <input type="text" value={form.who_it_serves} onChange={(e) => setForm({ ...form, who_it_serves: e.target.value })} className="field" />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium mb-1">Outcomes</label>
-                  <input type="text" value={form.outcomes} onChange={(e) => setForm({ ...form, outcomes: e.target.value })} className="w-full px-3 py-2.5 rounded-xl border border-ash text-sm focus:outline-none focus:border-near-black/30" />
+                  <label className="field-label">Outcomes</label>
+                  <input type="text" value={form.outcomes} onChange={(e) => setForm({ ...form, outcomes: e.target.value })} className="field" />
                 </div>
               </div>
               <div>
-                <label className="block text-sm font-medium mb-1">Cover Image</label>
+                <label className="field-label">Cover Image</label>
                 {form.cover_image_url && <div className="relative w-full aspect-video rounded-xl overflow-hidden mb-2"><Image src={form.cover_image_url} alt="" fill className="object-cover" /></div>}
-                <input type="file" accept="image/*" onChange={handleUpload} className="text-sm text-mid-gray" />
-                {uploading && <p className="text-xs text-mid-gray mt-1">Uploading...</p>}
+                <input type="file" accept="image/*" onChange={handleUpload} className="block w-full text-sm text-dark-steel file:mr-3 file:min-h-11 file:cursor-pointer file:rounded-full file:border file:border-solid file:border-pale-silver file:bg-white file:px-5 file:font-ui file:font-medium file:text-graphite" />
+                {uploading && <p className="text-xs text-dark-steel mt-1">Uploading...</p>}
               </div>
             </div>
-            <button onClick={handleSave} disabled={saving || !form.title.trim()} className="w-full mt-4 bg-near-black text-white py-2.5 rounded-xl text-sm font-medium disabled:opacity-50 hover:bg-charcoal transition-colors">
+            <button onClick={handleSave} disabled={saving || !form.title.trim()} className="btn btn-primary w-full mt-4">
               {saving ? "Saving..." : editing ? "Update" : "Add Programme"}
             </button>
           </div>
@@ -147,24 +147,24 @@ export default function AdminProgrammesPage() {
       )}
 
       {loading ? (
-        <div className="space-y-3">{Array.from({ length: 3 }).map((_, i) => <div key={i} className="bg-white rounded-xl h-16 animate-pulse" />)}</div>
+        <div className="space-y-3">{Array.from({ length: 3 }).map((_, i) => <div key={i} className="h-16 animate-pulse rounded-[22px] bg-white" />)}</div>
       ) : (
         <div className="space-y-2">
           {items.map((p) => (
-            <div key={p.id} className={`bg-white rounded-xl px-4 py-3 flex items-center gap-4 shadow-sm ${!p.is_published ? "opacity-50" : ""}`}>
-              <div className="w-12 h-8 rounded-lg overflow-hidden bg-light-gray flex-shrink-0 relative">
+            <div key={p.id} className={`card flex flex-wrap items-center gap-x-4 gap-y-3 px-4 py-3 md:px-5 ${!p.is_published ? "[&>*:not(:last-child)]:opacity-50" : ""}`}>
+              <div className="w-12 h-8 rounded-lg overflow-hidden bg-light-gray shrink-0 relative">
                 {p.cover_image_url && <Image src={p.cover_image_url} alt="" fill className="object-cover" />}
               </div>
-              <div className="flex-1 min-w-0">
-                <p className="text-sm font-medium text-near-black truncate">{p.title}</p>
-                <p className="text-xs text-mid-gray">{p.category}</p>
+              <div className="min-w-[10rem] flex-1">
+                <p className="text-sm font-medium text-graphite truncate">{p.title}</p>
+                <p className="text-xs text-dark-steel">{p.category}</p>
               </div>
-              {p.is_featured && <Star size={14} className="text-yellow-500 fill-yellow-500 flex-shrink-0" />}
-              <div className="flex gap-1 flex-shrink-0">
-                <button onClick={() => toggleFeatured(p)} className="p-1.5 rounded-lg hover:bg-light-gray text-mid-gray" title="Toggle featured"><Star size={14} /></button>
-                <button onClick={() => togglePublish(p)} className="p-1.5 rounded-lg hover:bg-light-gray text-mid-gray">{p.is_published ? <EyeOff size={14} /> : <Eye size={14} />}</button>
-                <button onClick={() => handleEdit(p)} className="p-1.5 rounded-lg hover:bg-light-gray text-mid-gray"><Pencil size={14} /></button>
-                <button onClick={() => handleDelete(p.id)} className="p-1.5 rounded-lg hover:bg-red-50 text-mid-gray hover:text-red-600"><Trash2 size={14} /></button>
+              {p.is_featured && <Star size={14} className="fill-graphite text-graphite shrink-0" />}
+              <div className="ml-auto flex shrink-0 items-center gap-1">
+                <button onClick={() => toggleFeatured(p)} className="btn btn-sm w-11 px-0 text-dark-steel hover:bg-light-gray hover:text-graphite" title="Toggle featured" aria-label="Toggle featured" aria-pressed={p.is_featured}><Star size={17} /></button>
+                <button onClick={() => togglePublish(p)} title={p.is_published ? "Unpublish" : "Publish"} aria-label={p.is_published ? "Unpublish" : "Publish"} className="btn btn-sm w-11 px-0 text-dark-steel hover:bg-light-gray hover:text-graphite">{p.is_published ? <EyeOff size={17} /> : <Eye size={17} />}</button>
+                <button onClick={() => handleEdit(p)} aria-label="Edit" title="Edit" className="btn btn-sm w-11 px-0 text-dark-steel hover:bg-light-gray hover:text-graphite"><Pencil size={17} /></button>
+                <button onClick={() => handleDelete(p.id)} className="btn btn-secondary btn-sm px-4"><Trash2 size={15} aria-hidden="true" /> Delete</button>
               </div>
             </div>
           ))}

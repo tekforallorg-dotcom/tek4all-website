@@ -46,47 +46,47 @@ export default function AdminStatsPage() {
 
   return (
     <div>
-      <div className="flex items-center justify-between mb-8">
+      <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="font-[family-name:var(--font-heading)] text-2xl font-bold text-near-black">Impact Stats</h1>
-          <p className="text-mid-gray text-sm mt-1">Numbers displayed on the homepage.</p>
+          <h1 className="text-2xl font-bold text-graphite md:text-3xl">Impact Stats</h1>
+          <p className="mt-2 text-dark-steel">Numbers displayed on the homepage.</p>
         </div>
-        <button onClick={() => { setShowForm(true); setEditing(null); setForm({ label: "", value: "" }); }} className="bg-near-black text-white px-4 py-2.5 rounded-xl text-sm font-medium flex items-center gap-2 hover:bg-charcoal transition-colors">
+        <button onClick={() => { setShowForm(true); setEditing(null); setForm({ label: "", value: "" }); }} className="btn btn-primary btn-sm">
           <Plus size={16} /> Add Stat
         </button>
       </div>
 
       {showForm && (
-        <div className="fixed inset-0 bg-black/30 z-50 flex items-center justify-center p-6" onClick={() => setShowForm(false)}>
-          <div className="bg-white rounded-2xl p-6 w-full max-w-sm shadow-xl" onClick={(e) => e.stopPropagation()}>
+        <div className="soft-in fixed inset-0 z-50 flex overflow-y-auto bg-matte-black/45 p-4 md:p-6" onClick={() => setShowForm(false)}>
+          <div className="card pop-in m-auto w-full max-w-sm rounded-[28px] shadow-panel" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between mb-6">
-              <h2 className="font-[family-name:var(--font-heading)] text-lg font-bold">{editing ? "Edit" : "Add"} Stat</h2>
-              <button onClick={() => setShowForm(false)} className="text-mid-gray"><X size={20} /></button>
+              <h2 className="text-xl font-semibold text-graphite">{editing ? "Edit" : "Add"} Stat</h2>
+              <button type="button" aria-label="Close" onClick={() => setShowForm(false)} className="-mr-3 btn btn-sm w-11 px-0 text-dark-steel hover:bg-light-gray hover:text-graphite"><X size={20} /></button>
             </div>
             <div className="space-y-4">
               <div>
-                <label className="block text-sm font-medium mb-1">Value</label>
-                <input type="text" value={form.value} onChange={(e) => setForm({ ...form, value: e.target.value })} placeholder="e.g., 1,850+" className="w-full px-3 py-2.5 rounded-xl border border-ash text-sm" />
+                <label className="field-label">Value</label>
+                <input type="text" value={form.value} onChange={(e) => setForm({ ...form, value: e.target.value })} placeholder="e.g., 1,850+" className="field" />
               </div>
               <div>
-                <label className="block text-sm font-medium mb-1">Label</label>
-                <input type="text" value={form.label} onChange={(e) => setForm({ ...form, label: e.target.value })} placeholder="e.g., Community Members" className="w-full px-3 py-2.5 rounded-xl border border-ash text-sm" />
+                <label className="field-label">Label</label>
+                <input type="text" value={form.label} onChange={(e) => setForm({ ...form, label: e.target.value })} placeholder="e.g., Community Members" className="field" />
               </div>
-              <button onClick={handleSave} disabled={saving} className="w-full bg-near-black text-white py-2.5 rounded-xl text-sm font-medium disabled:opacity-50">{saving ? "Saving..." : "Save"}</button>
+              <button onClick={handleSave} disabled={saving} className="btn btn-primary w-full">{saving ? "Saving..." : "Save"}</button>
             </div>
           </div>
         </div>
       )}
 
-      {loading ? <div className="animate-pulse bg-white rounded-xl h-40" /> : (
+      {loading ? <div className="h-40 animate-pulse rounded-[22px] bg-white" /> : (
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {stats.map((stat) => (
-            <div key={stat.id} className="bg-white rounded-xl p-5 shadow-sm">
-              <p className="text-3xl font-bold font-[family-name:var(--font-heading)] text-near-black">{stat.value}</p>
-              <p className="text-sm text-mid-gray mt-1">{stat.label}</p>
+            <div key={stat.id} className="card p-6">
+              <p className="text-3xl font-bold font-heading text-graphite">{stat.value}</p>
+              <p className="text-sm text-dark-steel mt-1">{stat.label}</p>
               <div className="flex gap-1 mt-3">
-                <button onClick={() => { setEditing(stat); setForm({ label: stat.label, value: stat.value }); setShowForm(true); }} className="p-1.5 rounded-lg hover:bg-light-gray text-mid-gray"><Pencil size={14} /></button>
-                <button onClick={() => handleDelete(stat.id)} className="p-1.5 rounded-lg hover:bg-red-50 text-mid-gray hover:text-red-600"><Trash2 size={14} /></button>
+                <button onClick={() => { setEditing(stat); setForm({ label: stat.label, value: stat.value }); setShowForm(true); }} aria-label="Edit" title="Edit" className="btn btn-sm w-11 px-0 text-dark-steel hover:bg-light-gray hover:text-graphite"><Pencil size={17} /></button>
+                <button onClick={() => handleDelete(stat.id)} className="btn btn-secondary btn-sm px-4"><Trash2 size={15} aria-hidden="true" /> Remove</button>
               </div>
             </div>
           ))}

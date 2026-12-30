@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import { FormStatus } from "@/components/ui/FormStatus";
 import { createClient } from "@/lib/supabase/client";
 
 export default function AdminLoginPage() {
@@ -36,73 +37,60 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-deep-black flex items-center justify-center px-6">
-      <div className="w-full max-w-sm">
-        <div className="text-center mb-8">
-          <Image
-            src="/images/tek4all-logo-white.png"
-            alt="Tek4All"
-            width={160}
-            height={48}
-            className="h-12 w-auto mx-auto mb-4"
-          />
-          <h1 className="font-[family-name:var(--font-heading)] text-2xl font-bold text-white">
-            Admin Login
-          </h1>
-          <p className="text-white/50 text-sm mt-1">
-            Sign in to manage your site
-          </p>
+    <main className="gradient-dark min-h-screen flex-1">
+      <div className="flex min-h-screen flex-col items-center justify-center px-6 py-16">
+        <Image
+          src="/images/tek4all-logo-white.png"
+          alt="Tek4All"
+          width={160}
+          height={48}
+          className="mb-8 h-16 w-auto"
+          priority
+        />
+        <div className="card w-full max-w-md rounded-[28px] shadow-panel">
+          <h1 className="text-2xl font-bold text-graphite">Admin Login</h1>
+          <p className="mt-2 text-dark-steel">Sign in to manage your site</p>
+
+          <form onSubmit={handleLogin} className="mt-8 space-y-5">
+            <div>
+              <label htmlFor="email" className="field-label">
+                Email
+              </label>
+              <input
+                id="email"
+                type="email"
+                required
+                autoComplete="username"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="you@tekforall.org"
+                className="field"
+              />
+            </div>
+            <div>
+              <label htmlFor="password" className="field-label">
+                Password
+              </label>
+              <input
+                id="password"
+                type="password"
+                required
+                autoComplete="current-password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="Your password"
+                className="field"
+              />
+            </div>
+
+            <FormStatus status={error ? "error" : "idle"} success="" error={error} className="text-graphite" />
+
+            <button type="submit" disabled={loading} className="btn btn-primary w-full">
+              {loading ? "Signing in..." : "Sign In"}
+            </button>
+          </form>
         </div>
-
-        <form onSubmit={handleLogin} className="space-y-4">
-          <div>
-            <label
-              htmlFor="email"
-              className="block text-sm font-medium text-white/70 mb-1.5 font-[family-name:var(--font-inter)]"
-            >
-              Email
-            </label>
-            <input
-              id="email"
-              type="email"
-              required
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="you@tekforall.org"
-              className="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/10 text-white placeholder:text-white/30 focus:outline-none focus:border-white/30 transition-colors"
-            />
-          </div>
-          <div>
-            <label
-              htmlFor="password"
-              className="block text-sm font-medium text-white/70 mb-1.5 font-[family-name:var(--font-inter)]"
-            >
-              Password
-            </label>
-            <input
-              id="password"
-              type="password"
-              required
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="Your password"
-              className="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/10 text-white placeholder:text-white/30 focus:outline-none focus:border-white/30 transition-colors"
-            />
-          </div>
-
-          {error && (
-            <p className="text-red-400 text-sm text-center">{error}</p>
-          )}
-
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full bg-white text-near-black py-3.5 rounded-full font-medium font-[family-name:var(--font-inter)] hover:bg-off-white transition-colors disabled:opacity-50"
-          >
-            {loading ? "Signing in..." : "Sign In"}
-          </button>
-        </form>
       </div>
-    </div>
+    </main>
   );
 }

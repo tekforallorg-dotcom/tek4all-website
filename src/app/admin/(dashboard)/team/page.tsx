@@ -73,14 +73,14 @@ export default function AdminTeamPage() {
 
   return (
     <div>
-      <div className="flex items-center justify-between mb-8">
+      <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="font-[family-name:var(--font-heading)] text-2xl font-bold text-near-black">Team Members</h1>
-          <p className="text-mid-gray text-sm mt-1">Manage who appears on the About page.</p>
+          <h1 className="text-2xl font-bold text-graphite md:text-3xl">Team Members</h1>
+          <p className="mt-2 text-dark-steel">Manage who appears on the About page.</p>
         </div>
         <button
           onClick={() => { setShowForm(true); setEditing(null); setForm({ name: "", role: "", image_url: "" }); }}
-          className="bg-near-black text-white px-4 py-2.5 rounded-xl text-sm font-medium flex items-center gap-2 hover:bg-charcoal transition-colors"
+          className="btn btn-primary btn-sm"
         >
           <Plus size={16} /> Add Member
         </button>
@@ -88,32 +88,32 @@ export default function AdminTeamPage() {
 
       {/* Form Modal */}
       {showForm && (
-        <div className="fixed inset-0 bg-black/30 z-50 flex items-center justify-center p-6" onClick={() => setShowForm(false)}>
-          <div className="bg-white rounded-2xl p-6 w-full max-w-md shadow-xl" onClick={(e) => e.stopPropagation()}>
+        <div className="soft-in fixed inset-0 z-50 flex overflow-y-auto bg-matte-black/45 p-4 md:p-6" onClick={() => setShowForm(false)}>
+          <div className="card pop-in m-auto w-full max-w-md rounded-[28px] shadow-panel" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between mb-6">
-              <h2 className="font-[family-name:var(--font-heading)] text-lg font-bold">{editing ? "Edit" : "Add"} Team Member</h2>
-              <button onClick={() => setShowForm(false)} className="text-mid-gray hover:text-near-black"><X size={20} /></button>
+              <h2 className="text-xl font-semibold text-graphite">{editing ? "Edit" : "Add"} Team Member</h2>
+              <button type="button" aria-label="Close" onClick={() => setShowForm(false)} className="-mr-3 btn btn-sm w-11 px-0 text-dark-steel hover:bg-light-gray hover:text-graphite"><X size={20} /></button>
             </div>
             <div className="space-y-4">
               <div>
-                <label className="block text-sm font-medium text-near-black mb-1">Name</label>
-                <input type="text" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="Full name" className="w-full px-3 py-2.5 rounded-xl border border-ash text-sm focus:outline-none focus:border-near-black/30" />
+                <label className="field-label">Name</label>
+                <input type="text" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="Full name" className="field" />
               </div>
               <div>
-                <label className="block text-sm font-medium text-near-black mb-1">Role</label>
-                <input type="text" value={form.role} onChange={(e) => setForm({ ...form, role: e.target.value })} placeholder="Job title" className="w-full px-3 py-2.5 rounded-xl border border-ash text-sm focus:outline-none focus:border-near-black/30" />
+                <label className="field-label">Role</label>
+                <input type="text" value={form.role} onChange={(e) => setForm({ ...form, role: e.target.value })} placeholder="Job title" className="field" />
               </div>
               <div>
-                <label className="block text-sm font-medium text-near-black mb-1">Photo</label>
+                <label className="field-label">Photo</label>
                 {form.image_url && (
                   <div className="relative w-20 h-20 rounded-xl overflow-hidden mb-2">
                     <Image src={form.image_url} alt="Preview" fill className="object-cover" />
                   </div>
                 )}
-                <input type="file" accept="image/*" onChange={handleUpload} className="text-sm text-mid-gray" />
-                {uploading && <p className="text-xs text-mid-gray mt-1">Uploading...</p>}
+                <input type="file" accept="image/*" onChange={handleUpload} className="block w-full text-sm text-dark-steel file:mr-3 file:min-h-11 file:cursor-pointer file:rounded-full file:border file:border-solid file:border-pale-silver file:bg-white file:px-5 file:font-ui file:font-medium file:text-graphite" />
+                {uploading && <p className="text-xs text-dark-steel mt-1">Uploading...</p>}
               </div>
-              <button onClick={handleSave} disabled={saving || !form.name.trim() || !form.role.trim()} className="w-full bg-near-black text-white py-2.5 rounded-xl text-sm font-medium disabled:opacity-50 hover:bg-charcoal transition-colors">
+              <button onClick={handleSave} disabled={saving || !form.name.trim() || !form.role.trim()} className="btn btn-primary w-full">
                 {saving ? "Saving..." : editing ? "Update" : "Add Member"}
               </button>
             </div>
@@ -123,37 +123,35 @@ export default function AdminTeamPage() {
 
       {/* List */}
       {loading ? (
-        <div className="space-y-3">{Array.from({ length: 3 }).map((_, i) => <div key={i} className="bg-white rounded-xl h-16 animate-pulse" />)}</div>
+        <div className="space-y-3">{Array.from({ length: 3 }).map((_, i) => <div key={i} className="h-16 animate-pulse rounded-[22px] bg-white" />)}</div>
       ) : members.length === 0 ? (
-        <div className="bg-white rounded-2xl p-12 text-center">
-          <p className="text-mid-gray">No team members yet. Click &ldquo;Add Member&rdquo; to get started.</p>
+        <div className="card py-14 text-center">
+          <p className="text-dark-steel">No team members yet. Click &ldquo;Add Member&rdquo; to get started.</p>
         </div>
       ) : (
         <div className="space-y-2">
           {members.map((member) => (
-            <div key={member.id} className={`bg-white rounded-xl px-4 py-3 flex items-center gap-4 shadow-sm ${!member.is_visible ? "opacity-50" : ""}`}>
-              <GripVertical size={16} className="text-ash cursor-grab flex-shrink-0" />
-              <div className="w-10 h-10 rounded-full overflow-hidden bg-light-gray flex-shrink-0">
+            <div key={member.id} className={`card flex flex-wrap items-center gap-x-4 gap-y-3 px-4 py-3 md:px-5 ${!member.is_visible ? "[&>*:not(:last-child)]:opacity-50" : ""}`}>
+              <GripVertical size={16} className="text-steel cursor-grab shrink-0" />
+              <div className="w-10 h-10 rounded-full overflow-hidden bg-light-gray shrink-0">
                 {member.image_url ? (
                   <Image src={member.image_url} alt={member.name} width={40} height={40} className="w-full h-full object-cover" />
                 ) : (
-                  <div className="w-full h-full flex items-center justify-center text-mid-gray text-xs font-bold">{member.name.charAt(0)}</div>
+                  <div className="w-full h-full flex items-center justify-center text-dark-steel text-xs font-bold">{member.name.charAt(0)}</div>
                 )}
               </div>
-              <div className="flex-1 min-w-0">
-                <p className="text-sm font-medium text-near-black truncate">{member.name}</p>
-                <p className="text-xs text-mid-gray">{member.role}</p>
+              <div className="min-w-[9rem] flex-1">
+                <p className="text-sm font-medium text-graphite truncate">{member.name}</p>
+                <p className="text-xs text-dark-steel">{member.role}</p>
               </div>
-              <div className="flex items-center gap-1">
-                <button onClick={() => handleToggleVisibility(member)} className="text-xs text-mid-gray hover:text-near-black px-2 py-1 rounded-lg hover:bg-light-gray transition-colors">
+              <div className="ml-auto flex items-center gap-1">
+                <button onClick={() => handleToggleVisibility(member)} className="btn btn-sm px-4 text-dark-steel hover:bg-light-gray hover:text-graphite">
                   {member.is_visible ? "Hide" : "Show"}
                 </button>
-                <button onClick={() => handleEdit(member)} className="p-1.5 rounded-lg hover:bg-light-gray text-mid-gray hover:text-near-black transition-colors">
-                  <Pencil size={14} />
+                <button onClick={() => handleEdit(member)} aria-label="Edit" title="Edit" className="btn btn-sm w-11 px-0 text-dark-steel hover:bg-light-gray hover:text-graphite">
+                  <Pencil size={17} />
                 </button>
-                <button onClick={() => handleDelete(member.id)} className="p-1.5 rounded-lg hover:bg-red-50 text-mid-gray hover:text-red-600 transition-colors">
-                  <Trash2 size={14} />
-                </button>
+                <button onClick={() => handleDelete(member.id)} className="btn btn-secondary btn-sm px-4"><Trash2 size={15} aria-hidden="true" /> Remove</button>
               </div>
             </div>
           ))}
