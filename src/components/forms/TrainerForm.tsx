@@ -479,7 +479,7 @@ export function TrainerForm() {
               <legend className="field-label">Review preference</legend>
               <div className="grid gap-3 md:grid-cols-2">
                 {[
-                  { value: true, title: "AI-assisted review", body: "An AI service reads your CV and answers, and searches the web for your public professional profile. Strong applications can be accepted straight away. A person decides all others. You are never rejected by AI." },
+                  { value: true, title: "AI-assisted review", body: "AI services from DeepSeek (China) and Anthropic (USA) read your CV and answers, and search the web for your public professional profile. Strong applications can be accepted straight away. A person decides all others. You are never rejected by AI." },
                   { value: false, title: "Human-only review", body: "A member of the Tek4All team reads your application. No AI and no profile search. This choice does not count against you, and it may take longer." },
                 ].map((o, i) => (
                   <label key={o.title} className={`block cursor-pointer rounded-[18px] border p-5 transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-graphite ${v.ai_consent === o.value ? "border-matte-black shadow-[inset_0_0_0_1px_#0a0a0a]" : "border-pale-silver hover:border-steel"}`}>

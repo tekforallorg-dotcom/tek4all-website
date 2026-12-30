@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { after } from "next/server";
+import { checkConnections, type Connection } from "@/lib/connections";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { createServiceClient } from "@/lib/supabase/service";
 import { sendAcceptanceEmail } from "@/lib/trainers/acceptance";
@@ -75,6 +76,11 @@ export async function resendWelcome(id: string): Promise<ActionResult> {
   const result = await sendAcceptanceEmail(id);
   revalidatePath("/admin/trainers");
   return result.ok ? { ok: true, message: "Welcome email sent." } : { ok: false, message: result.error ?? "Email was not sent." };
+}
+
+export async function testConnections(): Promise<Connection[]> {
+  await requireSuperAdmin();
+  return checkConnections();
 }
 
 export async function openCv(id: string): Promise<ActionResult> {

@@ -73,7 +73,7 @@ export default function PrivacyPage() {
 
               <h3>3.1 AI Review of Trainer Pool Applications</h3>
               <p>
-                When you apply to the trainer pool you choose between an AI-assisted review and a human-only review. If you choose the AI-assisted review, an AI service provided by Anthropic reads your answers and your CV, and searches the web for your public professional profile using your name, city, skills, and any links you give us. It produces a score and a summary for our team.
+                When you apply to the trainer pool you choose between an AI-assisted review and a human-only review. If you choose the AI-assisted review, two AI services do the work. DeepSeek, based in China, searches the web for your public professional profile using your name, city, skills, and any links you give us, then drafts an assessment from your answers and the text of your CV. We remove email addresses and phone numbers from that text first. Anthropic, based in the United States, then reads your answers and your full CV, checks the draft, and gives a score and a summary to our team. If one service is unavailable, the other does the whole review.
               </p>
               <p>
                 Where the AI is confident and finds nothing that needs checking, you may be accepted into the pool automatically. It never declines an application: a member of our team decides every other case. You may ask for a person to look again at any result, or withdraw your consent, by writing to <a href="mailto:impact@tekforall.org">impact@tekforall.org</a>.
@@ -81,7 +81,12 @@ export default function PrivacyPage() {
 
               <h3>3.2 Website Assistant</h3>
               <p>
-                Our chat assistant is an AI service provided by Anthropic. Your messages are sent to it so it can answer you, and we do not store them. We keep a scrambled form of your IP address for a short time to limit how often the assistant and our application form can be used. Please do not share personal details in the chat.
+                Our chat assistant uses an AI service provided by DeepSeek, and one provided by Anthropic when DeepSeek is unavailable. Your messages are sent to them so they can answer you, and we do not store them ourselves. To limit how often the assistant and our application form can be used, we keep a scrambled form of your IP address for a short time, and the assistant sets an anonymous cookie that lasts one day. Please do not share personal details in the chat.
+              </p>
+
+              <h3>3.3 Where These AI Services Handle Data</h3>
+              <p>
+                DeepSeek states that it stores and processes personal data in the People&apos;s Republic of China, and that it may use data to improve its services and models. Anthropic processes data in the United States and other countries. If you do not want your application sent to either service, choose the human-only review. If you do not want your questions sent to them, please <a href="mailto:impact@tekforall.org">email us</a> instead of using the assistant.
               </p>
 
               <h2>4. Legal Basis for Processing</h2>
@@ -96,7 +101,7 @@ export default function PrivacyPage() {
               <h2>5. Data Sharing and Disclosure</h2>
               <p>We do not sell, trade, or rent your personal information. We may share your data with:</p>
               <ul>
-                <li><strong>Service providers:</strong> trusted third-party services that help us operate our website, manage data, and deliver programmes (e.g., Supabase for database hosting, Vercel for website hosting, Anthropic for AI-assisted review and the website assistant, Resend for sending email)</li>
+                <li><strong>Service providers:</strong> trusted third-party services that help us operate our website, manage data, and deliver programmes (e.g., Supabase for database hosting, Vercel for website hosting, DeepSeek and Anthropic for AI-assisted review and the website assistant, Resend for sending email)</li>
                 <li><strong>Partners and donors:</strong> aggregated, anonymised impact data shared with programme partners and funding organisations for reporting purposes</li>
                 <li><strong>Legal authorities:</strong> where required by law, regulation, or legal process</li>
                 <li><strong>Safeguarding authorities:</strong> where there is a credible risk of harm to a child or vulnerable adult</li>
@@ -112,7 +117,7 @@ export default function PrivacyPage() {
 
               <h2>7. Cookies and Tracking</h2>
               <p>
-                Our website uses essential cookies required for site functionality, such as authentication and session management. We may also use analytics tools to understand how visitors use our site. You can control cookie preferences through your browser settings. Disabling cookies may affect your experience on our website.
+                Our website uses essential cookies required for site functionality, such as authentication, session management, and limiting misuse of the website assistant. We may also use analytics tools to understand how visitors use our site. You can control cookie preferences through your browser settings. Disabling cookies may affect your experience on our website.
               </p>
 
               <h2>8. Data Retention</h2>

@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { createServiceClient } from "@/lib/supabase/service";
 import type { TrainerApplication } from "@/lib/trainers/schema";
+import { Connections } from "./Connections";
 import { TrainerPool } from "./TrainerPool";
 
 export const metadata: Metadata = { title: "Trainer Pool", robots: { index: false } };
@@ -44,6 +45,7 @@ export default async function TrainersPage() {
         </p>
       </div>
       {problem ? <p role="alert" className="card max-w-2xl text-graphite">{problem}</p> : <TrainerPool trainers={trainers} />}
+      <Connections />
     </div>
   );
 }
