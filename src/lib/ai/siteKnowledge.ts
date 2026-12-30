@@ -7,7 +7,7 @@ import { withChildren } from "@/lib/publishedStats";
 /**
  * Facts taken from the published site. Keep in step with the pages when they change.
  * Every visitor can get this text out of the chatbot, so nothing goes in here that is not
- * already on a public page: no internal plans, budgets, funders in talks, or personal details.
+ * already on a public page or cleared by the owner for visitors: no internal plans, budgets, funders in talks, or personal details.
  */
 const FACTS = `Tek4All (Technology for All Initiative) is a non-governmental organisation established in 2024 and registered in Nigeria.
 Tagline: Skilling Lives, Uplifting Minds.
@@ -34,7 +34,9 @@ Pages and what they are for:
 
 Cost to take part: school tours, community training, youth clubs and teacher programmes run at no cost to beneficiaries. Tek4All funds them through its paid services, partnerships and donations.
 
-Joining a programme: use /contact or email impact@tekforall.org and say which programme and where you are. Schools that want a visit use the enquiry form on /partnerships.
+Registration: when each programme opens for registration will be announced. To hear first, join the community email and newsletter: enter an email address under "Join Our Community" at the bottom of any page. For a question about one programme, use /contact or email impact@tekforall.org. Schools that want a visit use the enquiry form on /partnerships.
+
+Konnect-Me is running now. It connects schools in underserved communities around Nigeria with internet, hardware and tools, and is rolled out through partnerships. Which schools or towns are connected is not published. Organisations that want to help and schools that want to be considered use the enquiry form on /partnerships.
 
 Schools to Innovation Pipeline, the youth journey: 1. AI4All School Tours, first hands-on introduction. 2. NextGen AI Club, regular practice. 3. Projects and the AI4Good Festival, solving community problems. 4. Innovation Pathway, mentorship, internships and career readiness.
 
