@@ -105,7 +105,7 @@ export default async function HomePage() {
         <div className="absolute inset-0 bg-matte-black/20" aria-hidden="true" />
 
         <div className="relative z-10 mx-auto w-full max-w-7xl px-6 pb-24 pt-44 md:pb-32">
-          <h1 className="mb-6 max-w-4xl font-heading text-[clamp(min(2.9rem,11.4vw),7.5vw,5.75rem)] font-bold leading-[1.04] tracking-[-0.03em] text-white">
+          <h1 className="mb-6 max-w-4xl font-heading text-[clamp(1.94rem,5vw,3.83rem)] font-bold leading-[1.04] tracking-[-0.03em] text-white">
             Skilling Lives,<br /><span className="pixel-card hero-mark">Uplifting Minds</span>
           </h1>
           <p className="mb-10 max-w-xl text-lg leading-relaxed text-white/75 md:text-xl">
@@ -141,9 +141,9 @@ export default async function HomePage() {
 
       {/* ===== IMPACT STATS (from Supabase) ===== */}
       {stats.length > 0 && (
-        <section className="relative z-10 flow-root" aria-label="Our results">
-          <div className="mx-auto max-w-7xl px-6 pb-14 md:pb-16">
-            <div className="stat-cards -mt-12 md:-mt-14">
+        <section className="relative z-10 flow-root bg-soft-white" aria-label="Our results">
+          <div className="mx-auto max-w-7xl px-6">
+            <div className="stat-cards">
               {stats.map((stat) => (
                 <div key={stat.label} className="pixel-card stat-card">
                   <StatCounter value={stat.value.replace(/^\d{4,}/, (n) => Number(n).toLocaleString("en"))} label={stat.label} />
@@ -154,8 +154,8 @@ export default async function HomePage() {
         </section>
       )}
 
-      {/* ===== THREE PILLARS ===== */}
-      <section className="bg-soft-white py-20 md:py-28">
+      {/* ===== THREE PILLARS: sits close under the result cards, on the same background ===== */}
+      <section className={`bg-soft-white pb-20 md:pb-28 ${stats.length > 0 ? "pt-12 md:pt-14" : "pt-20 md:pt-28"}`}>
         <div className="mx-auto max-w-7xl px-6">
           <FadeIn className="mb-14 max-w-2xl">
             <h2 className="mb-4 font-heading text-3xl font-bold tracking-tight text-graphite md:text-[2.6rem]">What We Do</h2>

@@ -47,8 +47,8 @@ export function StatCounter({ value, label }: { value: string; label: string }) 
 
   return (
     <>
-      <p ref={ref} className="font-heading text-[2.1rem] font-bold leading-none tracking-tight text-graphite tabular-nums md:text-[2.75rem]">{value}</p>
-      <p className="mt-2 text-[13px] leading-snug text-dark-steel font-ui md:text-sm">{label}</p>
+      <p ref={ref} className="font-heading text-[1.5rem] font-bold leading-none tracking-tight text-graphite tabular-nums md:text-[1.83rem]">{value}</p>
+      <p className="mt-1 text-[12.5px] leading-snug text-dark-steel font-ui">{label}</p>
     </>
   );
 }
