@@ -16,22 +16,24 @@ function outline(w: number, h: number, u: number, tail: boolean): string {
 const headerBand = (w: number, u: number, y: number) =>
   `M0 ${4 * u}H${u}V${2 * u}H${2 * u}V${u}H${4 * u}V0H${w - 4 * u}V${u}H${w - 2 * u}V${2 * u}H${w - u}V${4 * u}H${w}V${y}H0Z`;
 
+/** One pixel block, and the header height set in bot.css. */
+const U = 4;
+const HEAD = 50;
+
 /** Draws the chat window behind its content. The shape is redrawn when the size changes, so the steps never stretch. */
 export function BubbleFrame() {
   const ref = useRef<HTMLDivElement>(null);
-  const [{ w, h, phone }, setSize] = useState({ w: 0, h: 0, phone: false });
+  const [{ w, h }, setSize] = useState({ w: 0, h: 0 });
 
   useEffect(() => {
     const el = ref.current!;
-    const measure = () => setSize({ w: Math.round(el.clientWidth), h: Math.round(el.clientHeight), phone: window.innerWidth <= 480 });
+    const measure = () => setSize({ w: Math.round(el.clientWidth), h: Math.round(el.clientHeight) });
     const watch = new ResizeObserver(measure);
     watch.observe(el);
     return () => watch.disconnect();
   }, []);
 
-  const u = phone ? 4 : 5;
-  const head = phone ? 58 : 66;
-  const shape = w > 0 ? outline(w, h, u, true) : "";
+  const shape = w > 0 ? outline(w, h, U, true) : "";
   return (
     <div ref={ref} className="bot-frame" aria-hidden="true">
       {w > 0 && (
@@ -39,8 +41,8 @@ export function BubbleFrame() {
           <svg className="bot-depth" width={w} height={h}><path d={shape} fill="#525252" stroke="#0a0a0a" strokeWidth="2" /></svg>
           <svg className="bot-face" width={w} height={h}>
             <path d={shape} fill="#fff" />
-            <path d={headerBand(w, u, head)} fill="#f8f8f8" />
-            <path d={`M0 ${head}H${w}`} stroke="#e5e5e5" strokeWidth="1" />
+            <path d={headerBand(w, U, HEAD)} fill="#f8f8f8" />
+            <path d={`M0 ${HEAD}H${w}`} stroke="#e5e5e5" strokeWidth="1" />
             <path d={shape} fill="none" stroke="#0a0a0a" strokeWidth="2" />
           </svg>
         </>

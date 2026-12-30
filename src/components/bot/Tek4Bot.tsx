@@ -153,7 +153,7 @@ export function Tek4Bot() {
       const hidden = Math.max(0, window.innerHeight - view.height - view.offsetTop);
       root.style.setProperty("--keyboard", `${hidden}px`);
       root.style.setProperty("--room", `${view.height}px`);
-      root.toggleAttribute("data-compact", view.height < 520);
+      root.toggleAttribute("data-compact", view.height < 470);
     };
     const hold = (e: Event) => {
       if ((e as WheelEvent).ctrlKey || (e as TouchEvent).touches?.length > 1) return;

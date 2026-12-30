@@ -7,7 +7,7 @@ export type BuddyAct = "wave" | "hop" | "tilt" | "ping" | "swing" | "nod" | "dro
 const INK = "#0a0a0a";
 const RIM = "#a3a3a3";
 /** Line weight, and the thin pale edge that keeps his black parts visible on black pages. */
-const LINE = 2.1;
+const LINE = 3;
 const EDGE = 2.2;
 
 const HEAD = "M80 33c33 0 57 16 57 38 0 21-25 36-57 36S23 92 23 71c0-22 24-38 57-38z";
@@ -35,8 +35,8 @@ const Limb = ({ d, pass, width = 6.6 }: { d: string; pass: Pass; width?: number 
 const Hand = () => (
   <>
     <g className="b-open" strokeLinecap="round" fill="none">
-      <path d={FINGERS} stroke={INK} strokeWidth={4 + LINE * 1.5} />
-      <circle cx="0" cy="5" r={5.6 + LINE * 0.75} fill={INK} />
+      <path d={FINGERS} stroke={INK} strokeWidth={8} />
+      <circle cx="0" cy="5" r={7.6} fill={INK} />
       <path d={FINGERS} stroke="#fff" strokeWidth="4" />
       <circle cx="0" cy="5" r="5.6" fill="#fff" />
     </g>
@@ -119,7 +119,7 @@ const Shade = () => (
 );
 
 /** Just the head, for when a phone keyboard leaves no room for the whole character. */
-export function BuddyHead({ size = 40 }: { size?: number }) {
+export function BuddyHead({ size = 30 }: { size?: number }) {
   return (
     <svg viewBox="12 18 136 92" width={size} height={(size * 92) / 136} aria-hidden="true" className="bot-mini"><Head pass="ink" /></svg>
   );

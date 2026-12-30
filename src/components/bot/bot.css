@@ -4,13 +4,13 @@
   --room: 100dvh;
   --edge: 24px;
   --base: calc(max(32px, env(safe-area-inset-bottom)) + var(--keyboard));
-  --w: 392px;
-  --h: min(600px, calc(var(--room) - 98px));
-  --lane: 46px;
-  --stand: 0.46;
-  --hang: 0.48;
-  --home-x: 60px;
-  --home-y: calc(max(24px, env(safe-area-inset-bottom)) + 44px);
+  --w: 288px;
+  --h: min(408px, calc(var(--room) - 76px));
+  --lane: 32px;
+  --stand: 0.383;
+  --hang: 0.24;
+  --home-x: 52px;
+  --home-y: calc(max(24px, env(safe-area-inset-bottom)) + 36px);
   --glide: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -37,10 +37,10 @@
 .bot-root[data-settled="true"] .b-y { transition: none; }
 .b-ground {
   position: absolute;
-  left: -30px;
-  top: 38px;
-  width: 60px;
-  height: 9px;
+  left: -25px;
+  top: 31px;
+  width: 50px;
+  height: 8px;
   border-radius: 50%;
   background: radial-gradient(closest-side, rgba(10, 10, 10, 0.34), transparent);
   transition: opacity 0.2s ease 0.16s;
@@ -49,7 +49,7 @@
 
 .b-breathe { transform-origin: 80px 118px; animation: b-breathe 2.6s ease-in-out infinite alternate; }
 .b-body { transform-origin: 80px 206px; }
-.b-lower, .b-head, .b-arm, .b-link, .b-hand, .b-leg { transition: transform 0.36s var(--glide); }
+.b-lower, .b-head, .b-arm, .b-link, .b-hand, .b-leg { transition: transform 0.36s var(--glide), scale 0.36s var(--glide); }
 .b-head { transform-origin: 80px 106px; }
 /* Each arm is a chain: the first turn aims it, and the equal turns after that make the curve. */
 .b-arm-l { transform: rotate(58deg); }
@@ -66,6 +66,8 @@
 .bot-buddy[data-pose="hang"] .b-breathe { animation-name: b-sway; }
 .bot-buddy[data-pose="hang"]:not([data-mood="idle"]) .b-breathe { animation: none; }
 .bot-buddy[data-pose="hang"] .b-body { transform-origin: 80px 118px; }
+/* Small beside the window, his head stays larger than his body so his face still reads. */
+.bot-buddy[data-pose="hang"] .b-head { scale: 1.334; }
 .bot-buddy[data-pose="hang"] .b-lower { transform: translateY(37px); }
 .bot-buddy[data-pose="hang"] .b-arm-l { transform: rotate(140deg); }
 .bot-buddy[data-pose="hang"] .b-arm-r { transform: rotate(-140deg); }
@@ -126,12 +128,12 @@
 /* Closed: an invisible button over the character, and his name on hover. */
 .bot-launcher {
   position: fixed;
-  right: calc(var(--home-x) - 36px);
-  bottom: calc(var(--home-y) - 48px);
+  right: calc(var(--home-x) - 30px);
+  bottom: calc(var(--home-y) - 40px);
   z-index: 47;
-  width: 72px;
-  height: 100px;
-  border-radius: 20px;
+  width: 60px;
+  height: 84px;
+  border-radius: 14px;
   background: none;
   cursor: pointer;
 }
@@ -140,8 +142,8 @@
 .bot-label {
   position: absolute;
   right: calc(100% + 6px);
-  top: 26px;
-  padding: 7px 13px;
+  top: 20px;
+  padding: 5px 11px;
   border: 2px solid #0a0a0a;
   border-radius: 10px;
   background: #fff;
@@ -183,28 +185,28 @@
 .bot-frame { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
 .bot-frame svg { position: absolute; inset: 0; overflow: visible; shape-rendering: crispEdges; }
 /* The window seems to rise and settle because its depth moves; the words never do. */
-.bot-depth { --dx: 5px; --dy: 6px; transform: translate(var(--dx), var(--dy)); transition: transform 0.24s var(--glide) 0.26s; }
+.bot-depth { --dx: 3px; --dy: 4px; transform: translate(var(--dx), var(--dy)); transition: transform 0.24s var(--glide) 0.26s; }
 .bot-root[data-open="false"] .bot-depth { transform: none; transition: transform 0.08s ease; }
 .bot-root[data-settled="true"] .bot-depth { animation: bot-float 3s ease-in-out infinite alternate; }
 @keyframes bot-float { from { transform: translate(var(--dx), var(--dy)); } to { transform: translate(calc(var(--dx) + 2px), calc(var(--dy) + 3px)); } }
 
-.bot-bar { position: relative; z-index: 2; flex: none; display: flex; align-items: center; height: 66px; padding: 0 10px 0 94px; }
-.bot-title { overflow: hidden; font-family: var(--font-heading); font-size: 16px; font-weight: 600; line-height: 1.25; letter-spacing: -0.01em; text-overflow: ellipsis; white-space: nowrap; color: #0a0a0a; }
-.bot-status { overflow: hidden; font-size: 12.5px; line-height: 1.35; text-overflow: ellipsis; white-space: nowrap; color: #525252; }
-.bot-mini { position: absolute; left: 18px; opacity: 0; transition: opacity 0.16s ease; }
+.bot-bar { position: relative; z-index: 2; flex: none; display: flex; align-items: center; height: 50px; padding: 0 6px 0 54px; }
+.bot-title { overflow: hidden; font-family: var(--font-heading); font-size: 14px; font-weight: 600; line-height: 1.25; letter-spacing: -0.01em; text-overflow: ellipsis; white-space: nowrap; color: #0a0a0a; }
+.bot-status { overflow: hidden; font-size: 11.5px; line-height: 1.3; text-overflow: ellipsis; white-space: nowrap; color: #525252; }
+.bot-mini { position: absolute; left: 14px; opacity: 0; transition: opacity 0.16s ease; }
 .bot-icon, .bot-lang-pill {
   display: flex;
   flex: none;
   align-items: center;
   justify-content: center;
-  gap: 5px;
-  min-width: 44px;
+  gap: 4px;
+  min-width: 36px;
   height: 44px;
-  border-radius: 10px;
+  border-radius: 9px;
   color: #1c1c1c;
   transition: background-color 0.16s ease, transform 0.12s ease-out;
 }
-.bot-lang-pill { padding: 0 8px; font-family: var(--font-ui); font-size: 12.5px; font-weight: 600; }
+.bot-lang-pill { padding: 0 6px; font-family: var(--font-ui); font-size: 11.5px; font-weight: 600; }
 .bot-icon:active, .bot-lang-pill:active { transform: scale(0.94); }
 .bot-panel :is(button, a, li, .bot-log):focus-visible { outline: 2px solid #0a0a0a; outline-offset: -2px; }
 
@@ -212,8 +214,8 @@
 .bot-lang-list {
   position: absolute;
   top: calc(100% + 2px);
-  right: -44px;
-  width: 196px;
+  right: -36px;
+  width: 172px;
   padding: 4px;
   border: 2px solid #0a0a0a;
   border-radius: 12px;
@@ -223,7 +225,7 @@
   transform-origin: 70% 0;
   animation: bot-drop 0.15s var(--glide);
 }
-.bot-lang-list li { display: flex; align-items: center; justify-content: space-between; min-height: 44px; padding: 0 12px; border-radius: 8px; font-size: 15px; cursor: pointer; }
+.bot-lang-list li { display: flex; align-items: center; justify-content: space-between; min-height: 40px; padding: 0 10px; border-radius: 8px; font-size: 14px; cursor: pointer; }
 .bot-lang-list li[data-active="true"] { background: #e5e5e5; }
 .bot-lang-list li[aria-selected="true"] { font-weight: 600; }
 @keyframes bot-drop { from { opacity: 0; transform: translateY(-6px) scale(0.97); } }
@@ -233,7 +235,7 @@
   display: flex;
   flex-direction: column;
   height: 100%;
-  padding: 18px 20px 20px;
+  padding: 14px 15px 14px;
   overflow-y: auto;
   overscroll-behavior: contain;
   overflow-anchor: none;
@@ -245,13 +247,13 @@
   position: relative;
   flex: none;
   width: fit-content;
-  max-width: 86%;
-  margin-bottom: 6px;
-  padding: 11px 15px;
-  border-radius: 18px;
+  max-width: 90%;
+  margin-bottom: 5px;
+  padding: 8px 12px;
+  border-radius: 14px;
   background: var(--fill);
-  font-size: 15.5px;
-  line-height: 1.5;
+  font-size: 13.5px;
+  line-height: 1.45;
   overflow-wrap: anywhere;
   transform-origin: 0 100%;
   animation: bot-rise 0.24s var(--glide) both;
@@ -264,39 +266,42 @@
   white-space: pre-wrap;
   transform-origin: 100% 100%;
 }
-.bot-msg[data-last="true"] { margin-bottom: 16px; }
-.bot-tail { display: none; position: absolute; left: -10px; bottom: -1px; fill: var(--fill); }
+.bot-msg[data-last="true"] { margin-bottom: 12px; }
+.bot-tail { display: none; position: absolute; left: -7px; bottom: -1px; width: 19px; height: 16px; fill: var(--fill); }
 .bot-msg[data-last="true"] > .bot-tail { display: block; }
-.bot-msg[data-from="you"] > .bot-tail { right: -10px; left: auto; transform: scaleX(-1); }
+.bot-msg[data-from="you"] > .bot-tail { right: -7px; left: auto; transform: scaleX(-1); }
 
 .bot-text { display: grid; gap: 8px; }
 .bot-text a:not(.bot-link) { font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
-.bot-item { position: relative; padding-left: 18px; }
+.bot-item { position: relative; padding-left: 15px; }
 .bot-item > .bot-mark { position: absolute; left: 0; color: #525252; font-variant-numeric: tabular-nums; }
 
 /* Buttons are small solid blocks: pressing one closes the gap to its own shadow. */
 .bot-link, .bot-pick, .bot-latest {
   border: 1.5px solid #0a0a0a;
-  border-radius: 12px;
-  box-shadow: 2px 3px 0 #525252;
+  border-radius: 10px;
+  box-shadow: 2px 2px 0 #525252;
   transition: transform 0.12s ease-out, background-color 0.16s ease;
 }
 .bot-link, .bot-pick {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  position: relative;
+  gap: 8px;
   width: fit-content;
-  min-height: 44px;
-  padding: 8px 14px;
+  min-height: 36px;
+  padding: 6px 11px;
   font-family: var(--font-ui);
-  font-size: 14px;
+  font-size: 12.5px;
   font-weight: 500;
   line-height: 1.35;
   text-align: left;
 }
-.bot-link { background: linear-gradient(180deg, #1c1c1c, #0a0a0a); box-shadow: 2px 3px 0 #a3a3a3; color: #fff; }
+/* Compact to look at, still a full-size target for a thumb. */
+:is(.bot-link, .bot-pick, .bot-send)::after { content: ""; position: absolute; inset: -4px; }
+.bot-link { background: linear-gradient(180deg, #1c1c1c, #0a0a0a); box-shadow: 2px 2px 0 #a3a3a3; color: #fff; }
 .bot-pick { background: #fff; color: #0a0a0a; }
-.bot-picks { display: grid; gap: 11px; justify-items: start; padding-left: 2px; }
+.bot-picks { display: grid; gap: 9px; justify-items: start; }
 .bot-picks .bot-pick { animation: bot-rise 0.26s var(--glide) backwards; }
 .bot-link svg, .bot-pick svg { flex: none; transition: transform 0.16s var(--glide); }
 .bot-link:active, .bot-pick:active, .bot-latest:active { transform: translate(1px, 2px); }
@@ -312,23 +317,23 @@
   bottom: 10px;
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
-  margin-left: -22px;
+  width: 36px;
+  height: 36px;
+  margin-left: -18px;
   background: #fff;
   color: #0a0a0a;
   transition: transform 0.18s var(--glide), opacity 0.14s ease, visibility 0s;
 }
 .bot-latest[data-show="false"] { visibility: hidden; opacity: 0; transform: translateY(8px); transition-delay: 0s, 0s, 0.18s; }
 
-.bot-form { flex: none; margin: 0 2px; padding: 8px 14px 14px; }
+.bot-form { flex: none; margin: 0 2px; padding: 4px 11px 10px; }
 .bot-box {
   display: flex;
   align-items: flex-end;
   gap: 6px;
-  padding: 4px;
+  padding: 3px;
   border: 1.5px solid #525252;
-  border-radius: 14px;
+  border-radius: 12px;
   background: #f8f8f8;
   transition: background-color 0.16s ease, border-color 0.16s ease;
 }
@@ -336,13 +341,12 @@
 .bot-box textarea {
   flex: 1;
   min-width: 0;
-  max-height: 116px;
-  padding: 10px 4px 10px 12px;
+  max-height: 76px;
+  padding: 7px 4px 7px 9px;
   background: none;
   color: #0a0a0a;
-  /* 16px stops iPhones zooming in on focus. */
-  font-size: 16px;
-  line-height: 24px;
+  font-size: 14px;
+  line-height: 22px;
   resize: none;
   outline: none !important;
   field-sizing: content;
@@ -351,10 +355,11 @@
 .bot-send {
   display: grid;
   place-items: center;
+  position: relative;
   flex: none;
-  width: 44px;
-  height: 44px;
-  border-radius: 10px;
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
   background: linear-gradient(180deg, #1c1c1c, #0a0a0a);
   color: #fff;
   transition: transform 0.12s ease-out, background-color 0.16s ease, color 0.16s ease;
@@ -362,7 +367,12 @@
 .bot-send:active { transform: scale(0.94); }
 .bot-send:disabled { background: #e5e5e5; box-shadow: inset 0 0 0 1.5px #a3a3a3; color: #525252; }
 .bot-send:focus-visible { outline-color: #fff !important; outline-offset: -5px !important; }
-.bot-note { padding: 7px 4px 0; font-size: 12px; line-height: 1.35; color: #525252; }
+.bot-note { padding: 5px 3px 0; font-size: 11px; line-height: 1.35; color: #525252; }
+
+/* Below 16px, iPhones zoom the page in when the box is tapped. */
+@media (pointer: coarse) {
+  .bot-box textarea { font-size: 16px; }
+}
 
 @media (hover: hover) and (pointer: fine) {
   .bot-launcher:hover .bot-label { opacity: 1; transform: none; }
@@ -375,31 +385,24 @@
   .bot-root {
     --edge: 13px;
     --base: calc(max(26px, calc(env(safe-area-inset-bottom) + 12px)) + var(--keyboard));
-    --w: calc(100vw - 23px);
-    --h: min(600px, calc(var(--room) - 78px));
-    --lane: 40px;
-    --stand: 0.4;
-    --hang: 0.42;
-    --home-x: 46px;
-    --home-y: calc(max(16px, env(safe-area-inset-bottom)) + 38px);
+    --w: min(288px, calc(100vw - 23px));
+    --stand: 0.333;
+    --home-x: 39px;
+    --home-y: calc(max(16px, env(safe-area-inset-bottom)) + 32px);
   }
-  .b-ground { top: 32px; }
-  .bot-launcher { right: calc(var(--home-x) - 32px); bottom: calc(var(--home-y) - 42px); width: 64px; height: 88px; }
-  .bot-depth { --dx: 3px; --dy: 4px; }
-  .bot-bar { height: 58px; padding: 0 6px 0 80px; }
-  .bot-log { padding-inline: 18px; }
-  .bot-msg { max-width: 88%; font-size: 15px; }
-  .bot-root[data-tucked][data-open="false"] .bot-buddy { transform: translateX(38px); }
-  .bot-root[data-tucked][data-open="false"] .bot-launcher { transform: translateX(18px); }
+  .b-ground { top: 27px; }
+  .bot-launcher { right: calc(var(--home-x) - 27px); bottom: calc(var(--home-y) - 35px); width: 54px; height: 74px; }
+  .bot-root[data-tucked][data-open="false"] .bot-buddy { transform: translateX(32px); }
+  .bot-root[data-tucked][data-open="false"] .bot-launcher { transform: translateX(14px); }
   /* Steps aside while someone fills in a form. */
   :root:has(main :is(input, textarea, select):focus) .bot-root[data-open="false"] :is(.bot-launcher, .bot-buddy) { opacity: 0; pointer-events: none; }
 }
 
 /* Little height, usually a phone keyboard: the window takes the room and only his head stays, in the bar. */
-.bot-root[data-compact][data-open="true"] { --h: calc(var(--room) - 38px); --base: calc(20px + var(--keyboard)); }
+.bot-root[data-compact][data-open="true"] { --h: min(408px, calc(var(--room) - 38px)); --base: calc(20px + var(--keyboard)); }
 .bot-root[data-compact][data-open="true"] .bot-buddy { opacity: 0; }
 .bot-root[data-compact] .bot-mini { opacity: 1; }
-.bot-root[data-compact] .bot-box textarea { max-height: 68px; }
+.bot-root[data-compact] .bot-box textarea { max-height: 58px; }
 
 @keyframes bot-rise { from { opacity: 0; transform: translateY(8px) scale(0.98); } }
 @keyframes bot-dot { 0%, 70%, 100% { opacity: 0.25; } 30% { opacity: 1; } }
