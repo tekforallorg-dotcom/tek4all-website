@@ -38,11 +38,18 @@ export function BubbleFrame() {
     <div ref={ref} className="bot-frame" aria-hidden="true">
       {w > 0 && (
         <>
-          <svg className="bot-depth" width={w} height={h}><path d={shape} fill="#525252" stroke="#0a0a0a" strokeWidth="2" /></svg>
+          <div className="bot-haze" />
+          {/* The glass is see-through, so what is cast behind it is cut away where the window itself is. */}
+          <div className="bot-cast" style={{ clipPath: `path(evenodd, "M-120 -120H${w + 120}V${h + 120}H-120Z${shape}")` }}>
+            <svg className="bot-shade" width={w} height={h}><path d={shape} /></svg>
+            <svg className="bot-depth" width={w} height={h}><path d={shape} fill="#525252" stroke="#0a0a0a" strokeWidth="2" /></svg>
+          </div>
+          <div className="bot-glass" style={{ clipPath: `path("${shape}")` }}>
+            <svg width={w} height={h}><path d={shape} fill="none" stroke="#fff" strokeWidth="7" /></svg>
+          </div>
           <svg className="bot-face" width={w} height={h}>
-            <path d={shape} fill="#fff" />
-            <path d={headerBand(w, U, HEAD)} fill="#f8f8f8" />
-            <path d={`M0 ${HEAD}H${w}`} stroke="#e5e5e5" strokeWidth="1" />
+            <path d={headerBand(w, U, HEAD)} fill="#fff" fillOpacity="0.6" />
+            <path d={`M0 ${HEAD}H${w}`} stroke="#0a0a0a" strokeOpacity="0.14" strokeWidth="1" />
             <path d={shape} fill="none" stroke="#0a0a0a" strokeWidth="2" />
           </svg>
         </>

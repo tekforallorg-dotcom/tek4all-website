@@ -66,12 +66,12 @@ export default async function LinksPage() {
             {links.map((l, i) => (
               <li key={l.id ?? l.url} style={{ animationDelay: `${Math.min(i, 8) * 45}ms` }}>
                 <a href={l.url} data-link={l.id} className={`pixel-card links-card${l.is_pinned ? " links-pinned" : ""}`}>
-                  <span className="links-icon"><LinkGlyph name={l.icon} size={l.is_pinned ? 24 : 19} /></span>
+                  <span className="links-icon"><LinkGlyph name={l.icon} size={l.is_pinned ? 19 : 15} /></span>
                   <span className="links-words">
                     <strong>{l.title}</strong>
                     <span>{l.note || shortUrl(l.url).split("/")[0]}</span>
                   </span>
-                  <ArrowRight size={18} strokeWidth={1.8} className="links-arrow" aria-hidden="true" />
+                  <ArrowRight size={15} strokeWidth={1.8} className="links-arrow" aria-hidden="true" />
                 </a>
               </li>
             ))}

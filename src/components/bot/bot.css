@@ -184,6 +184,29 @@
 }
 .bot-frame { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
 .bot-frame svg { position: absolute; inset: 0; overflow: visible; shape-rendering: crispEdges; }
+/* Frosted glass. Its tint stays white over any page: the filter lifts dark photos before the white goes on. */
+.bot-glass, .bot-haze, .bot-cast { position: absolute; }
+.bot-glass {
+  inset: 0 0 -12px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.88));
+  -webkit-backdrop-filter: blur(16px) contrast(0.4) brightness(1.45);
+  backdrop-filter: blur(16px) contrast(0.4) brightness(1.45);
+}
+/* Around the window the page goes softly out of focus, so its words never run into the frame. */
+.bot-haze {
+  --soft: 26px;
+  inset: calc(var(--soft) * -1);
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+  -webkit-mask: linear-gradient(90deg, transparent, #000 var(--soft), #000 calc(100% - var(--soft)), transparent), linear-gradient(transparent, #000 var(--soft), #000 calc(100% - var(--soft)), transparent);
+  -webkit-mask-composite: source-in;
+  mask: linear-gradient(90deg, transparent, #000 var(--soft), #000 calc(100% - var(--soft)), transparent), linear-gradient(transparent, #000 var(--soft), #000 calc(100% - var(--soft)), transparent);
+  mask-composite: intersect;
+}
+.bot-cast { inset: 0; }
+.bot-shade { fill: rgba(10, 10, 10, 0.34); filter: blur(20px); transform: translateY(10px); }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .bot-glass { background: #fff; } }
+@media (prefers-reduced-transparency: reduce) { .bot-glass { background: #fff; } }
 /* The window seems to rise and settle because its depth moves; the words never do. */
 .bot-depth { --dx: 3px; --dy: 4px; transform: translate(var(--dx), var(--dy)); transition: transform 0.24s var(--glide) 0.26s; }
 .bot-root[data-open="false"] .bot-depth { transform: none; transition: transform 0.08s ease; }
@@ -258,6 +281,8 @@
   transform-origin: 0 100%;
   animation: bot-rise 0.24s var(--glide) both;
 }
+/* One fine edge around the card and its tail together, so it stands out on the glass over any page. */
+.bot-msg[data-from="bot"] { filter: drop-shadow(0 0 0.7px #525252) drop-shadow(0 2px 4px rgba(10, 10, 10, 0.1)); }
 .bot-msg[data-from="you"] {
   --fill: #0a0a0a;
   align-self: flex-end;
@@ -334,7 +359,7 @@
   padding: 3px;
   border: 1.5px solid #525252;
   border-radius: 12px;
-  background: #f8f8f8;
+  background: #fff;
   transition: background-color 0.16s ease, border-color 0.16s ease;
 }
 .bot-box:focus-within { border-color: #0a0a0a; background: #fff; box-shadow: 0 0 0 1px #0a0a0a; }
