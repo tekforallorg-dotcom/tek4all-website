@@ -23,7 +23,7 @@ const nextConfig: NextConfig = {
       { source: "/blog-list", destination: "/blog", permanent: true },
       { source: "/programs", destination: "/programmes", permanent: true },
       { source: "/partnership", destination: "/partnerships", permanent: true },
-      { source: "/volunteer", destination: "/work-with-us", permanent: false },
+      { source: "/volunteer", destination: "/work-with-us#volunteer", permanent: false },
       { source: "/moondesk", destination: "https://moondesk.tekforall.org", permanent: false },
       { source: "/corporate-training", destination: "/funding", permanent: true },
       { source: "/sabitek", destination: "https://sabitek.app", permanent: false },
