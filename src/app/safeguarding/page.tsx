@@ -25,7 +25,8 @@ export default function SafeguardingPage() {
         <div className="mx-auto max-w-3xl px-6">
           <FadeIn>
             <div className="prose-t4a [&_h2+h3]:mt-5 [&_li+li]:mt-2 [&_strong]:text-graphite">
-              <p className="font-ui text-sm">Approved by the Board of Trustees: 13 June 2026.</p>
+              {/* Approved on 13 June 2026. The date is kept here and not shown on the page. */}
+              <p className="font-ui text-sm">Approved by the Board of Trustees.</p>
               <p>
                 Tek4All does not tolerate harm to any child or adult at risk in our programmes. Everyone who works with us must prevent harm, and report any concern the same day.
               </p>

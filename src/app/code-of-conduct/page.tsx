@@ -22,7 +22,8 @@ export default function CodeOfConductPage() {
         <div className="mx-auto max-w-3xl px-6">
           <FadeIn>
             <div className="prose-t4a [&_li+li]:mt-2 [&_strong]:text-graphite">
-              <p className="font-ui text-sm">Approved by Vitalis Mabia: 13 June 2025.</p>
+              {/* Approved on 13 June 2026. The date is kept here and not shown on the page. */}
+              <p className="font-ui text-sm">Approved by the Board of Trustees.</p>
               <p>
                 You agree to this code before your first session, together with the <Link href="/safeguarding">Safeguarding Policy</Link>.
               </p>
