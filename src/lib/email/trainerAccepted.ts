@@ -1,35 +1,13 @@
-import { plainDashes } from "@/lib/ai/punctuation";
 import { DAYS, DELIVERY, NOTICE, TIMES, type TrainerApplication } from "@/lib/trainers/schema";
 
 const SITE = "https://tekforall.org";
 const CONTACT = "impact@tekforall.org";
 const FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif";
 
-export interface SuggestedProgramme {
-  slug: string;
-  title: string;
-  short_description: string | null;
-}
-
 export type AcceptedTrainer = Pick<
   TrainerApplication,
   "id" | "full_name" | "city" | "state" | "skills" | "other_skills" | "audiences" | "years_experience" | "delivery" | "can_travel" | "slots" | "notice" | "hours_per_week" | "start_date"
 >;
-
-/** Which programmes to mention for each audience, best match first. Unpublished ones are left out when sending. */
-const FITS: Record<string, string[]> = {
-  "School learners": ["ai4all-school-tours", "nextgen-innovators", "nextgen-ai-club"],
-  Teachers: ["tek4teachers"],
-  "Women's groups": ["women-in-tek"],
-  "Community groups": ["tek-centers", "konnect-me"],
-};
-
-export function programmesFor(audiences: string[]): string[] {
-  const lists = audiences.map((a) => FITS[a] ?? []);
-  // One from each audience before a second from any, so a mixed background shows a mixed pair.
-  const mixed = [0, 1, 2].flatMap((i) => lists.flatMap((l) => l[i] ?? []));
-  return [...new Set(mixed)];
-}
 
 const esc = (s: string) =>
   s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
@@ -63,7 +41,7 @@ function background(app: AcceptedTrainer): string {
   return app.years_experience > 0 ? `${first}, with ${years} of experience, and that you have worked with ${list(taught)}.` : `${first}, and that you have worked with ${list(taught)}.`;
 }
 
-export function trainerAcceptedEmail(app: AcceptedTrainer, programmes: SuggestedProgramme[] = []) {
+export function trainerAcceptedEmail(app: AcceptedTrainer) {
   const first = app.full_name.trim().split(/\s+/)[0];
   const reference = app.id.slice(0, 8).toUpperCase();
   const start = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(app.start_date.slice(0, 10)));
@@ -85,8 +63,8 @@ export function trainerAcceptedEmail(app: AcceptedTrainer, programmes: Suggested
   ];
   const intro = "We have reviewed your application, and you are now part of the Tek4All trainer pool. Thank you for offering your time.";
   const about = background(app);
-  const fit = programmes.slice(0, 2).map((p) => ({ title: p.title, about: plainDashes(p.short_description ?? ""), url: `${SITE}/programmes/${p.slug}` }));
-  const fitTitle = fit.length > 1 ? "Two programmes to read about first" : "A programme to read about first";
+  const learnTitle = "Get to know Tek4All";
+  const learn = "Before your first session, please take a look through our website. You can see our programmes, read our stories and learn who we work with.";
   const fine = "Being in the pool is not a job offer and does not guarantee sessions.";
   const change = `mailto:${CONTACT}?subject=${encodeURIComponent(`Trainer pool ${reference}: update my details`)}`;
 
@@ -96,7 +74,7 @@ export function trainerAcceptedEmail(app: AcceptedTrainer, programmes: Suggested
     "WHAT HAPPENS NEXT", ...steps.map(([t, d], i) => `${i + 1}. ${t}. ${d}`), "",
     "YOUR DETAILS", ...rows.map(([k, v]) => `${k}: ${v.join("; ")}`), `Reference: ${reference}`, "",
     "If any of this is wrong or changes, reply to this email and we will update it.", "",
-    ...(fit.length ? [fitTitle.toUpperCase(), ...fit.map((p) => `${p.title}: ${p.about} ${p.url}`), ""] : []),
+    learnTitle.toUpperCase(), learn, SITE, "",
     fine, "", "The Tek4All team", `${CONTACT} | +234 703 106 4144`, SITE, "",
     "Technology for All Initiative (Tek4All), Ventures Park, 5 Kwaji Close, Maitama, Abuja, Nigeria",
     `You received this because you applied at tekforall.org. To leave the pool or have your details deleted, reply and tell us. Privacy: ${SITE}/privacy`,
@@ -136,12 +114,11 @@ ${rows.map(([k, v]) => `<tr><td width="96" valign="top" style="padding:11px 12px
 <a class="b" href="${change}" style="display:inline-block;background:#0a0a0a;color:#ffffff;text-decoration:none;font:500 15px/20px ${FONT};padding:14px 26px;border-radius:24px;">Update my details</a>
 </td></tr></table>
 </td></tr>
-${fit.length ? `<tr><td class="p" style="padding:40px 44px 0;">
-${h2(fitTitle)}
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0">
-${fit.map((p) => `<tr><td style="padding:16px 0;border-top:1px solid #e5e5e5;font:400 15px/1.55 ${FONT};color:#525252;"><a href="${p.url}" style="font-weight:600;font-size:16px;color:#0a0a0a;text-decoration:underline;text-underline-offset:3px;">${esc(p.title)}</a><br>${esc(p.about)}</td></tr>`).join("\n")}
-</table>
-</td></tr>` : ""}
+<tr><td class="p" style="padding:40px 44px 0;">
+${h2(learnTitle)}
+<p style="margin:-6px 0 20px;font:400 16px/1.6 ${FONT};color:#1c1c1c;">${learn}</p>
+<a class="b" href="${SITE}" style="display:inline-block;background:#0a0a0a;color:#ffffff;text-decoration:none;font:500 15px/20px ${FONT};padding:14px 26px;border-radius:24px;">Visit our website</a>
+</td></tr>
 <tr><td class="p" style="padding:32px 44px 40px;font:400 16px/1.6 ${FONT};color:#1c1c1c;">
 <p style="margin:0 0 20px;">Questions? Reply to this email and a member of the team will answer.</p>
 <p style="margin:0;"><strong style="font-weight:600;">The Tek4All team</strong><br><a href="mailto:${CONTACT}" style="color:#0a0a0a;">${CONTACT}</a><br><a href="tel:+2347031064144" style="color:#0a0a0a;text-decoration:none;">+234 703 106 4144</a></p>
