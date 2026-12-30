@@ -4,16 +4,12 @@ import { ArrowDown } from "lucide-react";
 import { ApplyPanels } from "@/components/forms/ApplyPanels";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { PageHero } from "@/components/ui/PageHero";
+import { ROLES } from "@/lib/volunteers";
 
 export const metadata: Metadata = {
   title: "Work With Us",
   description: "Join the Tek4All trainer pool or volunteer. Your skills can help empower communities across Nigeria.",
 };
-
-const ROLES = [
-  "Tech Training Facilitator", "Content Writer / Storyteller", "Social Media & Marketing", "Graphic Designer",
-  "Research & Data Analyst", "Community Outreach", "Programme Coordination", "Mentorship",
-];
 
 const RECEIVE = [
   "A signed volunteer certificate and recommendation letter",

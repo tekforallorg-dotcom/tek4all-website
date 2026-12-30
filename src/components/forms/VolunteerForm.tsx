@@ -3,12 +3,15 @@
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { Consent, describe, Field } from "@/components/forms/Field";
+import { Choices, Consent, describe, Field, Group } from "@/components/forms/Field";
 import { FormStatus } from "@/components/ui/FormStatus";
 import { PHONE_RE, toInternational } from "@/lib/phone";
 import { createClient } from "@/lib/supabase/client";
+import { HOURS, PLACES, ROLES, TIMES_FREE } from "@/lib/volunteers";
 
-const EMPTY = { name: "", email: "", phone: "", about: "", processing: false, safeguarding: false };
+const EMPTY = { name: "", email: "", phone: "", place: "", roles: [] as string[], free: [] as string[], hours: "", about: "", processing: false, safeguarding: false };
+const same = (list: readonly string[]) => list.map((x) => [x, x] as const);
+const toggle = (list: string[], x: string) => (list.includes(x) ? list.filter((y) => y !== x) : [...list, x]);
 type Errors = Partial<Record<keyof typeof EMPTY, string>>;
 
 function check(v: typeof EMPTY): Errors {
@@ -16,6 +19,10 @@ function check(v: typeof EMPTY): Errors {
   if (v.name.trim().length < 2 || v.name.trim().length > 100) e.name = "Enter 2 to 100 characters.";
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email.trim())) e.email = "Enter a valid email.";
   if (!PHONE_RE.test(toInternational(v.phone))) e.phone = "Enter a valid phone number, for example 0803 000 0000.";
+  if (!v.place) e.place = "Choose where you are.";
+  if (!v.roles.length) e.roles = "Select at least one role.";
+  if (!v.free.length) e.free = "Select at least one time.";
+  if (!v.hours) e.hours = "Choose how many hours.";
   if (v.about.trim().length < 20 || v.about.trim().length > 500) e.about = "Enter 20 to 500 characters.";
   if (!v.processing) e.processing = "Please confirm application processing.";
   if (!v.safeguarding) e.safeguarding = "Please accept the safeguarding policy and code of conduct.";
@@ -44,7 +51,7 @@ export function VolunteerForm() {
     setStatus("loading");
     const { error } = await createClient().from("form_submissions").insert({
       form_type: "volunteer",
-      data: { name: values.name.trim(), email: values.email.trim(), phone: toInternational(values.phone), about: values.about.trim() },
+      data: { name: values.name.trim(), email: values.email.trim(), phone: toInternational(values.phone), place: values.place, roles: values.roles, free: values.free, hours: values.hours, about: values.about.trim() },
     });
     setStatus(error ? "error" : "success");
     if (!error) setValues(EMPTY);
@@ -61,7 +68,22 @@ export function VolunteerForm() {
       <Field id="volunteer-phone" label="Phone" help="We use this to reach you when there is work. Outside Nigeria, include the country code." error={errors.phone}>
         <input {...describe("volunteer-phone", errors.phone, "help")} type="tel" className="field" autoComplete="tel" maxLength={24} value={values.phone} onChange={(e) => set("phone", e.target.value)} />
       </Field>
-      <Field id="volunteer-about" label="How would you like to help?" help="Describe your interests and availability." error={errors.about} className="md:col-span-2">
+      <Field id="volunteer-place" label="Where are you based?" error={errors.place}>
+        <select {...describe("volunteer-place", errors.place)} className="field" value={values.place} onChange={(e) => set("place", e.target.value)}>
+          <option value="">Choose a state</option>
+          {PLACES.map((p) => <option key={p}>{p}</option>)}
+        </select>
+      </Field>
+      <Group id="volunteer-hours" label="Hours a week you can give" error={errors.hours}>
+        <Choices id="volunteer-hours" type="radio" options={same(HOURS)} selected={[values.hours]} invalid={!!errors.hours} onToggle={(x) => set("hours", x)} />
+      </Group>
+      <Group id="volunteer-roles" label="How would you like to help?" help="Select all that apply." error={errors.roles} className="md:col-span-2">
+        <Choices id="volunteer-roles" type="checkbox" options={same(ROLES)} selected={values.roles} invalid={!!errors.roles} onToggle={(x) => set("roles", toggle(values.roles, x))} />
+      </Group>
+      <Group id="volunteer-free" label="When are you usually free?" help="Select all that apply." error={errors.free} className="md:col-span-2">
+        <Choices id="volunteer-free" type="checkbox" options={same(TIMES_FREE)} selected={values.free} invalid={!!errors.free} onToggle={(x) => set("free", toggle(values.free, x))} />
+      </Group>
+      <Field id="volunteer-about" label="Tell us about yourself" help="Your experience, and why you would like to help." error={errors.about} className="md:col-span-2">
         <textarea {...describe("volunteer-about", errors.about, "help")} className="field" maxLength={500} value={values.about} onChange={(e) => set("about", e.target.value)} />
       </Field>
       <div className="space-y-2 md:col-span-2">

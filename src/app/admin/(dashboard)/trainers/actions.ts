@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { after } from "next/server";
 import { checkConnections, type Connection } from "@/lib/connections";
-import { createServerSupabaseClient } from "@/lib/supabase/server";
+import { requireSuperAdmin } from "@/lib/supabase/requireSuperAdmin";
 import { createServiceClient } from "@/lib/supabase/service";
 import { sendAcceptanceEmail } from "@/lib/trainers/acceptance";
 import { runCase, type CaseResult } from "@/lib/trainers/benchmark";
@@ -16,16 +16,6 @@ export interface ActionResult {
   ok: boolean;
   message: string;
   url?: string;
-}
-
-/** Server actions are public endpoints, so each one checks the caller itself. */
-async function requireSuperAdmin(): Promise<string> {
-  const supabase = await createServerSupabaseClient();
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user) throw new Error("Not signed in");
-  const { data: profile } = await supabase.from("profiles").select("role, full_name, email").eq("id", user.id).single();
-  if (profile?.role !== "super_admin") throw new Error("Not allowed");
-  return profile.full_name || profile.email;
 }
 
 export async function approveTrainer(id: string): Promise<ActionResult> {

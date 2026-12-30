@@ -19,6 +19,7 @@ import {
   X,
   LogOut,
   GraduationCap,
+  HeartHandshake,
 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import type { UserRole } from "@/lib/types";
@@ -39,6 +40,7 @@ const NAV_ITEMS = [
   { href: "/admin/social", label: "Social Posts", icon: Share2, roles: ["super_admin"] },
   { href: "/admin/forms", label: "Submissions", icon: MessageSquare, roles: ["super_admin"] },
   { href: "/admin/trainers", label: "Trainer Pool", icon: GraduationCap, roles: ["super_admin"] },
+  { href: "/admin/volunteers", label: "Volunteers", icon: HeartHandshake, roles: ["super_admin"] },
   { href: "/admin/settings", label: "Settings", icon: Settings, roles: ["super_admin"] },
 ];
 

@@ -77,7 +77,7 @@ export default function AdminFormsPage() {
                     {Object.entries(sub.data as Record<string, string>).map(([key, value]) => (
                       <div key={key}>
                         <span className="text-xs text-dark-steel capitalize">{key.replace(/_/g, " ")}</span>
-                        <p className="text-sm text-graphite">{value}</p>
+                        <p className="text-sm text-graphite">{Array.isArray(value) ? value.join(", ") : value}</p>
                       </div>
                     ))}
                   </div>
