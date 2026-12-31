@@ -108,7 +108,7 @@ export default async function HomePage() {
 
         <div className="relative z-10 mx-auto w-full max-w-7xl px-6 pb-24 pt-44 md:pb-32">
           <h1 className="mb-6 max-w-4xl font-heading text-[clamp(1.94rem,5vw,3.83rem)] font-bold leading-[1.04] tracking-[-0.03em] text-white">
-            Skilling Lives,<br /><span className="pixel-card hero-mark">Uplifting Minds</span>
+            Skilling Lives,<br /><span className="pixel-card hero-mark">Uplifting Minds.</span>
           </h1>
           <p className="mb-10 max-w-xl text-lg leading-relaxed text-white/75 md:text-xl">
             Equipping underserved communities and organisations with the digital skills and tools to thrive in the AI era.

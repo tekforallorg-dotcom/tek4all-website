@@ -55,7 +55,7 @@ export default async function LinksPage() {
             <Image src="/images/tek4all-logo-white.png" alt="Tek4All, go to our website" width={140} height={42} priority />
           </a>
           <h1>
-            Skilling Lives,<br /><span className="pixel-card links-mark">Uplifting Minds</span>
+            Skilling Lives,<br /><span className="pixel-card links-mark">Uplifting Minds.</span>
           </h1>
         </div>
       </header>
